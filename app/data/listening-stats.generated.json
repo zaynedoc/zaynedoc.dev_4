@@ -1,10 +1,10 @@
 {
   "source": {
-    "capturedAtUtc": "2026-12-08T04:05:02.1160025+00:00",
+    "capturedAtUtc": "2026-12-15T04:05:03.3517828+00:00",
     "countMode": "first-seen WMP counts plus positive deltas between active snapshots",
     "includeFirstSeenCounts": true,
-    "snapshot": "20261208T040502116Z.json",
-    "snapshotCount": 78
+    "snapshot": "20261215T040503351Z.json",
+    "snapshotCount": 85
   },
   "albums": [
     {
@@ -14,8 +14,21 @@
         "GI-360"
       ],
       "trackCount": 30,
-      "totalListens": 919,
+      "totalListens": 921,
       "tracks": [
+        {
+          "title": "Ki",
+          "artist": "C418",
+          "contributingArtist": "C418",
+          "listens": 43,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 92,
+          "playCount": 43,
+          "catalogNumbers": [
+            "GI-360"
+          ]
+        },
         {
           "title": "Dreiton",
           "artist": "C418",
@@ -24,19 +37,6 @@
           "trackNumber": 18,
           "discNumber": 2,
           "durationSeconds": 496,
-          "playCount": 42,
-          "catalogNumbers": [
-            "GI-360"
-          ]
-        },
-        {
-          "title": "Ki",
-          "artist": "C418",
-          "contributingArtist": "C418",
-          "listens": 42,
-          "trackNumber": 1,
-          "discNumber": 1,
-          "durationSeconds": 92,
           "playCount": 42,
           "catalogNumbers": [
             "GI-360"
@@ -82,6 +82,19 @@
           ]
         },
         {
+          "title": "Floating Trees",
+          "artist": "C418",
+          "contributingArtist": "C418",
+          "listens": 38,
+          "trackNumber": 12,
+          "discNumber": 1,
+          "durationSeconds": 244,
+          "playCount": 38,
+          "catalogNumbers": [
+            "GI-360"
+          ]
+        },
+        {
           "title": "Taswell",
           "artist": "C418",
           "contributingArtist": "C418",
@@ -115,19 +128,6 @@
           "trackNumber": 3,
           "discNumber": 1,
           "durationSeconds": 295,
-          "playCount": 37,
-          "catalogNumbers": [
-            "GI-360"
-          ]
-        },
-        {
-          "title": "Floating Trees",
-          "artist": "C418",
-          "contributingArtist": "C418",
-          "listens": 37,
-          "trackNumber": 12,
-          "discNumber": 1,
-          "durationSeconds": 244,
           "playCount": 37,
           "catalogNumbers": [
             "GI-360"
@@ -408,9 +408,9 @@
         }
       ],
       "mostListenedTrack": {
-        "title": "Dreiton",
+        "title": "Ki",
         "artist": "C418",
-        "listens": 42
+        "listens": 43
       },
       "coverSrc": "/images/albums/wmpl-imported/c418_minecraft-volume-beta.jpg",
       "coverAlt": "Minecraft Volume Beta album cover"
@@ -426,7 +426,7 @@
         "COCX-40312"
       ],
       "trackCount": 211,
-      "totalListens": 893,
+      "totalListens": 894,
       "tracks": [
         {
           "title": "Divine Beast Vah Naboris (Exploration) (神獣 ヴァ・ナボリス(探索))",
@@ -572,6 +572,23 @@
           "trackNumber": 113,
           "discNumber": 4,
           "durationSeconds": 150,
+          "playCount": 10,
+          "catalogNumbers": [
+            "COCX-40308",
+            "COCX-40309",
+            "COCX-40310",
+            "COCX-40311",
+            "COCX-40312"
+          ]
+        },
+        {
+          "title": "Shrine of Trials (祠の試練)",
+          "artist": "岩田恭明",
+          "contributingArtist": "岩田恭明",
+          "listens": 10,
+          "trackNumber": 8,
+          "discNumber": 1,
+          "durationSeconds": 246,
           "playCount": 10,
           "catalogNumbers": [
             "COCX-40308",
@@ -827,23 +844,6 @@
           "trackNumber": 5,
           "discNumber": 1,
           "durationSeconds": 118,
-          "playCount": 9,
-          "catalogNumbers": [
-            "COCX-40308",
-            "COCX-40309",
-            "COCX-40310",
-            "COCX-40311",
-            "COCX-40312"
-          ]
-        },
-        {
-          "title": "Shrine of Trials (祠の試練)",
-          "artist": "岩田恭明",
-          "contributingArtist": "岩田恭明",
-          "listens": 9,
-          "trackNumber": 8,
-          "discNumber": 1,
-          "durationSeconds": 246,
           "playCount": 9,
           "catalogNumbers": [
             "COCX-40308",
@@ -4031,17 +4031,17 @@
         "GI-243"
       ],
       "trackCount": 24,
-      "totalListens": 832,
+      "totalListens": 833,
       "tracks": [
         {
           "title": "Clark",
           "artist": "C418",
           "contributingArtist": "C418",
-          "listens": 59,
+          "listens": 60,
           "trackNumber": 14,
           "discNumber": 1,
           "durationSeconds": 191,
-          "playCount": 59,
+          "playCount": 60,
           "catalogNumbers": [
             "GI-243"
           ]
@@ -4349,7 +4349,7 @@
       "mostListenedTrack": {
         "title": "Clark",
         "artist": "C418",
-        "listens": 59
+        "listens": 60
       },
       "coverSrc": "/images/albums/wmpl-imported/c418_minecraft-volume-alpha.jpg",
       "coverAlt": "Minecraft - Volume Alpha album cover"
@@ -4362,7 +4362,7 @@
         "SNCL-12"
       ],
       "trackCount": 15,
-      "totalListens": 688,
+      "totalListens": 690,
       "tracks": [
         {
           "title": "Imperial Girl (帝国少女)",
@@ -4472,11 +4472,11 @@
           "title": "Mabel (メーベル)",
           "artist": "Eve",
           "contributingArtist": "Eve",
-          "listens": 51,
+          "listens": 52,
           "trackNumber": 8,
           "discNumber": 1,
           "durationSeconds": 192,
-          "playCount": 51,
+          "playCount": 52,
           "catalogNumbers": [
             "SNCL-10"
           ]
@@ -4537,11 +4537,11 @@
           "title": "Naimono Nedari (ないものねだり)",
           "artist": "Eve × Sou",
           "contributingArtist": "Eve × Sou; Animate",
-          "listens": 1,
+          "listens": 2,
           "trackNumber": 14,
           "discNumber": 1,
           "durationSeconds": 265,
-          "playCount": 1,
+          "playCount": 2,
           "catalogNumbers": [
             "SNCL-12"
           ]
@@ -4575,7 +4575,7 @@
         "TEI-65"
       ],
       "trackCount": 10,
-      "totalListens": 454,
+      "totalListens": 456,
       "tracks": [
         {
           "title": "Demon dance tokyo (デーモンダンストーキョー)",
@@ -4604,6 +4604,19 @@
           ]
         },
         {
+          "title": "Caravan (キャラバン)",
+          "artist": "Eve",
+          "contributingArtist": "Eve",
+          "listens": 49,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 278,
+          "playCount": 49,
+          "catalogNumbers": [
+            "TEI-65"
+          ]
+        },
+        {
           "title": "Rabbit gray (ラビットグレイ)",
           "artist": "Eve",
           "contributingArtist": "Eve",
@@ -4612,19 +4625,6 @@
           "discNumber": 1,
           "durationSeconds": 221,
           "playCount": 49,
-          "catalogNumbers": [
-            "TEI-65"
-          ]
-        },
-        {
-          "title": "Caravan (キャラバン)",
-          "artist": "Eve",
-          "contributingArtist": "Eve",
-          "listens": 48,
-          "trackNumber": 2,
-          "discNumber": 1,
-          "durationSeconds": 278,
-          "playCount": 48,
           "catalogNumbers": [
             "TEI-65"
           ]
@@ -4656,6 +4656,19 @@
           ]
         },
         {
+          "title": "sister",
+          "artist": "Eve",
+          "contributingArtist": "Eve",
+          "listens": 44,
+          "trackNumber": 10,
+          "discNumber": 1,
+          "durationSeconds": 247,
+          "playCount": 44,
+          "catalogNumbers": [
+            "TEI-65"
+          ]
+        },
+        {
           "title": "Meru factory (メルファクトリー)",
           "artist": "Eve",
           "contributingArtist": "Eve",
@@ -4663,19 +4676,6 @@
           "trackNumber": 9,
           "discNumber": 1,
           "durationSeconds": 236,
-          "playCount": 43,
-          "catalogNumbers": [
-            "TEI-65"
-          ]
-        },
-        {
-          "title": "sister",
-          "artist": "Eve",
-          "contributingArtist": "Eve",
-          "listens": 43,
-          "trackNumber": 10,
-          "discNumber": 1,
-          "durationSeconds": 247,
           "playCount": 43,
           "catalogNumbers": [
             "TEI-65"
@@ -4886,17 +4886,17 @@
         "TFCC-86829"
       ],
       "trackCount": 25,
-      "totalListens": 406,
+      "totalListens": 407,
       "tracks": [
         {
           "title": "Avant (アヴァン)",
           "artist": "Eve",
           "contributingArtist": "Eve",
-          "listens": 32,
+          "listens": 33,
           "trackNumber": 14,
           "discNumber": 1,
           "durationSeconds": 204,
-          "playCount": 32,
+          "playCount": 33,
           "catalogNumbers": [
             "TFCC-86828",
             "TFCC-86829"
@@ -5231,7 +5231,7 @@
       "mostListenedTrack": {
         "title": "Avant (アヴァン)",
         "artist": "Eve",
-        "listens": 32
+        "listens": 33
       },
       "coverSrc": "/images/albums/wmpl-imported/eve_kaizin.jpg",
       "coverAlt": "廻人 album cover"
@@ -5445,7 +5445,7 @@
         "TFCP-86666"
       ],
       "trackCount": 14,
-      "totalListens": 351,
+      "totalListens": 352,
       "tracks": [
         {
           "title": "Last Dance (ラストダンス)",
@@ -5513,6 +5513,19 @@
           ]
         },
         {
+          "title": "slumber",
+          "artist": "Eve",
+          "contributingArtist": "Eve",
+          "listens": 33,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 109,
+          "playCount": 33,
+          "catalogNumbers": [
+            "TFCC-86665"
+          ]
+        },
+        {
           "title": "Yadorigi (やどりぎ)",
           "artist": "Eve",
           "contributingArtist": "Eve",
@@ -5521,19 +5534,6 @@
           "discNumber": 1,
           "durationSeconds": 230,
           "playCount": 33,
-          "catalogNumbers": [
-            "TFCC-86665"
-          ]
-        },
-        {
-          "title": "slumber",
-          "artist": "Eve",
-          "contributingArtist": "Eve",
-          "listens": 32,
-          "trackNumber": 1,
-          "discNumber": 1,
-          "durationSeconds": 109,
-          "playCount": 32,
           "catalogNumbers": [
             "TFCC-86665"
           ]
@@ -5646,7 +5646,7 @@
         "CN-R010-2"
       ],
       "trackCount": 81,
-      "totalListens": 332,
+      "totalListens": 335,
       "tracks": [
         {
           "title": "Daybreak - A New Dawn (夜明け 〜新しい朝〜)",
@@ -5666,10 +5666,24 @@
           "title": "Rosalina in the Observatory 2 (天文台のロゼッタ2)",
           "artist": "近藤浩治",
           "contributingArtist": "近藤浩治",
-          "listens": 7,
+          "listens": 8,
           "trackNumber": 13,
           "discNumber": 1,
           "durationSeconds": 144,
+          "playCount": 8,
+          "catalogNumbers": [
+            "CN-R010-1",
+            "CN-R010-2"
+          ]
+        },
+        {
+          "title": "Birth (誕生)",
+          "artist": "横田真人",
+          "contributingArtist": "横田真人",
+          "listens": 7,
+          "trackNumber": 24,
+          "discNumber": 1,
+          "durationSeconds": 116,
           "playCount": 7,
           "catalogNumbers": [
             "CN-R010-1",
@@ -5733,20 +5747,6 @@
           ]
         },
         {
-          "title": "Birth (誕生)",
-          "artist": "横田真人",
-          "contributingArtist": "横田真人",
-          "listens": 6,
-          "trackNumber": 24,
-          "discNumber": 1,
-          "durationSeconds": 116,
-          "playCount": 6,
-          "catalogNumbers": [
-            "CN-R010-1",
-            "CN-R010-2"
-          ]
-        },
-        {
           "title": "Family (かぞく)",
           "artist": "近藤浩治",
           "contributingArtist": "近藤浩治",
@@ -5768,6 +5768,20 @@
           "trackNumber": 29,
           "discNumber": 2,
           "durationSeconds": 53,
+          "playCount": 6,
+          "catalogNumbers": [
+            "CN-R010-1",
+            "CN-R010-2"
+          ]
+        },
+        {
+          "title": "Gateway Galaxy (ヘブンズドア)",
+          "artist": "横田真人",
+          "contributingArtist": "横田真人",
+          "listens": 6,
+          "trackNumber": 31,
+          "discNumber": 2,
+          "durationSeconds": 122,
           "playCount": 6,
           "catalogNumbers": [
             "CN-R010-1",
@@ -5909,20 +5923,6 @@
           "discNumber": 2,
           "durationSeconds": 184,
           "playCount": 5,
-          "catalogNumbers": [
-            "CN-R010-1",
-            "CN-R010-2"
-          ]
-        },
-        {
-          "title": "Gateway Galaxy (ヘブンズドア)",
-          "artist": "横田真人",
-          "contributingArtist": "横田真人",
-          "listens": 5,
-          "trackNumber": 31,
-          "discNumber": 2,
-          "durationSeconds": 122,
-          "playCount": 6,
           "catalogNumbers": [
             "CN-R010-1",
             "CN-R010-2"
@@ -6798,17 +6798,17 @@
         "[none]"
       ],
       "trackCount": 103,
-      "totalListens": 327,
+      "totalListens": 328,
       "tracks": [
         {
           "title": "Home",
           "artist": "Toby Fox",
           "contributingArtist": "Toby Fox",
-          "listens": 15,
+          "listens": 16,
           "trackNumber": 12,
           "discNumber": 1,
           "durationSeconds": 123,
-          "playCount": 15,
+          "playCount": 16,
           "catalogNumbers": [
             "[none]"
           ]
@@ -8143,7 +8143,7 @@
       "mostListenedTrack": {
         "title": "Home",
         "artist": "Toby Fox",
-        "listens": 15
+        "listens": 16
       },
       "coverSrc": "/images/albums/wmpl-imported/toby-fox_undertale.jpg",
       "coverAlt": "UNDERTALE album cover"
@@ -8155,8 +8155,21 @@
         "OVCP-0004"
       ],
       "trackCount": 269,
-      "totalListens": 263,
+      "totalListens": 266,
       "tracks": [
+        {
+          "title": "Battle! (Deoxys) (戦闘! デオキシス)",
+          "artist": "増田順一 & 景山将太",
+          "contributingArtist": "増田順一 & 景山将太",
+          "listens": 6,
+          "trackNumber": 126,
+          "discNumber": 4,
+          "durationSeconds": 162,
+          "playCount": 6,
+          "catalogNumbers": [
+            "OVCP-0004"
+          ]
+        },
         {
           "title": "A Path We All Must Walk (いつか来た道)",
           "artist": "景山将太",
@@ -8171,13 +8184,13 @@
           ]
         },
         {
-          "title": "Battle! (Deoxys) (戦闘! デオキシス)",
-          "artist": "増田順一 & 景山将太",
-          "contributingArtist": "増田順一 & 景山将太",
+          "title": "Fortree City (ヒワマキシティ)",
+          "artist": "青木森一 & 黒田英明",
+          "contributingArtist": "青木森一 & 黒田英明",
           "listens": 5,
-          "trackNumber": 126,
-          "discNumber": 4,
-          "durationSeconds": 162,
+          "trackNumber": 66,
+          "discNumber": 2,
+          "durationSeconds": 89,
           "playCount": 5,
           "catalogNumbers": [
             "OVCP-0004"
@@ -8256,19 +8269,6 @@
           "trackNumber": 48,
           "discNumber": 1,
           "durationSeconds": 118,
-          "playCount": 4,
-          "catalogNumbers": [
-            "OVCP-0004"
-          ]
-        },
-        {
-          "title": "Fortree City (ヒワマキシティ)",
-          "artist": "青木森一 & 黒田英明",
-          "contributingArtist": "青木森一 & 黒田英明",
-          "listens": 4,
-          "trackNumber": 66,
-          "discNumber": 2,
-          "durationSeconds": 89,
           "playCount": 4,
           "catalogNumbers": [
             "OVCP-0004"
@@ -8470,6 +8470,19 @@
           ]
         },
         {
+          "title": "Petalburg City (トウカシティ)",
+          "artist": "青木森一 & 足立美奈子",
+          "contributingArtist": "青木森一 & 足立美奈子",
+          "listens": 3,
+          "trackNumber": 23,
+          "discNumber": 1,
+          "durationSeconds": 73,
+          "playCount": 3,
+          "catalogNumbers": [
+            "OVCP-0004"
+          ]
+        },
+        {
           "title": "Route 119 (119番道路)",
           "artist": "一之瀬剛, 足立美奈子 & 黒田英明",
           "contributingArtist": "一之瀬剛, 足立美奈子 & 黒田英明",
@@ -8594,19 +8607,6 @@
           "trackNumber": 2,
           "discNumber": 1,
           "durationSeconds": 19,
-          "playCount": 2,
-          "catalogNumbers": [
-            "OVCP-0004"
-          ]
-        },
-        {
-          "title": "Petalburg City (トウカシティ)",
-          "artist": "青木森一 & 足立美奈子",
-          "contributingArtist": "青木森一 & 足立美奈子",
-          "listens": 2,
-          "trackNumber": 23,
-          "discNumber": 1,
-          "durationSeconds": 73,
           "playCount": 2,
           "catalogNumbers": [
             "OVCP-0004"
@@ -11656,9 +11656,9 @@
         }
       ],
       "mostListenedTrack": {
-        "title": "A Path We All Must Walk (いつか来た道)",
-        "artist": "景山将太",
-        "listens": 5
+        "title": "Battle! (Deoxys) (戦闘! デオキシス)",
+        "artist": "増田順一 & 景山将太",
+        "listens": 6
       },
       "coverSrc": "/images/albums/wmpl-imported/game-freak_pokemon-omega-ruby-_-alpha-sapphire.jpg",
       "coverAlt": "Nintendo 3DS Pokémon Omega Ruby & Alpha Sapphire Super Music Complete (ニンテンドー3DS ポケモン オメガルビー・アルファサファイア スーパーミュージックコンプリート) album cover"
@@ -14619,7 +14619,7 @@
         "EVE-0002"
       ],
       "trackCount": 11,
-      "totalListens": 215,
+      "totalListens": 216,
       "tracks": [
         {
           "title": "Meru factory (メルファクトリー)",
@@ -14716,11 +14716,11 @@
           "title": "Ikanaide (いかないで album ver)",
           "artist": "Eve",
           "contributingArtist": "Eve",
-          "listens": 19,
+          "listens": 20,
           "trackNumber": 9,
           "discNumber": 1,
           "durationSeconds": 195,
-          "playCount": 19,
+          "playCount": 20,
           "catalogNumbers": [
             "EVE-0002"
           ]
@@ -14781,7 +14781,7 @@
         "TFCC-86702"
       ],
       "trackCount": 16,
-      "totalListens": 212,
+      "totalListens": 214,
       "tracks": [
         {
           "title": "ognanje",
@@ -14836,6 +14836,19 @@
           ]
         },
         {
+          "title": "Baumkuchen End (バウムクーヘンエンド)",
+          "artist": "Eve",
+          "contributingArtist": "Eve",
+          "listens": 17,
+          "trackNumber": 10,
+          "discNumber": 1,
+          "durationSeconds": 209,
+          "playCount": 17,
+          "catalogNumbers": [
+            "TFCC-86702"
+          ]
+        },
+        {
           "title": "Kokoroyohou (心予報)",
           "artist": "Eve",
           "contributingArtist": "Eve",
@@ -14862,19 +14875,6 @@
           ]
         },
         {
-          "title": "Baumkuchen End (バウムクーヘンエンド)",
-          "artist": "Eve",
-          "contributingArtist": "Eve",
-          "listens": 16,
-          "trackNumber": 10,
-          "discNumber": 1,
-          "durationSeconds": 209,
-          "playCount": 16,
-          "catalogNumbers": [
-            "TFCC-86702"
-          ]
-        },
-        {
           "title": "Kara No Kioku (虚の記憶)",
           "artist": "Eve",
           "contributingArtist": "Eve",
@@ -14883,6 +14883,19 @@
           "discNumber": 1,
           "durationSeconds": 229,
           "playCount": 16,
+          "catalogNumbers": [
+            "TFCC-86702"
+          ]
+        },
+        {
+          "title": "mellow",
+          "artist": "Eve",
+          "contributingArtist": "Eve",
+          "listens": 15,
+          "trackNumber": 11,
+          "discNumber": 1,
+          "durationSeconds": 286,
+          "playCount": 15,
           "catalogNumbers": [
             "TFCC-86702"
           ]
@@ -14908,19 +14921,6 @@
           "trackNumber": 5,
           "discNumber": 1,
           "durationSeconds": 224,
-          "playCount": 14,
-          "catalogNumbers": [
-            "TFCC-86702"
-          ]
-        },
-        {
-          "title": "mellow",
-          "artist": "Eve",
-          "contributingArtist": "Eve",
-          "listens": 14,
-          "trackNumber": 11,
-          "discNumber": 1,
-          "durationSeconds": 286,
           "playCount": 14,
           "catalogNumbers": [
             "TFCC-86702"
@@ -16287,6 +16287,206 @@
       "coverAlt": "文化 album cover"
     },
     {
+      "album": "Solution",
+      "artist": "Sou",
+      "catalogNumbers": [
+        "TYCT-69240"
+      ],
+      "trackCount": 14,
+      "totalListens": 119,
+      "tracks": [
+        {
+          "title": "Mrs. Huse (Mrs.ヒューズ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 12,
+          "trackNumber": 5,
+          "discNumber": 1,
+          "durationSeconds": 241,
+          "playCount": 12,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Gimigimi (ぎみぎみ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 10,
+          "trackNumber": 9,
+          "discNumber": 1,
+          "durationSeconds": 169,
+          "playCount": 10,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Otonani Natta (大人になった)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 10,
+          "trackNumber": 7,
+          "discNumber": 1,
+          "durationSeconds": 138,
+          "playCount": 10,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Yosasou (よさそう)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 10,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 183,
+          "playCount": 10,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Jouyatou (常夜灯)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 9,
+          "trackNumber": 12,
+          "discNumber": 1,
+          "durationSeconds": 240,
+          "playCount": 9,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "God-ish (神っぽいな)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 8,
+          "trackNumber": 13,
+          "discNumber": 1,
+          "durationSeconds": 205,
+          "playCount": 9,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Karakara (からから)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 8,
+          "trackNumber": 10,
+          "discNumber": 1,
+          "durationSeconds": 142,
+          "playCount": 8,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "sakura breeze",
+          "artist": "Sou & sekai",
+          "contributingArtist": "Sou & sekai",
+          "listens": 8,
+          "trackNumber": 11,
+          "discNumber": 1,
+          "durationSeconds": 216,
+          "playCount": 8,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Spark Bug (スパークバグ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 8,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 195,
+          "playCount": 9,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Tomadoi Rhythm (トマドイリズム)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 8,
+          "trackNumber": 3,
+          "discNumber": 1,
+          "durationSeconds": 174,
+          "playCount": 8,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Wonder Life (ワンダーライフ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 8,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 221,
+          "playCount": 8,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Ghost Girl (少女レイ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 7,
+          "trackNumber": 14,
+          "discNumber": 1,
+          "durationSeconds": 294,
+          "playCount": 8,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Yurushite Seiran (ユルシテ青蘭)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 7,
+          "trackNumber": 8,
+          "discNumber": 1,
+          "durationSeconds": 197,
+          "playCount": 7,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        },
+        {
+          "title": "Lagrange (ラグランジュ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 6,
+          "trackNumber": 6,
+          "discNumber": 1,
+          "durationSeconds": 279,
+          "playCount": 7,
+          "catalogNumbers": [
+            "TYCT-69240"
+          ]
+        }
+      ],
+      "mostListenedTrack": {
+        "title": "Mrs. Huse (Mrs.ヒューズ)",
+        "artist": "Sou",
+        "listens": 12
+      },
+      "coverSrc": "/images/albums/wmpl-imported/sou_solution.jpg",
+      "coverAlt": "Solution album cover"
+    },
+    {
       "album": "Laputa: Castle in the Sky Soundtrack -The Mystery of the Levitation Stone-",
       "artist": "Joe Hisaishi",
       "catalogNumbers": [],
@@ -16833,213 +17033,13 @@
       "coverAlt": "World Fragments album cover"
     },
     {
-      "album": "Solution",
-      "artist": "Sou",
-      "catalogNumbers": [
-        "TYCT-69240"
-      ],
-      "trackCount": 14,
-      "totalListens": 98,
-      "tracks": [
-        {
-          "title": "Mrs. Huse (Mrs.ヒューズ)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 10,
-          "trackNumber": 5,
-          "discNumber": 1,
-          "durationSeconds": 241,
-          "playCount": 10,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Gimigimi (ぎみぎみ)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 8,
-          "trackNumber": 9,
-          "discNumber": 1,
-          "durationSeconds": 169,
-          "playCount": 8,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "God-ish (神っぽいな)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 8,
-          "trackNumber": 13,
-          "discNumber": 1,
-          "durationSeconds": 205,
-          "playCount": 8,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Jouyatou (常夜灯)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 8,
-          "trackNumber": 12,
-          "discNumber": 1,
-          "durationSeconds": 240,
-          "playCount": 8,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "sakura breeze",
-          "artist": "Sou & sekai",
-          "contributingArtist": "Sou & sekai",
-          "listens": 8,
-          "trackNumber": 11,
-          "discNumber": 1,
-          "durationSeconds": 216,
-          "playCount": 8,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Yosasou (よさそう)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 8,
-          "trackNumber": 1,
-          "discNumber": 1,
-          "durationSeconds": 183,
-          "playCount": 8,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Ghost Girl (少女レイ)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 7,
-          "trackNumber": 14,
-          "discNumber": 1,
-          "durationSeconds": 294,
-          "playCount": 7,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Karakara (からから)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 7,
-          "trackNumber": 10,
-          "discNumber": 1,
-          "durationSeconds": 142,
-          "playCount": 7,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Otonani Natta (大人になった)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 7,
-          "trackNumber": 7,
-          "discNumber": 1,
-          "durationSeconds": 138,
-          "playCount": 7,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Spark Bug (スパークバグ)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 6,
-          "trackNumber": 4,
-          "discNumber": 1,
-          "durationSeconds": 195,
-          "playCount": 6,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Tomadoi Rhythm (トマドイリズム)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 6,
-          "trackNumber": 3,
-          "discNumber": 1,
-          "durationSeconds": 174,
-          "playCount": 6,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Wonder Life (ワンダーライフ)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 6,
-          "trackNumber": 2,
-          "discNumber": 1,
-          "durationSeconds": 221,
-          "playCount": 6,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Yurushite Seiran (ユルシテ青蘭)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 5,
-          "trackNumber": 8,
-          "discNumber": 1,
-          "durationSeconds": 197,
-          "playCount": 5,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        },
-        {
-          "title": "Lagrange (ラグランジュ)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 4,
-          "trackNumber": 6,
-          "discNumber": 1,
-          "durationSeconds": 279,
-          "playCount": 4,
-          "catalogNumbers": [
-            "TYCT-69240"
-          ]
-        }
-      ],
-      "mostListenedTrack": {
-        "title": "Mrs. Huse (Mrs.ヒューズ)",
-        "artist": "Sou",
-        "listens": 10
-      },
-      "coverSrc": "/images/albums/wmpl-imported/sou_solution.jpg",
-      "coverAlt": "Solution album cover"
-    },
-    {
       "album": "残夢",
       "artist": "Ado",
       "catalogNumbers": [
         "TYCT-69310"
       ],
       "trackCount": 16,
-      "totalListens": 97,
+      "totalListens": 99,
       "tracks": [
         {
           "title": "Value",
@@ -17159,6 +17159,19 @@
           ]
         },
         {
+          "title": "Chocolat Cadabra (ショコラカタブラ)",
+          "artist": "Ado",
+          "contributingArtist": "Ado",
+          "listens": 6,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 184,
+          "playCount": 6,
+          "catalogNumbers": [
+            "TYCT-69310"
+          ]
+        },
+        {
           "title": "Rebellion (リベリオン)",
           "artist": "Ado",
           "contributingArtist": "Ado",
@@ -17185,13 +17198,13 @@
           ]
         },
         {
-          "title": "Chocolat Cadabra (ショコラカタブラ)",
+          "title": "RuLe (ルル)",
           "artist": "Ado",
           "contributingArtist": "Ado",
           "listens": 5,
-          "trackNumber": 4,
+          "trackNumber": 12,
           "discNumber": 1,
-          "durationSeconds": 184,
+          "durationSeconds": 197,
           "playCount": 5,
           "catalogNumbers": [
             "TYCT-69310"
@@ -17218,19 +17231,6 @@
           "trackNumber": 9,
           "discNumber": 1,
           "durationSeconds": 259,
-          "playCount": 4,
-          "catalogNumbers": [
-            "TYCT-69310"
-          ]
-        },
-        {
-          "title": "RuLe (ルル)",
-          "artist": "Ado",
-          "contributingArtist": "Ado",
-          "listens": 4,
-          "trackNumber": 12,
-          "discNumber": 1,
-          "durationSeconds": 197,
           "playCount": 4,
           "catalogNumbers": [
             "TYCT-69310"
@@ -17463,7 +17463,7 @@
       "artist": "Joe Hisaishi",
       "catalogNumbers": [],
       "trackCount": 23,
-      "totalListens": 87,
+      "totalListens": 89,
       "tracks": [
         {
           "title": "Fio – Seventeen",
@@ -17479,10 +17479,20 @@
           "title": "Partnership",
           "artist": "Joe Hisaishi",
           "contributingArtist": "Joe Hisaishi",
-          "listens": 8,
+          "listens": 9,
           "trackNumber": 13,
           "discNumber": 1,
           "durationSeconds": 148,
+          "playCount": 9
+        },
+        {
+          "title": "A Picture in Sepia",
+          "artist": "Joe Hisaishi",
+          "contributingArtist": "Joe Hisaishi",
+          "listens": 8,
+          "trackNumber": 5,
+          "discNumber": 1,
+          "durationSeconds": 48,
           "playCount": 8
         },
         {
@@ -17494,16 +17504,6 @@
           "discNumber": 1,
           "durationSeconds": 66,
           "playCount": 8
-        },
-        {
-          "title": "A Picture in Sepia",
-          "artist": "Joe Hisaishi",
-          "contributingArtist": "Joe Hisaishi",
-          "listens": 7,
-          "trackNumber": 5,
-          "discNumber": 1,
-          "durationSeconds": 48,
-          "playCount": 7
         },
         {
           "title": "At the End of the Summer",
@@ -19924,6 +19924,142 @@
       "coverAlt": "DELTARUNE Chapter 1 OST album cover"
     },
     {
+      "album": "THE WORLD EP. FIN: WILL",
+      "artist": "ATEEZ",
+      "catalogNumbers": [],
+      "trackCount": 12,
+      "totalListens": 36,
+      "tracks": [
+        {
+          "title": "ARRIBA",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 4,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 219,
+          "playCount": 4
+        },
+        {
+          "title": "Crazy Form (미친 폼 (Crazy Form))",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 4,
+          "trackNumber": 3,
+          "discNumber": 1,
+          "durationSeconds": 198,
+          "playCount": 4
+        },
+        {
+          "title": "Emergency",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 4,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 179,
+          "playCount": 4
+        },
+        {
+          "title": "IT's You",
+          "artist": "여상, 산 & 우영",
+          "contributingArtist": "여상, 산 & 우영",
+          "listens": 4,
+          "trackNumber": 9,
+          "discNumber": 1,
+          "durationSeconds": 210,
+          "playCount": 4
+        },
+        {
+          "title": "FIN: WILL",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 3,
+          "trackNumber": 12,
+          "discNumber": 1,
+          "durationSeconds": 183,
+          "playCount": 3
+        },
+        {
+          "title": "MATZ",
+          "artist": "홍중 & 성화",
+          "contributingArtist": "홍중 & 성화",
+          "listens": 3,
+          "trackNumber": 8,
+          "discNumber": 1,
+          "durationSeconds": 207,
+          "playCount": 3
+        },
+        {
+          "title": "Silver Light",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 3,
+          "trackNumber": 5,
+          "discNumber": 1,
+          "durationSeconds": 231,
+          "playCount": 3
+        },
+        {
+          "title": "WE KNOW",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 3,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 229,
+          "playCount": 3
+        },
+        {
+          "title": "Crescent Part. 2",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 2,
+          "trackNumber": 6,
+          "discNumber": 1,
+          "durationSeconds": 56,
+          "playCount": 2
+        },
+        {
+          "title": "Dreamy Day (꿈날 (Dreamy Day))",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 2,
+          "trackNumber": 7,
+          "discNumber": 1,
+          "durationSeconds": 207,
+          "playCount": 2
+        },
+        {
+          "title": "Everything",
+          "artist": "종호",
+          "contributingArtist": "종호",
+          "listens": 2,
+          "trackNumber": 11,
+          "discNumber": 1,
+          "durationSeconds": 227,
+          "playCount": 2
+        },
+        {
+          "title": "Youth",
+          "artist": "윤호 & 민기",
+          "contributingArtist": "윤호 & 민기",
+          "listens": 2,
+          "trackNumber": 10,
+          "discNumber": 1,
+          "durationSeconds": 210,
+          "playCount": 2
+        }
+      ],
+      "mostListenedTrack": {
+        "title": "ARRIBA",
+        "artist": "ATEEZ",
+        "listens": 4
+      },
+      "coverSrc": "/images/albums/wmpl-imported/ateez_the-world-ep-fin-will.jpg",
+      "coverAlt": "THE WORLD EP. FIN: WILL album cover"
+    },
+    {
       "album": "SHUFFLE",
       "artist": "Riot of color",
       "catalogNumbers": [
@@ -20428,140 +20564,539 @@
       "coverAlt": "COLORFUL album cover"
     },
     {
-      "album": "THE WORLD EP. FIN: WILL",
-      "artist": "ATEEZ",
-      "catalogNumbers": [],
-      "trackCount": 12,
-      "totalListens": 21,
+      "album": "The Chaos Chapter: FIGHT OR ESCAPE",
+      "artist": "TOMORROW X TOGETHER",
+      "catalogNumbers": [
+        "BHE0082"
+      ],
+      "trackCount": 11,
+      "totalListens": 24,
       "tracks": [
         {
-          "title": "ARRIBA",
-          "artist": "ATEEZ",
-          "contributingArtist": "ATEEZ",
-          "listens": 2,
-          "trackNumber": 4,
-          "discNumber": 1,
-          "durationSeconds": 219,
-          "playCount": 2
-        },
-        {
-          "title": "Crazy Form (미친 폼 (Crazy Form))",
-          "artist": "ATEEZ",
-          "contributingArtist": "ATEEZ",
-          "listens": 2,
+          "title": "0X1=LOVESONG (I Know I Love You)",
+          "artist": "TOMORROW X TOGETHER feat. Seori",
+          "contributingArtist": "TOMORROW X TOGETHER feat. Seori",
+          "listens": 3,
           "trackNumber": 3,
           "discNumber": 1,
-          "durationSeconds": 198,
-          "playCount": 2
+          "durationSeconds": 203,
+          "playCount": 3,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
         },
         {
-          "title": "Emergency",
-          "artist": "ATEEZ",
-          "contributingArtist": "ATEEZ",
-          "listens": 2,
+          "title": "Anti-Romantic",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 3,
           "trackNumber": 2,
           "discNumber": 1,
-          "durationSeconds": 179,
-          "playCount": 2
+          "durationSeconds": 216,
+          "playCount": 3,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
         },
         {
-          "title": "Everything",
-          "artist": "종호",
-          "contributingArtist": "종호",
-          "listens": 2,
-          "trackNumber": 11,
+          "title": "LO$ER=LO♡ER",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 3,
+          "trackNumber": 1,
           "discNumber": 1,
-          "durationSeconds": 227,
-          "playCount": 2
+          "durationSeconds": 199,
+          "playCount": 3,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
         },
         {
-          "title": "FIN: WILL",
-          "artist": "ATEEZ",
-          "contributingArtist": "ATEEZ",
-          "listens": 2,
-          "trackNumber": 12,
-          "discNumber": 1,
-          "durationSeconds": 183,
-          "playCount": 2
-        },
-        {
-          "title": "IT's You",
-          "artist": "여상, 산 & 우영",
-          "contributingArtist": "여상, 산 & 우영",
+          "title": "Dear Sputnik (디어 스푸트니크)",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
           "listens": 2,
           "trackNumber": 9,
           "discNumber": 1,
-          "durationSeconds": 210,
-          "playCount": 2
+          "durationSeconds": 197,
+          "playCount": 2,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
         },
         {
-          "title": "MATZ",
-          "artist": "홍중 & 성화",
-          "contributingArtist": "홍중 & 성화",
-          "listens": 2,
-          "trackNumber": 8,
-          "discNumber": 1,
-          "durationSeconds": 207,
-          "playCount": 2
-        },
-        {
-          "title": "WE KNOW",
-          "artist": "ATEEZ",
-          "contributingArtist": "ATEEZ",
-          "listens": 2,
-          "trackNumber": 1,
-          "discNumber": 1,
-          "durationSeconds": 229,
-          "playCount": 2
-        },
-        {
-          "title": "Youth",
-          "artist": "윤호 & 민기",
-          "contributingArtist": "윤호 & 민기",
+          "title": "Frost",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
           "listens": 2,
           "trackNumber": 10,
           "discNumber": 1,
-          "durationSeconds": 210,
-          "playCount": 2
+          "durationSeconds": 196,
+          "playCount": 2,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
         },
         {
-          "title": "Crescent Part. 2",
-          "artist": "ATEEZ",
-          "contributingArtist": "ATEEZ",
-          "listens": 1,
-          "trackNumber": 6,
-          "discNumber": 1,
-          "durationSeconds": 56,
-          "playCount": 1
-        },
-        {
-          "title": "Dreamy Day (꿈날 (Dreamy Day))",
-          "artist": "ATEEZ",
-          "contributingArtist": "ATEEZ",
-          "listens": 1,
-          "trackNumber": 7,
-          "discNumber": 1,
-          "durationSeconds": 207,
-          "playCount": 1
-        },
-        {
-          "title": "Silver Light",
-          "artist": "ATEEZ",
-          "contributingArtist": "ATEEZ",
-          "listens": 1,
+          "title": "Ice Cream (소악행)",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 2,
           "trackNumber": 5,
           "discNumber": 1,
-          "durationSeconds": 231,
-          "playCount": 1
+          "durationSeconds": 206,
+          "playCount": 2,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
+        },
+        {
+          "title": "Magic",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 2,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 161,
+          "playCount": 2,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
+        },
+        {
+          "title": "MOA Diary (Dubaddu Wari Wari) (교환일기 (두밧두 와리와리))",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 2,
+          "trackNumber": 8,
+          "discNumber": 1,
+          "durationSeconds": 189,
+          "playCount": 2,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
+        },
+        {
+          "title": "No Rules",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 2,
+          "trackNumber": 7,
+          "discNumber": 1,
+          "durationSeconds": 188,
+          "playCount": 2,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
+        },
+        {
+          "title": "What if I had been that PUMA (밸런스 게임)",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 2,
+          "trackNumber": 6,
+          "discNumber": 1,
+          "durationSeconds": 214,
+          "playCount": 2,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
+        },
+        {
+          "title": "0X1=LOVESONG (I Know I Love You) (Emocore Mix)",
+          "artist": "TOMORROW X TOGETHER feat. Seori",
+          "contributingArtist": "TOMORROW X TOGETHER feat. Seori",
+          "listens": 1,
+          "trackNumber": 11,
+          "discNumber": 1,
+          "durationSeconds": 218,
+          "playCount": 1,
+          "catalogNumbers": [
+            "BHE0082"
+          ]
         }
       ],
       "mostListenedTrack": {
-        "title": "ARRIBA",
-        "artist": "ATEEZ",
+        "title": "0X1=LOVESONG (I Know I Love You)",
+        "artist": "TOMORROW X TOGETHER feat. Seori",
+        "listens": 3
+      },
+      "coverSrc": "/images/albums/wmpl-imported/tomorrow-x-together_the-chaos-chapter-fight-or-escape.jpg",
+      "coverAlt": "The Chaos Chapter: FIGHT OR ESCAPE album cover"
+    },
+    {
+      "album": "Sense of Wonder (センス・オブ・ワンダー)",
+      "artist": "Sou",
+      "catalogNumbers": [
+        "KICS-94155"
+      ],
+      "trackCount": 20,
+      "totalListens": 23,
+      "tracks": [
+        {
+          "title": "Kotoba Nokori (ことばのこり)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 2,
+          "trackNumber": 10,
+          "discNumber": 1,
+          "durationSeconds": 236,
+          "playCount": 3,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Nero (ネロ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 2,
+          "trackNumber": 5,
+          "discNumber": 1,
+          "durationSeconds": 210,
+          "playCount": 2,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Sekai wo Inuite (世界を射抜いて)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 2,
+          "trackNumber": 3,
+          "discNumber": 1,
+          "durationSeconds": 224,
+          "playCount": 2,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Bubble (バブル)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 11,
+          "discNumber": 1,
+          "durationSeconds": 268,
+          "playCount": 2,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Bubble [Live: inside 2024] (バブル)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 20,
+          "discNumber": 2,
+          "durationSeconds": 267,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "COSMIC BEAT",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 237,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Eisei Kikou (衛星紀行)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 12,
+          "discNumber": 1,
+          "durationSeconds": 208,
+          "playCount": 2,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "High Heels (ハイヒール)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 9,
+          "discNumber": 1,
+          "durationSeconds": 205,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "High Heels [Live: Orbit 2023] (ハイヒール)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 16,
+          "discNumber": 2,
+          "durationSeconds": 208,
+          "playCount": 2,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Hoshi no Ouji Sama [Live: Orbit 2023] (星の王子サマ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 18,
+          "discNumber": 2,
+          "durationSeconds": 202,
+          "playCount": 2,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "KICK BACK [Live: inside 2024]",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 19,
+          "discNumber": 2,
+          "durationSeconds": 215,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "KOHAKU",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 203,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Nero [Live: Orbit 2023] (ネロ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 15,
+          "discNumber": 2,
+          "durationSeconds": 216,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "One Last Kiss [Live: Orbit 2023]",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 14,
+          "discNumber": 2,
+          "durationSeconds": 264,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Ravi [Live: Orbit 2023] (ラヴィ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 13,
+          "discNumber": 2,
+          "durationSeconds": 199,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Redirect (リダイレクト)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 8,
+          "discNumber": 1,
+          "durationSeconds": 194,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Sekai Jumyou to Saigo no Ichinichi [Live: Orbit 2023] (世界寿命と最後の一日)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 17,
+          "discNumber": 2,
+          "durationSeconds": 269,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Sense of Wonder (センス・オブ・ワンダー)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 7,
+          "discNumber": 1,
+          "durationSeconds": 255,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "Tsukiyo no Takuto (月夜のタクト)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 6,
+          "discNumber": 1,
+          "durationSeconds": 210,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        },
+        {
+          "title": "WHAT",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 210,
+          "playCount": 1,
+          "catalogNumbers": [
+            "KICS-94155"
+          ]
+        }
+      ],
+      "mostListenedTrack": {
+        "title": "Kotoba Nokori (ことばのこり)",
+        "artist": "Sou",
         "listens": 2
       },
-      "coverSrc": "/images/albums/wmpl-imported/ateez_the-world-ep-fin-will.jpg",
-      "coverAlt": "THE WORLD EP. FIN: WILL album cover"
+      "coverSrc": "/images/albums/wmpl-imported/sou-sense_of_wonder.jpg",
+      "coverAlt": "Sense of Wonder (センス・オブ・ワンダー) album cover"
+    },
+    {
+      "album": "oyasumi",
+      "artist": "Eve × ゆりん",
+      "catalogNumbers": [
+        "oyasumi-0001"
+      ],
+      "trackCount": 6,
+      "totalListens": 18,
+      "tracks": [
+        {
+          "title": "Hello Goodbye no Housoku (ハローグッバイの法則)",
+          "artist": "ゆりん",
+          "contributingArtist": "ゆりん",
+          "listens": 4,
+          "trackNumber": 3,
+          "discNumber": 1,
+          "durationSeconds": 221,
+          "playCount": 4,
+          "catalogNumbers": [
+            "oyasumi-0001"
+          ]
+        },
+        {
+          "title": "Zzz・・・",
+          "artist": "ゆりん",
+          "contributingArtist": "ゆりん",
+          "listens": 4,
+          "trackNumber": 6,
+          "discNumber": 1,
+          "durationSeconds": 266,
+          "playCount": 4,
+          "catalogNumbers": [
+            "oyasumi-0001"
+          ]
+        },
+        {
+          "title": "Aizoukan no UFO (愛憎感のユーエフオー) (oyasumi Ver.)",
+          "artist": "Eve × ゆりん",
+          "contributingArtist": "Eve × ゆりん",
+          "listens": 3,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 215,
+          "playCount": 3,
+          "catalogNumbers": [
+            "oyasumi-0001"
+          ]
+        },
+        {
+          "title": "Oyasumi (おやすみ)",
+          "artist": "Eve",
+          "contributingArtist": "Eve",
+          "listens": 3,
+          "trackNumber": 5,
+          "discNumber": 1,
+          "durationSeconds": 213,
+          "playCount": 3,
+          "catalogNumbers": [
+            "oyasumi-0001"
+          ]
+        },
+        {
+          "title": "Uchuu Ryokou (うちゅうりょこう)",
+          "artist": "Eve × ゆりん",
+          "contributingArtist": "Eve × ゆりん",
+          "listens": 3,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 188,
+          "playCount": 3,
+          "catalogNumbers": [
+            "oyasumi-0001"
+          ]
+        },
+        {
+          "title": "Teitei Shinjae (ていていしんじゃえ)",
+          "artist": "Eve",
+          "contributingArtist": "Eve",
+          "listens": 1,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 224,
+          "playCount": 1,
+          "catalogNumbers": [
+            "oyasumi-0001"
+          ]
+        }
+      ],
+      "mostListenedTrack": {
+        "title": "Hello Goodbye no Housoku (ハローグッバイの法則)",
+        "artist": "ゆりん",
+        "listens": 4
+      },
+      "coverSrc": "/images/albums/wmpl-imported/eve_oyasumi.jpg",
+      "coverAlt": "oyasumi album cover"
     },
     {
       "album": "Starboy",
@@ -20816,261 +21351,204 @@
       "coverAlt": "Starboy album cover"
     },
     {
-      "album": "oyasumi",
-      "artist": "Eve × ゆりん",
+      "album": "SUNRISE",
+      "artist": "Sou x Isubokuro x Wolpiscarter",
       "catalogNumbers": [
-        "oyasumi-0001"
+        "WIS-0002"
       ],
-      "trackCount": 6,
-      "totalListens": 15,
-      "tracks": [
-        {
-          "title": "Hello Goodbye no Housoku (ハローグッバイの法則)",
-          "artist": "ゆりん",
-          "contributingArtist": "ゆりん",
-          "listens": 4,
-          "trackNumber": 3,
-          "discNumber": 1,
-          "durationSeconds": 221,
-          "playCount": 4,
-          "catalogNumbers": [
-            "oyasumi-0001"
-          ]
-        },
-        {
-          "title": "Aizoukan no UFO (愛憎感のユーエフオー) (oyasumi Ver.)",
-          "artist": "Eve × ゆりん",
-          "contributingArtist": "Eve × ゆりん",
-          "listens": 3,
-          "trackNumber": 4,
-          "discNumber": 1,
-          "durationSeconds": 215,
-          "playCount": 3,
-          "catalogNumbers": [
-            "oyasumi-0001"
-          ]
-        },
-        {
-          "title": "Zzz・・・",
-          "artist": "ゆりん",
-          "contributingArtist": "ゆりん",
-          "listens": 3,
-          "trackNumber": 6,
-          "discNumber": 1,
-          "durationSeconds": 266,
-          "playCount": 4,
-          "catalogNumbers": [
-            "oyasumi-0001"
-          ]
-        },
-        {
-          "title": "Oyasumi (おやすみ)",
-          "artist": "Eve",
-          "contributingArtist": "Eve",
-          "listens": 2,
-          "trackNumber": 5,
-          "discNumber": 1,
-          "durationSeconds": 213,
-          "playCount": 3,
-          "catalogNumbers": [
-            "oyasumi-0001"
-          ]
-        },
-        {
-          "title": "Uchuu Ryokou (うちゅうりょこう)",
-          "artist": "Eve × ゆりん",
-          "contributingArtist": "Eve × ゆりん",
-          "listens": 2,
-          "trackNumber": 1,
-          "discNumber": 1,
-          "durationSeconds": 188,
-          "playCount": 3,
-          "catalogNumbers": [
-            "oyasumi-0001"
-          ]
-        },
-        {
-          "title": "Teitei Shinjae (ていていしんじゃえ)",
-          "artist": "Eve",
-          "contributingArtist": "Eve",
-          "listens": 1,
-          "trackNumber": 2,
-          "discNumber": 1,
-          "durationSeconds": 224,
-          "playCount": 1,
-          "catalogNumbers": [
-            "oyasumi-0001"
-          ]
-        }
-      ],
-      "mostListenedTrack": {
-        "title": "Hello Goodbye no Housoku (ハローグッバイの法則)",
-        "artist": "ゆりん",
-        "listens": 4
-      },
-      "coverSrc": "/images/albums/wmpl-imported/eve_oyasumi.jpg",
-      "coverAlt": "oyasumi album cover"
-    },
-    {
-      "album": "The Chaos Chapter: FIGHT OR ESCAPE",
-      "artist": "TOMORROW X TOGETHER",
-      "catalogNumbers": [
-        "BHE0082"
-      ],
-      "trackCount": 11,
+      "trackCount": 14,
       "totalListens": 14,
       "tracks": [
         {
-          "title": "0X1=LOVESONG (I Know I Love You)",
-          "artist": "TOMORROW X TOGETHER feat. Seori",
-          "contributingArtist": "TOMORROW X TOGETHER feat. Seori",
-          "listens": 2,
+          "title": "Ai no Katamari (愛のかたまり)",
+          "artist": "いすぼくろ",
+          "contributingArtist": "いすぼくろ; ウォルピスカーター; Sou",
+          "listens": 1,
+          "trackNumber": 14,
+          "discNumber": 1,
+          "durationSeconds": 220,
+          "playCount": 1,
+          "catalogNumbers": [
+            "WIS-0002"
+          ]
+        },
+        {
+          "title": "Akuta no Heya wa Sabiiro ni Shizumu (芥の部屋は錆色に沈む)",
+          "artist": "ウォルピスカーター",
+          "contributingArtist": "ウォルピスカーター",
+          "listens": 1,
+          "trackNumber": 6,
+          "discNumber": 1,
+          "durationSeconds": 255,
+          "playCount": 1,
+          "catalogNumbers": [
+            "WIS-0002"
+          ]
+        },
+        {
+          "title": "Aun no Beats (阿吽のビーツ)",
+          "artist": "いすぼくろ",
+          "contributingArtist": "いすぼくろ",
+          "listens": 1,
           "trackNumber": 3,
           "discNumber": 1,
-          "durationSeconds": 203,
-          "playCount": 2,
-          "catalogNumbers": [
-            "BHE0082"
-          ]
-        },
-        {
-          "title": "Anti-Romantic",
-          "artist": "TOMORROW X TOGETHER",
-          "contributingArtist": "TOMORROW X TOGETHER",
-          "listens": 2,
-          "trackNumber": 2,
-          "discNumber": 1,
-          "durationSeconds": 216,
-          "playCount": 2,
-          "catalogNumbers": [
-            "BHE0082"
-          ]
-        },
-        {
-          "title": "LO$ER=LO♡ER",
-          "artist": "TOMORROW X TOGETHER",
-          "contributingArtist": "TOMORROW X TOGETHER",
-          "listens": 2,
-          "trackNumber": 1,
-          "discNumber": 1,
-          "durationSeconds": 199,
-          "playCount": 2,
-          "catalogNumbers": [
-            "BHE0082"
-          ]
-        },
-        {
-          "title": "0X1=LOVESONG (I Know I Love You) (Emocore Mix)",
-          "artist": "TOMORROW X TOGETHER feat. Seori",
-          "contributingArtist": "TOMORROW X TOGETHER feat. Seori",
-          "listens": 1,
-          "trackNumber": 11,
-          "discNumber": 1,
-          "durationSeconds": 218,
+          "durationSeconds": 208,
           "playCount": 1,
           "catalogNumbers": [
-            "BHE0082"
+            "WIS-0002"
           ]
         },
         {
-          "title": "Dear Sputnik (디어 스푸트니크)",
-          "artist": "TOMORROW X TOGETHER",
-          "contributingArtist": "TOMORROW X TOGETHER",
+          "title": "Brain Fluid Explosion Girl (脳漿炸裂ガール)",
+          "artist": "Sou",
+          "contributingArtist": "Sou; いすぼくろ",
           "listens": 1,
-          "trackNumber": 9,
+          "trackNumber": 12,
           "discNumber": 1,
-          "durationSeconds": 197,
+          "durationSeconds": 194,
           "playCount": 1,
           "catalogNumbers": [
-            "BHE0082"
+            "WIS-0002"
           ]
         },
         {
-          "title": "Frost",
-          "artist": "TOMORROW X TOGETHER",
-          "contributingArtist": "TOMORROW X TOGETHER",
-          "listens": 1,
-          "trackNumber": 10,
-          "discNumber": 1,
-          "durationSeconds": 196,
-          "playCount": 1,
-          "catalogNumbers": [
-            "BHE0082"
-          ]
-        },
-        {
-          "title": "Ice Cream (소악행)",
-          "artist": "TOMORROW X TOGETHER",
-          "contributingArtist": "TOMORROW X TOGETHER",
-          "listens": 1,
-          "trackNumber": 5,
-          "discNumber": 1,
-          "durationSeconds": 206,
-          "playCount": 1,
-          "catalogNumbers": [
-            "BHE0082"
-          ]
-        },
-        {
-          "title": "Magic",
-          "artist": "TOMORROW X TOGETHER",
-          "contributingArtist": "TOMORROW X TOGETHER",
+          "title": "Charles (シャルル)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
           "listens": 1,
           "trackNumber": 4,
           "discNumber": 1,
-          "durationSeconds": 161,
+          "durationSeconds": 230,
           "playCount": 1,
           "catalogNumbers": [
-            "BHE0082"
+            "WIS-0002"
           ]
         },
         {
-          "title": "MOA Diary (Dubaddu Wari Wari) (교환일기 (두밧두 와리와리))",
-          "artist": "TOMORROW X TOGETHER",
-          "contributingArtist": "TOMORROW X TOGETHER",
+          "title": "Dear Doppelganger (拝啓ドッペルゲンガー)",
+          "artist": "ウォルピスカーター",
+          "contributingArtist": "ウォルピスカーター; Sou",
+          "listens": 1,
+          "trackNumber": 7,
+          "discNumber": 1,
+          "durationSeconds": 262,
+          "playCount": 1,
+          "catalogNumbers": [
+            "WIS-0002"
+          ]
+        },
+        {
+          "title": "Dreamless Dreams (ドリームレスドリームス)",
+          "artist": "いすぼくろ",
+          "contributingArtist": "いすぼくろ",
           "listens": 1,
           "trackNumber": 8,
           "discNumber": 1,
-          "durationSeconds": 189,
+          "durationSeconds": 228,
           "playCount": 1,
           "catalogNumbers": [
-            "BHE0082"
+            "WIS-0002"
           ]
         },
         {
-          "title": "No Rules",
-          "artist": "TOMORROW X TOGETHER",
-          "contributingArtist": "TOMORROW X TOGETHER",
+          "title": "Hated by Life Itself (命に嫌われている)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
           "listens": 1,
-          "trackNumber": 7,
+          "trackNumber": 9,
+          "discNumber": 1,
+          "durationSeconds": 277,
+          "playCount": 1,
+          "catalogNumbers": [
+            "WIS-0002"
+          ]
+        },
+        {
+          "title": "It's Just Life (命ばっかり)",
+          "artist": "Sou",
+          "contributingArtist": "Sou; いすぼくろ",
+          "listens": 1,
+          "trackNumber": 5,
+          "discNumber": 1,
+          "durationSeconds": 253,
+          "playCount": 1,
+          "catalogNumbers": [
+            "WIS-0002"
+          ]
+        },
+        {
+          "title": "Kidoairaku (キドアイラク)",
+          "artist": "ウォルピスカーター",
+          "contributingArtist": "ウォルピスカーター; Sou",
+          "listens": 1,
+          "trackNumber": 11,
+          "discNumber": 1,
+          "durationSeconds": 235,
+          "playCount": 1,
+          "catalogNumbers": [
+            "WIS-0002"
+          ]
+        },
+        {
+          "title": "Law-evading Rock (脱法ロック)",
+          "artist": "いすぼくろ",
+          "contributingArtist": "いすぼくろ; ウォルピスカーター; Sou",
+          "listens": 1,
+          "trackNumber": 1,
           "discNumber": 1,
           "durationSeconds": 188,
           "playCount": 1,
           "catalogNumbers": [
-            "BHE0082"
+            "WIS-0002"
           ]
         },
         {
-          "title": "What if I had been that PUMA (밸런스 게임)",
-          "artist": "TOMORROW X TOGETHER",
-          "contributingArtist": "TOMORROW X TOGETHER",
+          "title": "Roki (ロキ)",
+          "artist": "いすぼくろ",
+          "contributingArtist": "いすぼくろ; ウォルピスカーター",
           "listens": 1,
-          "trackNumber": 6,
+          "trackNumber": 13,
           "discNumber": 1,
-          "durationSeconds": 214,
+          "durationSeconds": 229,
           "playCount": 1,
           "catalogNumbers": [
-            "BHE0082"
+            "WIS-0002"
+          ]
+        },
+        {
+          "title": "Shuuten (終点)",
+          "artist": "ウォルピスカーター",
+          "contributingArtist": "ウォルピスカーター",
+          "listens": 1,
+          "trackNumber": 10,
+          "discNumber": 1,
+          "durationSeconds": 205,
+          "playCount": 1,
+          "catalogNumbers": [
+            "WIS-0002"
+          ]
+        },
+        {
+          "title": "Susume★JINSEI Koushinkyoku (進め★JINSEI行進曲)",
+          "artist": "いすぼくろ",
+          "contributingArtist": "いすぼくろ; ウォルピスカーター",
+          "listens": 1,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 275,
+          "playCount": 1,
+          "catalogNumbers": [
+            "WIS-0002"
           ]
         }
       ],
       "mostListenedTrack": {
-        "title": "0X1=LOVESONG (I Know I Love You)",
-        "artist": "TOMORROW X TOGETHER feat. Seori",
-        "listens": 2
+        "title": "Ai no Katamari (愛のかたまり)",
+        "artist": "いすぼくろ",
+        "listens": 1
       },
-      "coverSrc": "/images/albums/wmpl-imported/tomorrow-x-together_the-chaos-chapter-fight-or-escape.jpg",
-      "coverAlt": "The Chaos Chapter: FIGHT OR ESCAPE album cover"
+      "coverSrc": "/images/albums/wmpl-imported/sou-x-isubokuro-x-wolpiscarter_sunrise.jpg",
+      "coverAlt": "SUNRISE album cover"
     },
     {
       "album": "LOST CORNER",
@@ -21351,6 +21829,346 @@
       "coverAlt": "LOST CORNER album cover"
     },
     {
+      "album": "GOLDEN HOUR : Part.4",
+      "artist": "ATEEZ",
+      "catalogNumbers": [],
+      "trackCount": 5,
+      "totalListens": 10,
+      "tracks": [
+        {
+          "title": "NASA",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 3,
+          "trackNumber": 3,
+          "discNumber": 1,
+          "durationSeconds": 192,
+          "playCount": 3
+        },
+        {
+          "title": "Adrenaline",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 2,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 219,
+          "playCount": 2
+        },
+        {
+          "title": "Choose",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 2,
+          "trackNumber": 5,
+          "discNumber": 1,
+          "durationSeconds": 185,
+          "playCount": 2
+        },
+        {
+          "title": "Ghost",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 2,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 169,
+          "playCount": 2
+        },
+        {
+          "title": "On The Road",
+          "artist": "ATEEZ",
+          "contributingArtist": "ATEEZ",
+          "listens": 1,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 205,
+          "playCount": 1
+        }
+      ],
+      "mostListenedTrack": {
+        "title": "NASA",
+        "artist": "ATEEZ",
+        "listens": 3
+      },
+      "coverSrc": "/images/albums/wmpl-imported/ateez_golden-hour-part-4.jpg",
+      "coverAlt": "GOLDEN HOUR : Part.4 album cover"
+    },
+    {
+      "album": "Utopia",
+      "artist": "Sou",
+      "catalogNumbers": [
+        "TYCT-69173"
+      ],
+      "trackCount": 7,
+      "totalListens": 8,
+      "tracks": [
+        {
+          "title": "Mr. Fixer (ミスターフィクサー)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 2,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 220,
+          "playCount": 2,
+          "catalogNumbers": [
+            "TYCT-69173"
+          ]
+        },
+        {
+          "title": "Imperial Boy (インペリアルボーイ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 265,
+          "playCount": 2,
+          "catalogNumbers": [
+            "TYCT-69173"
+          ]
+        },
+        {
+          "title": "Kouign Amannda (クイニーアマンダ)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 3,
+          "discNumber": 1,
+          "durationSeconds": 307,
+          "playCount": 2,
+          "catalogNumbers": [
+            "TYCT-69173"
+          ]
+        },
+        {
+          "title": "Mou Aenai to Omou (もう会えないと思う)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 6,
+          "discNumber": 1,
+          "durationSeconds": 239,
+          "playCount": 1,
+          "catalogNumbers": [
+            "TYCT-69173"
+          ]
+        },
+        {
+          "title": "Utopia (ユートピア)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 7,
+          "discNumber": 1,
+          "durationSeconds": 232,
+          "playCount": 1,
+          "catalogNumbers": [
+            "TYCT-69173"
+          ]
+        },
+        {
+          "title": "Warumono (悪者)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 225,
+          "playCount": 1,
+          "catalogNumbers": [
+            "TYCT-69173"
+          ]
+        },
+        {
+          "title": "Zennin Janai (善人じゃない)",
+          "artist": "Sou",
+          "contributingArtist": "Sou",
+          "listens": 1,
+          "trackNumber": 5,
+          "discNumber": 1,
+          "durationSeconds": 250,
+          "playCount": 1,
+          "catalogNumbers": [
+            "TYCT-69173"
+          ]
+        }
+      ],
+      "mostListenedTrack": {
+        "title": "Mr. Fixer (ミスターフィクサー)",
+        "artist": "Sou",
+        "listens": 2
+      },
+      "coverSrc": "/images/albums/wmpl-imported/sou-utopia.jpg",
+      "coverAlt": "Utopia album cover"
+    },
+    {
+      "album": "セツナハナビ (Setsuna Hanabi)",
+      "artist": "TOMORROW X TOGETHER",
+      "catalogNumbers": [],
+      "trackCount": 4,
+      "totalListens": 8,
+      "tracks": [
+        {
+          "title": "Nice to Meet Ya",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 2,
+          "trackNumber": 3,
+          "discNumber": 1,
+          "durationSeconds": 204,
+          "playCount": 2
+        },
+        {
+          "title": "Silence",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 2,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 202,
+          "playCount": 2
+        },
+        {
+          "title": "セツナハナビ (Setsuna Hanabi)",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 2,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 173,
+          "playCount": 2
+        },
+        {
+          "title": "セツナハナビ (Setsuna Hanabi) (夏宵 Ver.)",
+          "artist": "TOMORROW X TOGETHER",
+          "contributingArtist": "TOMORROW X TOGETHER",
+          "listens": 2,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 170,
+          "playCount": 2
+        }
+      ],
+      "mostListenedTrack": {
+        "title": "Nice to Meet Ya",
+        "artist": "TOMORROW X TOGETHER",
+        "listens": 2
+      },
+      "coverSrc": "/images/albums/wmpl-imported/tomorrow-x-together_setsuna-hanabi.jpg",
+      "coverAlt": "セツナハナビ (Setsuna Hanabi) album cover"
+    },
+    {
+      "album": "Riot of color",
+      "artist": "Riot of color",
+      "catalogNumbers": [
+        "ROC-0001"
+      ],
+      "trackCount": 7,
+      "totalListens": 6,
+      "tracks": [
+        {
+          "title": "diary",
+          "artist": "KK",
+          "contributingArtist": "KK",
+          "listens": 1,
+          "trackNumber": 5,
+          "discNumber": 1,
+          "durationSeconds": 352,
+          "playCount": 1,
+          "catalogNumbers": [
+            "ROC-0001"
+          ]
+        },
+        {
+          "title": "Fuurai (風来)",
+          "artist": "夏代孝明",
+          "contributingArtist": "夏代孝明",
+          "listens": 1,
+          "trackNumber": 4,
+          "discNumber": 1,
+          "durationSeconds": 190,
+          "playCount": 1,
+          "catalogNumbers": [
+            "ROC-0001"
+          ]
+        },
+        {
+          "title": "Hitokuchi Choudai! (ひとくち頂戴！)",
+          "artist": "ゆりん",
+          "contributingArtist": "ゆりん",
+          "listens": 1,
+          "trackNumber": 3,
+          "discNumber": 1,
+          "durationSeconds": 281,
+          "playCount": 1,
+          "catalogNumbers": [
+            "ROC-0001"
+          ]
+        },
+        {
+          "title": "Insomnia (インソムニア)",
+          "artist": "Eve",
+          "contributingArtist": "Eve",
+          "listens": 1,
+          "trackNumber": 2,
+          "discNumber": 1,
+          "durationSeconds": 231,
+          "playCount": 1,
+          "catalogNumbers": [
+            "ROC-0001"
+          ]
+        },
+        {
+          "title": "Left Behind",
+          "artist": "kradness",
+          "contributingArtist": "kradness",
+          "listens": 1,
+          "trackNumber": 6,
+          "discNumber": 1,
+          "durationSeconds": 266,
+          "playCount": 1,
+          "catalogNumbers": [
+            "ROC-0001"
+          ]
+        },
+        {
+          "title": "Riot of color",
+          "artist": "Riot of color",
+          "contributingArtist": "Riot of color",
+          "listens": 1,
+          "trackNumber": 7,
+          "discNumber": 1,
+          "durationSeconds": 236,
+          "playCount": 1,
+          "catalogNumbers": [
+            "ROC-0001"
+          ]
+        },
+        {
+          "title": "Hagokuden Exodus (破獄伝エクソダス)",
+          "artist": "S!N",
+          "contributingArtist": "S!N",
+          "listens": 0,
+          "trackNumber": 1,
+          "discNumber": 1,
+          "durationSeconds": 228,
+          "playCount": 0,
+          "catalogNumbers": [
+            "ROC-0001"
+          ]
+        }
+      ],
+      "mostListenedTrack": {
+        "title": "diary",
+        "artist": "KK",
+        "listens": 1
+      },
+      "coverSrc": "/images/albums/wmpl-imported/riot-of-color_riot-of-color.jpg",
+      "coverAlt": "Riot of color album cover"
+    },
+    {
       "album": "The Ocean Waves (海がきこえる)",
       "artist": "Shigeru Nagata",
       "catalogNumbers": [
@@ -21497,206 +22315,6 @@
       },
       "coverSrc": "/images/albums/wmpl-imported/shigeru-nagata_the-ocean-waves-original-soundtrack.jpg",
       "coverAlt": "The Ocean Waves (海がきこえる) album cover"
-    },
-    {
-      "album": "SUNRISE",
-      "artist": "Sou x Isubokuro x Wolpiscarter",
-      "catalogNumbers": [
-        "WIS-0002"
-      ],
-      "trackCount": 14,
-      "totalListens": 4,
-      "tracks": [
-        {
-          "title": "Aun no Beats (阿吽のビーツ)",
-          "artist": "いすぼくろ",
-          "contributingArtist": "いすぼくろ",
-          "listens": 1,
-          "trackNumber": 3,
-          "discNumber": 1,
-          "durationSeconds": 208,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Charles (シャルル)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 1,
-          "trackNumber": 4,
-          "discNumber": 1,
-          "durationSeconds": 230,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Law-evading Rock (脱法ロック)",
-          "artist": "いすぼくろ",
-          "contributingArtist": "いすぼくろ; ウォルピスカーター; Sou",
-          "listens": 1,
-          "trackNumber": 1,
-          "discNumber": 1,
-          "durationSeconds": 188,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Susume★JINSEI Koushinkyoku (進め★JINSEI行進曲)",
-          "artist": "いすぼくろ",
-          "contributingArtist": "いすぼくろ; ウォルピスカーター",
-          "listens": 1,
-          "trackNumber": 2,
-          "discNumber": 1,
-          "durationSeconds": 275,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Ai no Katamari (愛のかたまり)",
-          "artist": "いすぼくろ",
-          "contributingArtist": "いすぼくろ; ウォルピスカーター; Sou",
-          "listens": 0,
-          "trackNumber": 14,
-          "discNumber": 1,
-          "durationSeconds": 220,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Akuta no Heya wa Sabiiro ni Shizumu (芥の部屋は錆色に沈む)",
-          "artist": "ウォルピスカーター",
-          "contributingArtist": "ウォルピスカーター",
-          "listens": 0,
-          "trackNumber": 6,
-          "discNumber": 1,
-          "durationSeconds": 255,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Brain Fluid Explosion Girl (脳漿炸裂ガール)",
-          "artist": "Sou",
-          "contributingArtist": "Sou; いすぼくろ",
-          "listens": 0,
-          "trackNumber": 12,
-          "discNumber": 1,
-          "durationSeconds": 194,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Dear Doppelganger (拝啓ドッペルゲンガー)",
-          "artist": "ウォルピスカーター",
-          "contributingArtist": "ウォルピスカーター; Sou",
-          "listens": 0,
-          "trackNumber": 7,
-          "discNumber": 1,
-          "durationSeconds": 262,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Dreamless Dreams (ドリームレスドリームス)",
-          "artist": "いすぼくろ",
-          "contributingArtist": "いすぼくろ",
-          "listens": 0,
-          "trackNumber": 8,
-          "discNumber": 1,
-          "durationSeconds": 228,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Hated by Life Itself (命に嫌われている)",
-          "artist": "Sou",
-          "contributingArtist": "Sou",
-          "listens": 0,
-          "trackNumber": 9,
-          "discNumber": 1,
-          "durationSeconds": 277,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "It's Just Life (命ばっかり)",
-          "artist": "Sou",
-          "contributingArtist": "Sou; いすぼくろ",
-          "listens": 0,
-          "trackNumber": 5,
-          "discNumber": 1,
-          "durationSeconds": 253,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Kidoairaku (キドアイラク)",
-          "artist": "ウォルピスカーター",
-          "contributingArtist": "ウォルピスカーター; Sou",
-          "listens": 0,
-          "trackNumber": 11,
-          "discNumber": 1,
-          "durationSeconds": 235,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Roki (ロキ)",
-          "artist": "いすぼくろ",
-          "contributingArtist": "いすぼくろ; ウォルピスカーター",
-          "listens": 0,
-          "trackNumber": 13,
-          "discNumber": 1,
-          "durationSeconds": 229,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        },
-        {
-          "title": "Shuuten (終点)",
-          "artist": "ウォルピスカーター",
-          "contributingArtist": "ウォルピスカーター",
-          "listens": 0,
-          "trackNumber": 10,
-          "discNumber": 1,
-          "durationSeconds": 205,
-          "playCount": 1,
-          "catalogNumbers": [
-            "WIS-0002"
-          ]
-        }
-      ],
-      "mostListenedTrack": {
-        "title": "Aun no Beats (阿吽のビーツ)",
-        "artist": "いすぼくろ",
-        "listens": 1
-      },
-      "coverSrc": "/images/albums/wmpl-imported/sou-x-isubokuro-x-wolpiscarter_sunrise.jpg",
-      "coverAlt": "SUNRISE album cover"
     },
     {
       "album": "Under Blue",

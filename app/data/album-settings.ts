@@ -73,6 +73,8 @@ export const albumSettings: AlbumSettings = {
 
     },
 
+    "GOLDEN HOUR : Part.4": {},
+
     "House of Balloons": {
       visibility: "hide",
       favorite: true,
@@ -146,9 +148,13 @@ export const albumSettings: AlbumSettings = {
       favoriteTrackTitle: "Bad Elixir"
     },
 
+    "Riot of color": {},
+
     "Round Robin": {
       favoriteTrackTitle: "Hantaishasen (反対車線)",
     },
+
+    "Sense of Wonder (センス・オブ・ワンダー)": {},
 
     "SHUFFLE": {},
 
@@ -201,6 +207,8 @@ export const albumSettings: AlbumSettings = {
       notes: "Iconic indie game, I've been a huge fan of the soundtrack ever since fourth grade, which was about 2015 for me lol\n\nFavorite: Home\n\n"
     },
 
+    "Utopia": {},
+
     "Vessel": {
       favorite: true,
       favoriteTrackTitle: "Ode to Sleep"
@@ -229,6 +237,8 @@ export const albumSettings: AlbumSettings = {
     "ウェザーステーション": {
       favoriteTrackTitle: "Postshelter (ポストシェルター)"
     },
+
+    "セツナハナビ (Setsuna Hanabi)": {},
 
     "廻人": {
       favoriteTrackTitle: "Taikutsuwo Saienshinaide (退屈を再演しないで)"
