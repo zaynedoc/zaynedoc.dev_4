@@ -52,8 +52,8 @@
   text-wrap: balance;
 }
 
-.intro h1 a:not(:hover, :focus-visible) {
-  text-decoration: none;
+.intro p a {
+  white-space: nowrap;
 }
 
 .brackets,
@@ -83,6 +83,7 @@
   display: inline-block;
 }
 
+.intro p a span,
 .links a span {
   font-family: "Zalando Sans SemiExpanded", sans-serif;
 }

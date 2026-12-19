@@ -52,7 +52,9 @@ export default function Home() {
           <p>
             I focus on full-stack engineering and cloud infrastructure. I’m
             currently studying for my bachelor’s in information technology at{" "}
-            <a href="https://www.ucf.edu/" rel="noreferrer" target="_blank">UCF</a>.
+            <a href="https://www.ucf.edu/" rel="noreferrer" target="_blank">
+              UCF <span aria-hidden="true">↗</span>
+            </a>.
           </p>
         </header>
 

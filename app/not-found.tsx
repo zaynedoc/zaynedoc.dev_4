@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SiteNavigation } from "./components/site-navigation";
+import { SiteHeader, SiteNavigation } from "./components/site-navigation";
 
 export const metadata: Metadata = {
   title: "404",
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="portfolio interior not-found" id="top">
+      <SiteHeader />
       <section className="about-heading">
         <h1>404</h1>
         <p>Sometimes you gotta close a door to open a window</p>

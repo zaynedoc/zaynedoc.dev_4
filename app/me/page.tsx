@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { AlbumCollection } from "../components/album-collection";
 import { FadeImage } from "../components/fade-image";
-import { SiteNavigation } from "../components/site-navigation";
+import { SiteHeader, SiteNavigation } from "../components/site-navigation";
 import { albums } from "../data/albums";
 
 export default function MePage() {
   return (
     <main className="portfolio interior" id="top">
+      <SiteHeader />
       <section className="about-heading" aria-labelledby="who-heading">
         <h1 id="who-heading">About Zayne Dockery</h1>
         <div className="about-copy">
@@ -16,9 +17,6 @@ export default function MePage() {
             You’ll find me around the UCF area.
             <br className="responsive-copy-break" />{" "}
             I’m known to hang out at Knight Hacks often.
-          </p>
-          <p>
-            <a href="https://www.figma.com/@zaynedoc" rel="noreferrer" target="_blank">Figma profile ↗</a>
           </p>
         </div>
       </section>

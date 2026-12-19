@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-
+import { SiteHeader } from "../components/site-navigation";
 import { noIndexRobots } from "../seo";
 
 const resumePath = "/Zayne_Dockery_Resume.pdf";
@@ -16,17 +15,15 @@ export const metadata: Metadata = {
 export default function ResumePage() {
   return (
     <main className="portfolio resume-page">
-      <header className="resume-toolbar">
-        <Link href="/">zaynedoc.dev</Link>
-        <div className="resume-toolbar__actions">
-          <a href={resumePath} target="_blank" rel="noopener noreferrer">
-            Open PDF
-          </a>
-          <a download href={resumePath}>
-            Download
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
+      <div className="resume-toolbar">
+        <a href={resumePath} target="_blank" rel="noopener noreferrer">
+          Open PDF
+        </a>
+        <a download href={resumePath}>
+          Download
+        </a>
+      </div>
 
       <object
         aria-label="Zayne Dockery resume"

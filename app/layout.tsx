@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/zalando-sans";
+import "@fontsource-variable/zalando-sans/standard.css";
 import "./globals.css";
 import { noIndexRobots, siteConfig, structuredData } from "./seo";
 

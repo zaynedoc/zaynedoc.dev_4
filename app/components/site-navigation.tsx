@@ -1,5 +1,13 @@
 import Link from "next/link";
 
+export function SiteHeader() {
+  return (
+    <header className="site-header">
+      <Link href="/">zaynedoc.dev</Link>
+    </header>
+  );
+}
+
 export function SiteNavigation() {
   return (
     <nav className="site-navigation" aria-label="Site navigation">
