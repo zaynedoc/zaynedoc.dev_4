@@ -62,13 +62,6 @@
   font-size: 1.25em;
 }
 
-.controls button:last-child {
-  margin-left: auto;
-  font-size: 1em;
-  text-decoration: underline dotted;
-  text-underline-offset: 0.18em;
-}
-
 .controls button:hover {
   color: var(--accent);
 }

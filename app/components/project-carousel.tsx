@@ -31,11 +31,9 @@ export function ProjectCarousel({
   const [activeIndex, setActiveIndex] = useState(0);
   const [focusPaused, setFocusPaused] = useState(false);
   const reducedMotion = useReducedMotion();
-  const [paused, setPaused] = useState<boolean>();
-  const isPaused = controls ? (paused ?? reducedMotion) : focusPaused || reducedMotion;
+  const isPaused = focusPaused || reducedMotion;
 
   function step(direction: number) {
-    setPaused(true);
     setActiveIndex((current) => (current + direction + slides.length) % slides.length);
   }
 
@@ -44,7 +42,6 @@ export function ProjectCarousel({
     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     if (event.key === "Home" || event.key === "End") {
-      setPaused(true);
       setActiveIndex(event.key === "Home" ? 0 : slides.length - 1);
     } else {
       step(event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1);
@@ -73,10 +70,7 @@ export function ProjectCarousel({
           setFocusPaused(false);
         }
       }}
-      onFocusCapture={(event) => {
-        if (!controls) setFocusPaused(true);
-        else if (event.target === event.currentTarget) setPaused(true);
-      }}
+      onFocusCapture={() => setFocusPaused(true)}
       onKeyDown={navigateSlides}
       tabIndex={0}
     >
@@ -101,12 +95,9 @@ export function ProjectCarousel({
       </div>
       {controls && slides.length > 1 && (
         <div className={styles.controls}>
-          <button type="button" aria-label="Previous slide" onClick={() => step(-1)}>←</button>
+          <button type="button" aria-label="Previous slide" onClick={() => step(-1)}>&lt;</button>
           <span aria-live={isPaused ? "polite" : "off"}>{activeIndex + 1} / {slides.length}</span>
-          <button type="button" aria-label="Next slide" onClick={() => step(1)}>→</button>
-          <button type="button" onClick={() => setPaused(!isPaused)}>
-            {isPaused ? "Play" : "Pause"}
-          </button>
+          <button type="button" aria-label="Next slide" onClick={() => step(1)}>&gt;</button>
         </div>
       )}
     </section>
