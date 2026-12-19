@@ -53,8 +53,12 @@ export const experience: TimelineItem[] = [
     detail: "Aug. 2026 – Present",
     details: {
       carousel: gallery("Figma Campus Leader", "figma", 5),
-      description:
-        "Organizing and hosting workshops, events, and hackathon sponsorship initiatives that help 400+ students learn Figma, sharpen design and prototyping skills, and collaborate on creative, portfolio-ready projects!",
+      description: bullets(
+        "Bringing Figma education and accessibility to UCF students",
+        "Organizing and hosting workshops, events, and hackathon sponsorship initiatives that help 400+ students learn Figma, sharpen design and prototyping skills, and collaborate on creative, portfolio-ready projects",
+        "Collaborating with Figma’s Education and Product teams on unreleased features and roadmap sessions",
+        "Member of the Figma Campus Leader inaugural cohort for UCF",
+      ),
     },
   },
   {
