@@ -23,8 +23,32 @@ export type TimelineItem = {
   };
 };
 
-// /works renders each list in array order. Move entries to reorder them.
+// /works renders projects in array order. The first four also appear on the homepage.
 export const projects: TimelineItem[] = [
+  {
+    id: "wmpl-wrap",
+    title: "WMPL Wrap",
+    details: {
+      description:
+        "A local listening-history companion for Windows Media Player Legacy. It captures read-only library snapshots and turns cumulative play counts into reports for top songs, albums, artists, and recent listening changes.",
+      videoSrc: "/videos/projects/wmpl-wrap.mp4",
+    },
+    label: "Logistics tracker for WMP Legacy",
+    detail: "C#, PowerShell, Azure (Artifact Signing), Discord RPC",
+    url: "https://github.com/zaynedoc/WMPL-Wrap",
+  },
+  {
+    id: "fleurish",
+    title: "Fleurish",
+    details: {
+      description:
+        "A team-built mobile experience created for Bloom Knights 2026. I collaborated through Agile Scrum and implemented donation flows using secure Venmo and Cash App payment links.",
+      videoSrc: "/videos/projects/fleurish.mp4",
+    },
+    label: "Knight Hacks' Bloom Knights 2026",
+    detail: "React Native, Expo Go, Supabase, Postgres",
+    url: "https://github.com/Kevinli7673/Fleurish",
+  },
   {
     id: "vigil",
     title: "Vigil SIEM",
@@ -48,30 +72,6 @@ export const projects: TimelineItem[] = [
     label: "Winner at HackUSF 2026",
     detail: "Next.js, FastAPI, Google ADK, Gemini, Vercel",
     url: "https://github.com/hackusf-2026-crisis-net/crisis-net",
-  },
-  {
-    id: "fleurish",
-    title: "Fleurish",
-    details: {
-      description:
-        "A team-built mobile experience created for Bloom Knights 2026. I collaborated through Agile Scrum and implemented donation flows using secure Venmo and Cash App payment links.",
-      videoSrc: "/videos/projects/fleurish.mp4",
-    },
-    label: "Knight Hacks' Bloom Knights 2026",
-    detail: "React Native, Expo Go, Supabase, Postgres",
-    url: "https://github.com/Kevinli7673/Fleurish",
-  },
-  {
-    id: "wmpl-wrap",
-    title: "WMPL Wrap",
-    details: {
-      description:
-        "A local listening-history companion for Windows Media Player Legacy. It captures read-only library snapshots and turns cumulative play counts into reports for top songs, albums, artists, and recent listening changes.",
-      videoSrc: "/videos/projects/wmpl-wrap.mp4",
-    },
-    label: "Logistics tracker for WMP Legacy",
-    detail: "C#, PowerShell, Azure (Artifact Signing), Discord RPC",
-    url: "https://github.com/zaynedoc/WMPL-Wrap",
   },
   {
     id: "impacthub",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { projects } from "./data/work";
 import { createPageMetadata } from "./seo";
 import styles from "./page.module.css";
 
@@ -24,10 +25,10 @@ const groups: HomeGroup[] = [
   {
     label: "Some cool stuff I’ve made recently:",
     links: [
-      { label: "WMPL Wrap", href: "/works#wmpl-wrap" },
-      { label: "Fleurish", href: "/works#fleurish" },
-      { label: "Vigil SIEM", href: "/works#vigil" },
-      { label: "Crisis-Net.tech", href: "/works#crisis-net" },
+      ...projects.slice(0, 4).map(({ id, title }) => ({
+        label: title,
+        href: `/works#${id}`,
+      })),
       { label: "more...", href: "/works", name: "More projects and pages" },
     ],
   },
