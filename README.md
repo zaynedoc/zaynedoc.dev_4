@@ -1,34 +1,43 @@
 # zaynedoc.dev
 
-### The third iteration of my portfolio website
+Fourth iteration of my portfolio, built with Next.js, React and TypeScript. This
+repository continues the Git history of [v3](https://github.com/zaynedoc/zaynedoc.dev_3).
 
-#### "Less is always more" - James Blake
+## Run locally
 
-------
+```sh
+npm ci
+npm run dev
+```
 
-## Edit projects and featured pages
+Open [localhost:3000](http://localhost:3000). Run `npm run lint` for ESLint and
+`npm run build` to type-check and build the production site. Use `npm start` to
+preview the production build.
 
-Both sections on `/works` (also reached through `/work`) use the lists in
-[`app/data/work.ts`](app/data/work.ts) and the same `WorkTimeline` component:
+## Edit the portfolio
 
-- `projects` contains the featured work and team projects.
-- `pages` contains the website pages shown underneath, linked at `/works#pages`.
-- **Reorder** either section by moving whole entries within its array. Display
-  order follows array order; no separate sorting configuration is needed.
-- **Add or edit** an entry's `title`, `roles`, `details.description`, and `url`.
-  Keep titles unique within each list and set `urlExternal: false` for local pages.
-- **Replace a thumbnail** in `details.thumbnail.src` and `details.thumbnail.alt`.
-  Put the image in `public/` and use a path starting with `/`, without `public`.
-  For existing slideshows, edit `details.carousel.slides`; for demos, edit
-  `details.videoSrc`. If more than one is present, the carousel takes priority,
-  then the video, then the thumbnail.
+- [Landing page](app/page.tsx) holds the short introduction, featured links and
+  contact details. The name links to `/me`. Featured links open entries by ID,
+  for example `/works#wmpl-wrap`.
+- [Roles](app/data/roles.tsx) lists experience and extracurriculars in display
+  order. Each position has its own ID, including repeat employers. The default
+  expanded entry is set in [the roles page](app/roles/page.tsx).
+- [Projects and pages](app/data/work.ts) provides the two ordered lists on
+  `/works` and `/works#pages`. Use `urlExternal: false` for local destinations.
+- [WorkTimeline](app/components/work-timeline.tsx) renders both routes. Keep
+  IDs unique within each route. A description can be plain text or a list of
+  paragraphs or bullets. For media, set `details.carousel`, `details.videoSrc`
+  or `details.thumbnail`. Asset paths start at [public](public).
+- [About](app/me/page.tsx) keeps the car gallery and album collection. The
+  library, PDF résumé and Portfolio v2 remain at their original URLs.
 
-1118 and Portfolio v2 now live in `pages`, keeping their existing video and
-screenshots. SZG temporarily uses `/og/szg.jpg`; Library uses
-`/images/library/library1.jpg`. Those two placeholder previews are marked beside
-their entries so they are easy to swap for dedicated page thumbnails.
+## Layout
 
-------
+The landing page centers a 1020px text column and the interior pages use a
+920px column. Above 1920px only the surrounding space grows. The gradient uses
+a fixed layer to follow the viewport as entries expand. Shared styles live in
+[globals.css](app/globals.css), with separate modules for the
+[landing page](app/page.module.css) and [timeline](app/components/work-timeline.module.css).
 
 ## Refresh listening data
 
@@ -70,6 +79,8 @@ remaining albums in alphabetical order.
 ------
 
 ## Past portfolio iterations
+
+[zaynedoc.dev v3](https://github.com/zaynedoc/zaynedoc.dev_3) was the starting point for this version.
 
 [zaynedoc.dev v2.5](https://github.com/zaynedoc/zaynedoc.dev_2): Next.js + Figma; never deployed
 

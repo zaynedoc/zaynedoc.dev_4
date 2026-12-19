@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/zalando-sans";
 import "./globals.css";
 import { noIndexRobots, siteConfig, structuredData } from "./seo";
 
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
   keywords: [
     "Zayne Dockery",
     "software developer",
+    "full-stack engineering",
+    "cloud infrastructure",
     "UX/UI",
     "DevOps",
     "application security",

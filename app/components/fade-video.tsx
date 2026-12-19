@@ -6,8 +6,10 @@ import {
   useState,
   type VideoHTMLAttributes,
 } from "react";
+import { useReducedMotion } from "./use-reduced-motion";
 
 export function FadeVideo({
+  autoPlay,
   className,
   muted = true,
   onLoadedData,
@@ -16,6 +18,7 @@ export function FadeVideo({
   ...props
 }: VideoHTMLAttributes<HTMLVideoElement>) {
   const [isLoaded, setIsLoaded] = useState(false);
+  const reducedMotion = useReducedMotion();
   const [shouldLoad, setShouldLoad] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -45,6 +48,7 @@ export function FadeVideo({
   return (
     <video
       {...props}
+      autoPlay={autoPlay && !reducedMotion}
       className={[
         className,
         "reveal-media",

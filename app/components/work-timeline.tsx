@@ -1,195 +1,133 @@
 "use client";
 
-import { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import type { TimelineItem } from "../data/work";
-import { ProjectCarousel } from "./project-carousel";
 import { FadeVideo } from "./fade-video";
+import { ProjectCarousel } from "./project-carousel";
+import styles from "./work-timeline.module.css";
 
 type WorkTimelineProps = {
-  headingLevel?: 2 | 3;
-  initiallyExpanded?: boolean;
   items: TimelineItem[];
-  projects?: boolean;
+  initiallyOpen?: string;
 };
 
-export function WorkTimeline({
-  headingLevel = 2,
-  initiallyExpanded = false,
-  items,
-  projects: areProjects = false,
-}: WorkTimelineProps) {
-  const timelineId = useId();
-  const ItemHeading = headingLevel === 3 ? "h3" : "h2";
-  const [expandedItems, setExpandedItems] = useState<Set<string>>(
-    () =>
-      new Set(
-        initiallyExpanded
-          ? items.filter((item) => item.details).map((item) => item.title)
-          : [],
-      ),
-  );
+export function WorkTimeline({ items, initiallyOpen }: WorkTimelineProps) {
+  const list = useRef<HTMLDivElement>(null);
 
-  const toggleItem = (title: string) => {
-    setExpandedItems((currentItems) => {
-      const nextItems = new Set(currentItems);
+  useEffect(() => {
+    function revealEntry() {
+      const entry = document.getElementById(window.location.hash.slice(1));
+      if (!(entry instanceof HTMLDetailsElement) || !list.current?.contains(entry)) return;
 
-      if (nextItems.has(title)) {
-        nextItems.delete(title);
-      } else {
-        nextItems.add(title);
-      }
+      entry.open = true;
+      entry.scrollIntoView({ block: "start" });
+    }
 
-      return nextItems;
-    });
-  };
+    revealEntry();
+    window.addEventListener("hashchange", revealEntry);
+    return () => window.removeEventListener("hashchange", revealEntry);
+  }, []);
 
   return (
-    <div className="timeline-list">
-      {items.map((item, index) => {
-        const detailsId = `${timelineId}-details-${index}`;
-        const isExpanded = expandedItems.has(item.title);
-        const visibleRoles =
-          areProjects && item.details && !isExpanded
-            ? item.roles.slice(0, 1)
-            : item.roles;
-        const actionLinkClassName = `timeline-role__detail project-action-link${item.action?.mobileDisabled ? " project-action-link--desktop-only" : ""}`;
-
-        return (
-          <article
-            className={`timeline-item${areProjects && isExpanded ? " timeline-item--expanded" : ""}`}
-            key={item.title}
-          >
-            <div className="timeline-item__readables">
-              <ItemHeading
-                className={
-                  areProjects
-                    ? "timeline-item__title timeline-item__title--project"
-                    : "timeline-item__title"
-                }
-              >
-                {item.url && item.urlExternal === false ? (
-                  <Link className="timeline-item__title-link" href={item.url}>
-                    {item.title}
-                  </Link>
-                ) : item.url ? (
-                  <a
-                    className="timeline-item__title-link"
-                    href={item.url}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    {item.title}
-                  </a>
-                ) : (
-                  item.title
-                )}
-              </ItemHeading>
-              <div className="timeline-roles">
-                {visibleRoles.map((role) => (
-                  <div className="timeline-role" key={role.label}>
-                    <p className="timeline-role__label">{role.label}</p>
-                    <p className="timeline-role__detail">{role.detail}</p>
-                  </div>
-                ))}
-              </div>
-              {item.action ? (
-                <>
-                  {item.action.disabled || !item.action.href ? (
-                    <button
-                      aria-disabled="true"
-                      className="timeline-role__detail project-action-link"
-                      disabled
-                      type="button"
-                    >
-                      {item.action.label}
-                    </button>
-                  ) : item.action.external ? (
-                    <a
-                      className={actionLinkClassName}
-                      href={item.action.href}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      {item.action.label}
-                    </a>
-                  ) : (
-                    <Link
-                      className={actionLinkClassName}
-                      href={item.action.href}
-                    >
-                      {item.action.label}
-                    </Link>
-                  )}
-                  {item.action.mobileDisabled && !item.action.disabled && item.action.href ? (
-                    <button
-                      aria-disabled="true"
-                      className="timeline-role__detail project-action-link project-action-link--mobile-only"
-                      disabled
-                      type="button"
-                    >
-                      {item.action.mobileDisabledLabel ?? "Desktop/tablet only"}
-                    </button>
-                  ) : null}
-                </>
-              ) : null}
-              {areProjects && item.details ? (
-                <button
-                  aria-controls={detailsId}
-                  aria-expanded={isExpanded}
-                  className="timeline-role__detail project-read-more"
-                  onClick={() => toggleItem(item.title)}
-                  type="button"
-                >
-                  {isExpanded ? "Read less" : "Read more"}
-                </button>
-              ) : null}
-            </div>
-            {areProjects && item.details && isExpanded ? (
-              <div className="project-details" id={detailsId}>
-                {item.details.carousel ? (
-                  <ProjectCarousel
-                    intervalMs={item.details.carousel.intervalMs}
-                    label={item.details.carousel.label}
-                    slides={item.details.carousel.slides}
-                  />
-                ) : item.details.videoSrc ? (
-                  <FadeVideo
-                    aria-label={`${item.title} project demonstration`}
-                    autoPlay
-                    className="project-details__video"
-                    controls
-                    loop
-                    playsInline
-                    preload="metadata"
-                    src={item.details.videoSrc}
-                  />
-                ) : item.details.thumbnail ? (
-                  <Image
-                    alt={item.details.thumbnail.alt}
-                    className="project-details__thumbnail"
-                    height={900}
-                    sizes="(max-width: 900px) 100vw, 60vw"
-                    src={item.details.thumbnail.src}
-                    width={1600}
-                  />
-                ) : (
-                  <div
-                    className="timeline-role__detail project-details__video-placeholder"
-                    role="status"
-                  >
-                    Video coming soon.
-                  </div>
-                )}
-                <p className="timeline-role__detail project-details__description">
-                  {item.details.description}
-                </p>
-              </div>
-            ) : null}
-          </article>
-        );
-      })}
+    <div className={styles.list} ref={list}>
+      {items.map((item) => (
+        <Entry key={item.id} item={item} initiallyOpen={item.id === initiallyOpen} />
+      ))}
     </div>
   );
+}
+
+function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boolean }) {
+  const { id, title, logo, detail, label, url, details } = item;
+  const linkedPhoto = logo && details.thumbnail && !details.carousel && !details.videoSrc;
+  const [expanded, setExpanded] = useState(initiallyOpen);
+
+  return (
+    <details
+      id={id}
+      className={styles.entry}
+      open={expanded}
+      onToggle={(event) => setExpanded(event.currentTarget.open)}
+    >
+      <summary className={styles.summary}>
+        {logo && (
+          <span className={styles.logo}>
+            <Image
+              alt=""
+              data-logo={logo}
+              height={75}
+              width={75}
+              src={`/images/roles/${logo}.png`}
+              unoptimized
+            />
+          </span>
+        )}
+        <span className={styles.text}>
+          <span className={styles.title}>
+            <span className={item.compactTitle ? styles.compact : styles.name}>{title}</span>
+            <Image src="/images/roles/separate.svg" width={4} height={4} alt="" />
+            <span>{label}</span>
+          </span>
+          <span className={styles.detail}>{detail}</span>
+        </span>
+        <span className={styles.toggle} aria-hidden="true" />
+      </summary>
+
+      <div className={styles.panel}>
+        {expanded && <Media item={item} />}
+        <div className={styles.description}>
+          {typeof details.description === "string" ? (
+            <p>{details.description}</p>
+          ) : details.description}
+        </div>
+        {item.urlExternal === false ? (
+          <Link href={url} prefetch={false}>Open {title}</Link>
+        ) : !linkedPhoto && (
+          <a href={url} rel="noreferrer" target="_blank">
+            {logo ? "Visit" : "View"} {title} ↗
+          </a>
+        )}
+      </div>
+    </details>
+  );
+}
+
+function Media({ item }: { item: TimelineItem }) {
+  const { carousel, videoSrc, thumbnail } = item.details;
+  if (carousel) {
+    return <ProjectCarousel {...carousel} controls keyboardNavigation />;
+  }
+  if (videoSrc) {
+    return (
+      <FadeVideo
+        aria-label={`${item.title} project demonstration`}
+        autoPlay
+        className={styles.video}
+        controls
+        loop
+        playsInline
+        src={videoSrc}
+      />
+    );
+  }
+  if (!thumbnail) return null;
+
+  const image = (
+    <Image
+      className={styles.thumbnail}
+      alt={thumbnail.alt}
+      src={thumbnail.src}
+      width={1920}
+      height={1080}
+      sizes="(max-width: 1000px) 90vw, 920px"
+    />
+  );
+
+  return item.logo ? (
+    <a href={item.url} aria-label={`Visit ${item.title}`} target="_blank" rel="noreferrer">
+      {image}
+    </a>
+  ) : image;
 }

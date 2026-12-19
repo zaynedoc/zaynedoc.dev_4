@@ -10,6 +10,7 @@
     "data:listening": "uv run --with mutagen==1.48.1 --with pillow==12.0.0 python scripts/import_listening_stats.py"
   },
   "dependencies": {
+    "@fontsource-variable/zalando-sans": "^5.3.1",
     "@react-three/fiber": "^9.8.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.43.0",
@@ -26,8 +27,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.183.1",
-    "eslint": "^4.0.0",
-    "eslint-config-next": "^0.2.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

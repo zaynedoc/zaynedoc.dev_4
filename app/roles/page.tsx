@@ -1,33 +1,24 @@
 import type { Metadata } from "next";
-import { MosaicDecoration } from "../components/mosaic-decoration";
 import { SiteNavigation } from "../components/site-navigation";
 import { WorkTimeline } from "../components/work-timeline";
-import { experience } from "../data/work";
+import { experience, extracurricular } from "../data/roles";
 import { createPageMetadata } from "../seo";
 
 export const metadata: Metadata = createPageMetadata("roles");
 
 export default function RolesPage() {
   return (
-    <main className="interior-page" id="top">
-      <div className="desktop-canvas">
-        <SiteNavigation sticky />
-        <div className="content-stack">
-          <section className="timeline-section" aria-labelledby="roles-heading">
-            <header className="content-section-heading">
-              <h1 id="roles-heading">Experience &amp; Roles</h1>
-              <p>My current and past experience</p>
-            </header>
-            <WorkTimeline initiallyExpanded items={experience} projects />
-          </section>
-
-          <a className="back-to-top" href="#top">
-            Back to top
-          </a>
-        </div>
-
-        <MosaicDecoration className="footer-mosaic" variant="footer" />
-      </div>
+    <main className="portfolio interior" id="top">
+      <h1 className="sr-only">Experience and roles</h1>
+      <section className="portfolio-section" aria-labelledby="experience">
+        <h2 id="experience">Experience ({experience.length})</h2>
+        <WorkTimeline items={experience} />
+      </section>
+      <section className="portfolio-section" aria-labelledby="extracurricular">
+        <h2 id="extracurricular">Extracurricular ({extracurricular.length})</h2>
+        <WorkTimeline items={extracurricular} initiallyOpen="project-lead" />
+      </section>
+      <SiteNavigation />
     </main>
   );
 }

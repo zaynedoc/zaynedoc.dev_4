@@ -5,7 +5,7 @@ export const siteConfig = {
   siteName: "zaynedoc.dev",
   url: "https://zaynedoc.dev",
   defaultDescription:
-    "Portfolio of Zayne Dockery, a developer, ambassador, and undergraduate focused on UX/UI, DevOps, and application security.",
+    "Zayne Dockery’s full-stack engineering and cloud infrastructure projects, experience, and student leadership at UCF.",
   socialImage: {
     path: "/images/social-thumbnail.png",
     width: 1200,
@@ -17,13 +17,13 @@ export const siteConfig = {
       path: "/",
       title: "Zayne Dockery: Portfolio",
       description:
-        "Portfolio of Zayne Dockery, a developer, ambassador, and undergraduate focused on UX/UI, DevOps, and application security.",
+        "Zayne Dockery’s full-stack engineering and cloud infrastructure projects, experience, and student leadership at UCF.",
     },
     roles: {
       path: "/roles",
       title: "Experience of Zayne Dockery",
       description:
-        "Software engineering experience and community roles held by Zayne Dockery across UX/UI, DevOps, and application security.",
+        "Software engineering experience and community roles held by Zayne Dockery at BNY, Figma, and UCF.",
     },
     works: {
       path: "/works",
@@ -126,6 +126,7 @@ export const structuredData = [
     sameAs: siteConfig.socialLinks,
     knowsAbout: [
       "Software development",
+      "Cloud infrastructure",
       "UX/UI design",
       "DevOps",
       "Application security",

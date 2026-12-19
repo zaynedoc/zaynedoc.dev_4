@@ -91,6 +91,10 @@ function compareOptionalNumbers(a: number | null | undefined, b: number | null |
   return (a - b) * (direction === "ascending" ? 1 : -1);
 }
 
+function navigateLibrary(hash: string) {
+  window.location.hash = hash;
+}
+
 function albumHash(title: string) {
   return `album-${encodeURIComponent(title)}`;
 }
@@ -487,7 +491,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
     setMusicExpanded(true);
     setAlbumsExpanded(true);
     const shouldFocusContent = focusContent || mobileNavigationOpen;
-    window.location.hash = albumHash(album.album);
+    navigateLibrary(albumHash(album.album));
     setSelectedTitle(album.album);
     setSelectedArtist(null);
     setSelectedTrack(null);
@@ -504,7 +508,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
   function showAlbums(focusCollection = false) {
     setMusicExpanded(true);
     setAlbumsExpanded(true);
-    window.location.hash = "albums";
+    navigateLibrary("albums");
     setSelectedTitle(null);
     setSelectedArtist(null);
     setSelectedTrack(null);
@@ -529,7 +533,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
   function showArtists(focusGallery = false) {
     setMusicExpanded(true);
     setArtistsExpanded(true);
-    window.location.hash = "artists";
+    navigateLibrary("artists");
     setSelectedTitle(null);
     setSelectedArtist(null);
     setSelectedTrack(null);
@@ -541,7 +545,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
   function selectArtist(name: string, focusContent = false) {
     setMusicExpanded(true);
     setArtistsExpanded(true);
-    window.location.hash = artistHash(name);
+    navigateLibrary(artistHash(name));
     setSelectedTitle(null);
     setSelectedArtist(name);
     setSelectedTrack(null);
@@ -558,7 +562,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
 
   function showOverview() {
     setPagesExpanded(true);
-    window.location.hash = "overview";
+    navigateLibrary("overview");
     setSelectedTitle(null);
     setSelectedArtist(null);
     setLibraryPage("overview");

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState, type KeyboardEvent } from "react";
 
+import { useReducedMotion } from "./use-reduced-motion";
 import styles from "./project-carousel.module.css";
 
 export type ProjectCarouselSlide = {
@@ -12,36 +13,43 @@ export type ProjectCarouselSlide = {
 
 type ProjectCarouselProps = {
   aspectRatio?: string;
+  controls?: boolean;
   intervalMs?: number;
   keyboardNavigation?: boolean;
   label: string;
   slides: readonly ProjectCarouselSlide[];
 };
 
-export function ProjectCarousel({ aspectRatio, intervalMs = 5000, keyboardNavigation = false, label, slides }: ProjectCarouselProps) {
+export function ProjectCarousel({
+  aspectRatio,
+  controls = false,
+  intervalMs = 5000,
+  keyboardNavigation = false,
+  label,
+  slides,
+}: ProjectCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [focusPaused, setFocusPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const [paused, setPaused] = useState<boolean>();
+  const isPaused = controls ? (paused ?? reducedMotion) : focusPaused || reducedMotion;
 
-  const isPaused = focusPaused || reducedMotion;
+  function step(direction: number) {
+    setPaused(true);
+    setActiveIndex((current) => (current + direction + slides.length) % slides.length);
+  }
 
   function navigateSlides(event: KeyboardEvent<HTMLElement>) {
     if (!keyboardNavigation || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || slides.length < 2) return;
     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    setActiveIndex((current) => event.key === "Home" ? 0
-      : event.key === "End" ? slides.length - 1
-      : (current + (event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1) + slides.length) % slides.length);
+    if (event.key === "Home" || event.key === "End") {
+      setPaused(true);
+      setActiveIndex(event.key === "Home" ? 0 : slides.length - 1);
+    } else {
+      step(event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1);
+    }
   }
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotionPreference = () => setReducedMotion(mediaQuery.matches);
-
-    syncMotionPreference();
-    mediaQuery.addEventListener("change", syncMotionPreference);
-    return () => mediaQuery.removeEventListener("change", syncMotionPreference);
-  }, []);
 
   useEffect(() => {
     if (isPaused || slides.length < 2) return;
@@ -65,7 +73,10 @@ export function ProjectCarousel({ aspectRatio, intervalMs = 5000, keyboardNaviga
           setFocusPaused(false);
         }
       }}
-      onFocusCapture={() => setFocusPaused(true)}
+      onFocusCapture={(event) => {
+        if (!controls) setFocusPaused(true);
+        else if (event.target === event.currentTarget) setPaused(true);
+      }}
       onKeyDown={navigateSlides}
       tabIndex={0}
     >
@@ -81,12 +92,23 @@ export function ProjectCarousel({ aspectRatio, intervalMs = 5000, keyboardNaviga
               className={styles.image}
               height={900}
               loading="lazy"
+              sizes={controls ? "(max-width: 1024px) 90vw, 920px" : undefined}
               src={slide.src}
               width={1600}
             />
           </figure>
         ))}
       </div>
+      {controls && slides.length > 1 && (
+        <div className={styles.controls}>
+          <button type="button" aria-label="Previous slide" onClick={() => step(-1)}>←</button>
+          <span aria-live={isPaused ? "polite" : "off"}>{activeIndex + 1} / {slides.length}</span>
+          <button type="button" aria-label="Next slide" onClick={() => step(1)}>→</button>
+          <button type="button" onClick={() => setPaused(!isPaused)}>
+            {isPaused ? "Play" : "Pause"}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

@@ -16,6 +16,7 @@
   aspect-ratio: 16 / 9;
   border: var(--rule-hairline) solid var(--color-rule);
   background: var(--color-paper-raised);
+  border-radius: var(--rounding, 0);
 }
 
 .slide {
@@ -43,4 +44,31 @@
   .slide {
     transition: none;
   }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls button {
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.25em;
+}
+
+.controls button:last-child {
+  margin-left: auto;
+  font-size: 1em;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.18em;
+}
+
+.controls button:hover {
+  color: var(--accent);
 }

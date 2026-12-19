@@ -1,0 +1,118 @@
+.landing {
+  --gradient-stop: 95%;
+  --inset: clamp(1.5rem, 5.25vw, 6.25rem);
+  --link-gap: clamp(1rem, 2.5vw, 2rem);
+  display: flex;
+  justify-content: center;
+}
+
+.outline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--row-gap);
+  width: min(100%, 63.75rem + 2 * var(--inset));
+  padding: clamp(2rem, 7svh, 5rem) var(--inset);
+}
+
+/* The vertical rule in the handoff fades out towards the bottom. */
+.outline::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  translate: 50% 0;
+  width: 3px;
+  background: repeating-linear-gradient(var(--line) -5px 5px, transparent 5px 15px);
+  mask-image: linear-gradient(#0004, transparent);
+  pointer-events: none;
+}
+
+@media (max-width: 72rem) {
+  .outline::after {
+    display: none;
+  }
+}
+
+.intro,
+.group {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.intro {
+  gap: clamp(1rem, 2vw, 1.5625rem);
+}
+
+.intro h1 {
+  color: var(--ink);
+  font-family: var(--font-archive-display);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  line-height: 1.21875;
+  text-wrap: balance;
+}
+
+.intro h1 a:not(:hover, :focus-visible) {
+  text-decoration: none;
+}
+
+.brackets,
+.links,
+.links li:last-child {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem var(--link-gap);
+}
+
+.brackets > span,
+.links li > span {
+  color: var(--line);
+}
+
+.links {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.links li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.links a {
+  display: inline-block;
+}
+
+.links a span {
+  font-family: "Zalando Sans SemiExpanded", sans-serif;
+}
+
+@media (min-width: 48rem) {
+  .landing {
+    font-size: clamp(1.0625rem, 2.05vw, 1.5rem);
+  }
+}
+
+@media (max-width: 68rem) {
+  .landing {
+    --link-gap: clamp(0.875rem, 2vw, 1.375rem);
+  }
+}
+
+@media (max-width: 48rem) {
+  .outline {
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .group p {
+    text-wrap: balance;
+  }
+
+  .links {
+    row-gap: 0.25rem;
+  }
+
+  .links a {
+    padding-block: 0.5rem;
+  }
+}

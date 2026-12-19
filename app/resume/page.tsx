@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <main className="resume-page">
+    <main className="portfolio resume-page">
       <header className="resume-toolbar">
         <Link href="/">zaynedoc.dev</Link>
         <div className="resume-toolbar__actions">

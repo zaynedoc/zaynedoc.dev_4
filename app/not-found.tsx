@@ -11,14 +11,12 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="not-found-page">
-      <div className="desktop-canvas">
-        <SiteNavigation />
-        <section className="not-found-content" aria-labelledby="not-found-heading">
-          <h1 id="not-found-heading">404</h1>
-          <p>Sometimes you gotta close a door to open a window</p>
-        </section>
-      </div>
+    <main className="portfolio interior not-found" id="top">
+      <section className="about-heading">
+        <h1>404</h1>
+        <p>Sometimes you gotta close a door to open a window</p>
+      </section>
+      <SiteNavigation />
     </main>
   );
 }
