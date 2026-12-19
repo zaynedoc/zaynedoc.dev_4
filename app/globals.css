@@ -165,6 +165,23 @@ body:has(.portfolio) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Stagger the visible groups only, keeping the viewport gradient stationary. */
+  :is(.home-content, .interior, .resume-page) > :not(.sr-only) {
+    animation: fade-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    &:nth-child(2 of :not(.sr-only)) {
+      animation-delay: 120ms;
+    }
+
+    &:nth-child(3 of :not(.sr-only)) {
+      animation-delay: 240ms;
+    }
+
+    &:nth-child(n + 4 of :not(.sr-only)) {
+      animation-delay: 360ms;
+    }
+  }
+
   .reveal-media--loaded {
     animation: fade-in var(--dur-long) var(--ease-out);
   }

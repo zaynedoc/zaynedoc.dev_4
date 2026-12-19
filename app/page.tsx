@@ -44,7 +44,7 @@ const groups: HomeGroup[] = [
 export default function Home() {
   return (
     <main className={`portfolio ${styles.landing}`}>
-      <div className={styles.outline}>
+      <div className={`home-content ${styles.outline}`}>
         <header className={styles.intro}>
           <h1>
             Hey all, I’m <Link href="/me" aria-label="Zayne Dockery, about me">Zayne Dockery</Link>!
