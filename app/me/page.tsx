@@ -12,12 +12,9 @@ export default function MePage() {
         <h1 id="who-heading">About Zayne Dockery</h1>
         <div className="about-copy">
           <p>Self-proclaimed “buff wasian dev.”</p>
-          <p>I specialize in UX/UI, DevOps, and AppSec.</p>
-          <p>
-            You’ll find me around the UCF area.
-            <br className="responsive-copy-break" />{" "}
-            I’m known to hang out at Knight Hacks often.
-          </p>
+          <p>You’ll find me around the UCF area.</p>
+          <p>I’m known to hang out at <Link href="/roles#knight-hacks">Knight Hacks</Link> often.</p>
+          
         </div>
       </section>
 
