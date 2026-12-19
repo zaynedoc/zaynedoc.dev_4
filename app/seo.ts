@@ -7,10 +7,10 @@ export const siteConfig = {
   defaultDescription:
     "Zayne Dockery’s full-stack engineering and cloud infrastructure projects, experience, and student leadership at UCF.",
   socialImage: {
-    path: "/images/social-thumbnail.png",
+    path: "/images/social-thumbnail.png?v=86491b2082",
     width: 1200,
     height: 630,
-    alt: "Zayne Dockery — developer, ambassador, and undergraduate",
+    alt: "Zayne Dockery’s portfolio with his engineering experience, recent projects, and contact links.",
   },
   pages: {
     home: {
