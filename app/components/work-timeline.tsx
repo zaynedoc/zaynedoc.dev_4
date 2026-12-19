@@ -42,16 +42,26 @@ export function WorkTimeline({ items, initiallyOpen }: WorkTimelineProps) {
 function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boolean }) {
   const { id, title, logo, detail, label, url, details } = item;
   const linkedPhoto = logo && details.thumbnail && !details.carousel && !details.videoSrc;
-  const [expanded, setExpanded] = useState(initiallyOpen);
+  const summary = useRef<HTMLElement>(null);
+  const [mediaMounted, setMediaMounted] = useState(initiallyOpen);
+
+  async function syncMedia(entry: HTMLDetailsElement) {
+    if (!entry.open && summary.current) {
+      // The summary stays visible even when the browser hides the panel mid-transition.
+      const transitions = summary.current.getAnimations();
+      await Promise.allSettled(transitions.map((effect) => effect.finished));
+    }
+    setMediaMounted(entry.open);
+  }
 
   return (
     <details
       id={id}
       className={styles.entry}
-      open={expanded}
-      onToggle={(event) => setExpanded(event.currentTarget.open)}
+      open={initiallyOpen}
+      onToggle={(event) => syncMedia(event.currentTarget)}
     >
-      <summary className={styles.summary}>
+      <summary className={styles.summary} ref={summary}>
         {logo && (
           <span className={styles.logo}>
             <Image
@@ -75,20 +85,22 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
         <span className={styles.toggle} aria-hidden="true" />
       </summary>
 
-      <div className={styles.panel}>
-        {expanded && <Media item={item} />}
-        <div className={styles.description}>
-          {typeof details.description === "string" ? (
-            <p>{details.description}</p>
-          ) : details.description}
+      <div className={styles.reveal}>
+        <div className={styles.panel}>
+          {mediaMounted && <Media item={item} />}
+          <div className={styles.description}>
+            {typeof details.description === "string" ? (
+              <p>{details.description}</p>
+            ) : details.description}
+          </div>
+          {item.urlExternal === false ? (
+            <Link href={url} prefetch={false}>Open {title}</Link>
+          ) : !linkedPhoto && (
+            <a href={url} rel="noreferrer" target="_blank">
+              {logo ? "Visit" : "View"} {title} ↗
+            </a>
+          )}
         </div>
-        {item.urlExternal === false ? (
-          <Link href={url} prefetch={false}>Open {title}</Link>
-        ) : !linkedPhoto && (
-          <a href={url} rel="noreferrer" target="_blank">
-            {logo ? "Visit" : "View"} {title} ↗
-          </a>
-        )}
       </div>
     </details>
   );

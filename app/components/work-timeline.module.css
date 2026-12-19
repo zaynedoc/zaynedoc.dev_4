@@ -10,8 +10,68 @@
   scroll-margin-block-start: clamp(2rem, 10svh, 6rem);
 }
 
-.entry[open]:not(:last-child) {
+.entry:not(:last-child) .panel {
   padding-block-end: var(--detail-gap);
+}
+
+.entry[open] .summary {
+  margin-block-end: var(--detail-gap);
+}
+
+@supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+  @media (prefers-reduced-motion: no-preference) {
+    .entry {
+      --toggle-duration: var(--dur-short);
+    }
+
+    .entry[open] {
+      --toggle-duration: 320ms;
+    }
+
+    .summary {
+      transition: margin-block-end var(--toggle-duration) ease;
+    }
+
+    .entry::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition:
+        grid-template-rows var(--toggle-duration) ease,
+        content-visibility var(--toggle-duration) allow-discrete;
+    }
+
+    .entry[open]::details-content {
+      grid-template-rows: 1fr;
+    }
+
+    .reveal {
+      min-block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: var(--space-xs);
+      opacity: 0;
+      transition: opacity var(--toggle-duration) ease-out;
+    }
+
+    .entry[open] .reveal {
+      opacity: 1;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @starting-style {
+      .entry[open] .reveal {
+        opacity: 0;
+      }
+    }
+  }
+
+  /* Cancel an in-flight transition if the motion preference changes. */
+  @media (prefers-reduced-motion: reduce) {
+    .entry::details-content,
+    .summary,
+    .reveal {
+      transition: none;
+    }
+  }
 }
 
 .summary {
@@ -113,7 +173,6 @@
 .panel {
   display: flex;
   flex-direction: column;
-  margin-block-start: var(--detail-gap);
   --color-rule: var(--line);
   --color-paper-raised: white;
   --color-focus: var(--accent);
