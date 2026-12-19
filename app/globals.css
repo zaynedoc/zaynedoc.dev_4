@@ -52,6 +52,7 @@ body {
   --row-gap: clamp(2rem, 4.5vw, 3.125rem);
   --section-gap: calc(2 * var(--row-gap));
   --gradient-stop: 75%;
+  --edge-fade: min(8svh, clamp(3rem, 7vw, 5.5rem));
   position: relative;
   isolation: isolate;
   min-height: 100vh;
@@ -62,14 +63,37 @@ body {
   line-height: 1.20834; /* 29px at the 24px desktop size */
 }
 
-/* Keep the gradient anchored to the viewport, even in long, open lists. */
-.portfolio::before {
+/* Use the same fixed gradient behind the page and over its edges. */
+.portfolio::before,
+.portfolio::after {
   position: fixed;
-  z-index: -1;
   inset: 0;
   background: linear-gradient(#fff, #f2eaf7 var(--gradient-stop), #f4e4ff);
   pointer-events: none;
+}
+
+.portfolio::before {
+  z-index: -1;
   content: "";
+}
+
+@supports (mask-image: linear-gradient(black, transparent)) {
+  .portfolio::after {
+    --fade-stops: #000, #0008 40%, #0002 80%, transparent;
+    content: "";
+    z-index: 1;
+    mask-image: linear-gradient(to bottom, var(--fade-stops)),
+                linear-gradient(to top, var(--fade-stops));
+    mask-position: top, bottom;
+    mask-size: 100% var(--edge-fade);
+    mask-repeat: no-repeat;
+  }
+}
+
+@media (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .portfolio::after {
+    content: none;
+  }
 }
 
 html:has(.portfolio),
@@ -93,6 +117,7 @@ body:has(.portfolio) {
 .portfolio :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
+  scroll-margin-block: var(--edge-fade);
 }
 
 .interior,
@@ -126,8 +151,9 @@ body:has(.portfolio) {
   gap: var(--row-gap);
 }
 
-.portfolio-section {
-  scroll-margin-top: 3rem;
+.portfolio-section,
+.portfolio-section > h2[id] {
+  scroll-margin-top: max(3rem, var(--edge-fade));
 }
 
 .portfolio-section:has(details) {
@@ -285,6 +311,8 @@ body:has(.portfolio) {
 .resume-document {
   width: 100%;
   min-height: min(60dvh, 24rem);
+  /* The embedded PDF scrolls independently of the surrounding page. */
+  margin-block-end: var(--edge-fade);
   flex: 1;
   border: 0;
   background: #525659;
