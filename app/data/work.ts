@@ -1,3 +1,4 @@
+import type { ImageProps } from "next/image";
 import type { ReactNode } from "react";
 import type { ProjectCarouselSlide } from "../components/project-carousel";
 
@@ -17,7 +18,7 @@ export type TimelineItem = {
       slides: ProjectCarouselSlide[];
     };
     description: ReactNode;
-    thumbnail?: ProjectCarouselSlide;
+    thumbnail?: Pick<ImageProps, "src" | "alt">;
     videoSrc?: string;
   };
 };

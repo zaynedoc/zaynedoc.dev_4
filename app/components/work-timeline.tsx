@@ -114,13 +114,14 @@ function Media({ item }: { item: TimelineItem }) {
   }
   if (!thumbnail) return null;
 
+  // Static imports carry their own dimensions. Public URL previews use the 16:9 frame.
+  const previewSize = typeof thumbnail.src === "string" ? { width: 1920, height: 1080 } : {};
   const image = (
     <Image
       className={styles.thumbnail}
       alt={thumbnail.alt}
       src={thumbnail.src}
-      width={1920}
-      height={1080}
+      {...previewSize}
       sizes="(max-width: 1000px) 90vw, 920px"
     />
   );

@@ -140,8 +140,14 @@
 
 /* The slideshow controls already leave space below the image. */
 .panel > section + .description,
-.description + a {
+.description + a,
+.description > a {
   margin-block-start: var(--space-sm);
+}
+
+.description > a {
+  display: block;
+  width: fit-content;
 }
 
 .video,
@@ -149,10 +155,14 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   border-radius: var(--rounding);
   outline: var(--rule-hairline) solid var(--line);
   outline-offset: calc(-1 * var(--rule-hairline));
+}
+
+.video,
+.panel > .thumbnail {
+  aspect-ratio: 16 / 9;
 }
 
 .video {

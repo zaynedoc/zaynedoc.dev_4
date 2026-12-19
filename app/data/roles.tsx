@@ -1,12 +1,22 @@
+import Link from "next/link";
+import projectLeadPhoto from "../../public/images/roles/project-lead.png";
 import type { TimelineItem } from "./work";
 
-function gallery(label: string, prefix: string, count: number) {
+function bullets(...items: string[]) {
+  return (
+    <ul>
+      {items.map((item) => <li key={item}>{item}</li>)}
+    </ul>
+  );
+}
+
+function gallery(label: string, prefix: string, count: number, firstPhoto = 1) {
   return {
     label,
     intervalMs: 4000,
     slides: Array.from({ length: count }, (_, index) => ({
       alt: `${label}, photo ${index + 1} of ${count}`,
-      src: `/images/roles/${prefix}${index + 1}.webp`,
+      src: `/images/roles/${prefix}${firstPhoto + index}.webp`,
     })),
   };
 }
@@ -31,7 +41,7 @@ export const experience: TimelineItem[] = [
     label: "Incoming Software Engineer Intern",
     detail: "Summer 2027",
     details: {
-      description: "I’ll be joining the Bank of New York as a software engineering intern in summer 2027.",
+      description: "Accepted return offer for 2027 Summer Internship Program - Engineering (Developer)",
     },
   },
   {
@@ -54,8 +64,11 @@ export const experience: TimelineItem[] = [
     detail: "Jul. – Dec. 2026",
     details: {
       carousel: gallery("Bank of New York internship", "bny", 5),
-      description:
-        "Built a banking technology solution, applying DevOps practices, infrastructure fundamentals, and database systems across a collaborative, semester-long project with industry mentors.",
+      description: bullets(
+        "Conducted incident-response as the Security/Production Services Lead of project team via Microsoft Entra ID, ensured zero downtime and end-to-end infrastructure protection for application during production",
+        "Built infrastructure for a full-stack banking technology solution, applied DevOps practices, and database systems across a collaborative, semester-long project with industry mentors",
+        "Collaborated with BNY mentors and team of 5 engineers for applied financial technology solutions",
+      ),
     },
   },
 ];
@@ -67,8 +80,10 @@ export const extracurricular: TimelineItem[] = [
     label: "Mentor",
     detail: "Aug. – Dec. 2026",
     details: {
-      carousel: gallery("Knight Hacks", "knighthacks", 5),
-      description: "Guided mentees in web development, Figma, and getting involved in extracurriculars.",
+      description: bullets(
+        "Offering guidance to new members for web dev, Figma, and student involvement in extracurriculars",
+        "Knight Hacks Kickstart Mentorship Program 2026",
+      ),
     },
   },
   {
@@ -80,7 +95,11 @@ export const extracurricular: TimelineItem[] = [
     detail: "Aug. 2026 – Present",
     details: {
       thumbnail: { src: "/images/roles/kdi1.webp", alt: "Knights Design Interactive" },
-      description: "Turning high-fidelity prototypes into responsive Next.js pages for the club website!",
+      description: bullets(
+        "Architecting prototypes for club website in collaboration with a team of 6 developers and designers",
+        "Converting high-fidelity prototypes to responsive Next.js websites for desktop and mobile",
+        "Member of the Founding Web Dev Team in KDI’s inaugural cohort",
+      ),
     },
   },
   {
@@ -90,24 +109,18 @@ export const extracurricular: TimelineItem[] = [
     detail: "Feb. – Apr. 2026",
     details: {
       thumbnail: {
-        src: "/images/roles/project-lead.png",
-        alt: "The Knight Hacks project team together at the waterfront",
+        src: projectLeadPhoto,
+        alt: "The Knight Hacks team presenting Vigil SIEM on two laptops",
       },
       description: (
-        <ul>
-          <li>
-            Architected a local <strong>SIEM</strong> (Security Information &amp; Event
-            Management) dashboard platform, processing <strong>real-time</strong> events
-            from integrated applications via API-authenticated endpoints
-          </li>
-          <li>
-            Led testing for SIEM&apos;s connectivity via localtunnel &amp; <strong>middleware</strong> proxy
-            APIs to deployed websites
-          </li>
-          <li>
-            Assisted in front-end development for dummy website for demonstrations of the SIEM
-          </li>
-        </ul>
+        <>
+          {bullets(
+            "Architected a local SIEM (Security Information & Event Management) dashboard platform, processing real-time events from integrated applications via API-authenticated endpoints",
+            "Led testing for SIEM's connectivity via localtunnel & middleware proxy APIs to deployed websites",
+            "Assisted in front-end development for dummy website for demonstrations of the SIEM",
+          )}
+          <Link href="/works#vigil">Vigil SIEM</Link>
+        </>
       ),
     },
   },
@@ -118,8 +131,12 @@ export const extracurricular: TimelineItem[] = [
     label: "Outreach Team",
     detail: "Jan. 2026 – Present",
     details: {
-      carousel: gallery("Knight Hacks", "knighthacks", 5),
-      description: "Coordinating with Outreach Team members to organize promotional material for our student club.",
+      carousel: gallery("Knight Hacks", "knighthacks", 4, 2),
+      description: bullets(
+        "Coordinating with Outreach Team members to organize team operations",
+        "Attending student organization/ university tabling events to promote Knight Hacks to new audiences",
+        "Creating media promotional material for Knight Hacks to encourage new members to join",
+      ),
     },
   },
   {
@@ -128,8 +145,10 @@ export const extracurricular: TimelineItem[] = [
     label: "QA Tester",
     detail: "Oct. 2022 – Nov. 2024",
     details: {
-      carousel: gallery("Moonstone Games", "moonstone", 4),
-      description: "Tested the game for bugs and helped improve the gameplay experience.",
+      description: bullets(
+        "Conducted bug testing during testing sessions; led to multiple positive improvements in gameplay experience",
+        "Coordinated with other QA testers to improve the usability and overall experience, and quality of products",
+      ),
     },
   },
   {
@@ -139,7 +158,7 @@ export const extracurricular: TimelineItem[] = [
     detail: "May 2023",
     details: {
       carousel: gallery("Moonstone Games", "moonstone", 4),
-      description: "Developed logo assets for Moonstone Games.",
+      description: bullets("Developed numerous assets for Moonstone Games products"),
     },
   },
 ];
