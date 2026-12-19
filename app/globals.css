@@ -130,6 +130,10 @@ body:has(.portfolio) {
   scroll-margin-top: 3rem;
 }
 
+.portfolio-section:has(details) {
+  gap: clamp(var(--space-lg), 3vw, 2rem);
+}
+
 .portfolio-section h2,
 .about-heading h1 {
   font-family: var(--font-archive-display);

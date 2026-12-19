@@ -1,18 +1,23 @@
 .list {
+  --detail-gap: calc(var(--row-gap) / 2);
   display: grid;
-  gap: var(--row-gap);
+  gap: clamp(var(--space-lg), 3.6vw, var(--space-xl));
 }
 
 .entry {
-  --media-gap: clamp(1.25rem, 4vw, 2.5rem);
+  --logo-size: clamp(3.625rem, 8vw, 4.6875rem);
   min-width: 0;
   scroll-margin-block-start: clamp(2rem, 10svh, 6rem);
+}
+
+.entry[open]:not(:last-child) {
+  padding-block-end: var(--detail-gap);
 }
 
 .summary {
   display: flex;
   align-items: center;
-  gap: var(--media-gap);
+  gap: var(--detail-gap);
   cursor: pointer;
   list-style: none;
 }
@@ -25,7 +30,7 @@
   position: relative;
   overflow: hidden;
   flex: none;
-  width: clamp(3.625rem, 8vw, 4.6875rem);
+  width: var(--logo-size);
   aspect-ratio: 1;
   border-radius: var(--rounding);
   background: white;
@@ -60,14 +65,14 @@
 .text {
   min-width: 0;
   display: grid;
-  gap: 0.625rem;
+  gap: var(--space-xs);
   overflow-wrap: anywhere;
 }
 
 .title {
   color: var(--ink);
   display: flex;
-  gap: 0.708333em;
+  gap: 0.5em;
   align-items: center;
 }
 
@@ -85,11 +90,11 @@
 }
 
 .toggle {
-  flex: none;
+  flex: 0 0 var(--space-lg);
   margin-left: auto;
   font-size: 1.333333em;
   line-height: 1.21875;
-  text-align: right;
+  text-align: center;
 }
 
 .toggle::after {
@@ -108,11 +113,17 @@
 .panel {
   display: flex;
   flex-direction: column;
-  margin-top: var(--media-gap);
-  gap: var(--media-gap);
+  margin-block-start: var(--detail-gap);
   --color-rule: var(--line);
   --color-paper-raised: white;
   --color-focus: var(--accent);
+}
+
+/* Align expanded content with the title while there's room for the logo column. */
+@media (min-width: 40rem) {
+  .entry:has(.logo) .panel {
+    padding-inline-start: calc(var(--logo-size) + var(--detail-gap));
+  }
 }
 
 .panel > a {
@@ -121,6 +132,16 @@
 
 .panel > a:has(img) {
   width: 100%;
+}
+
+.panel > :is(.video, a) + .description {
+  margin-block-start: var(--detail-gap);
+}
+
+/* The slideshow controls already leave space below the image. */
+.panel > section + .description,
+.description + a {
+  margin-block-start: var(--space-sm);
 }
 
 .video,
@@ -145,23 +166,26 @@
 
 .description {
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
-.description li {
-  margin-bottom: 1lh;
+.description ul {
+  list-style: disc;
+  padding-inline-start: 1em;
 }
 
-.description li::before {
-  content: "• ";
+.description li::marker {
+  font-size: 0.75em;
 }
 
+.description li + li,
 .description p + p {
-  margin-top: 1lh;
+  margin-block-start: 1lh;
 }
 
 @media (max-width: 48rem) {
-  .summary {
-    gap: clamp(0.875rem, 3vw, 1.5rem);
+  .entry {
+    --logo-size: clamp(2.75rem, 12vw, 3.625rem);
   }
 
   .text {
@@ -180,10 +204,6 @@
 
   .detail {
     font-size: 0.9em;
-  }
-
-  .logo {
-    width: clamp(2.75rem, 12vw, 3.625rem);
   }
 
   .toggle {
