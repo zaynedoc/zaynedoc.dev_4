@@ -16,7 +16,7 @@ export default function RolesPage() {
       </section>
       <section className="portfolio-section" aria-labelledby="extracurricular">
         <h2 id="extracurricular">Extracurricular ({extracurricular.length})</h2>
-        <WorkTimeline items={extracurricular} initiallyOpen="project-lead" />
+        <WorkTimeline items={extracurricular} />
       </section>
       <SiteNavigation />
     </main>

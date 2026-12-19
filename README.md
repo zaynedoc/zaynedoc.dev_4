@@ -20,8 +20,8 @@ preview the production build.
   contact details. The name links to `/me`. Featured links open entries by ID,
   for example `/works#wmpl-wrap`.
 - [Roles](app/data/roles.tsx) lists experience and extracurriculars in display
-  order. Each position has its own ID, including repeat employers. The default
-  expanded entry is set in [the roles page](app/roles/page.tsx).
+  order. Each position has its own ID, including repeat employers. Entries
+  start closed unless a link targets a specific role, such as `/roles#project-lead`.
 - [Projects and pages](app/data/work.ts) provides the two ordered lists on
   `/works` and `/works#pages`. Use `urlExternal: false` for local destinations.
 - [WorkTimeline](app/components/work-timeline.tsx) renders both routes. Keep
