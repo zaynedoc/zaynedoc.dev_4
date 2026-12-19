@@ -140,6 +140,16 @@
   flex: none;
 }
 
+.detail {
+  color: var(--line);
+}
+
+@media (prefers-contrast: more) {
+  .detail {
+    color: var(--copy);
+  }
+}
+
 .name,
 .compact {
   font-weight: 500;
