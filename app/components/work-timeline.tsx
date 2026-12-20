@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { TimelineItem } from "../data/work";
+import { ExternalArrow } from "./external-arrow";
 import { FadeVideo } from "./fade-video";
 import { ProjectCarousel } from "./project-carousel";
 import styles from "./work-timeline.module.css";
@@ -97,7 +98,7 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
             <Link href={url} prefetch={false}>Open {title}</Link>
           ) : !linkedPhoto && (
             <a href={url} rel="noreferrer" target="_blank">
-              {logo ? "Visit" : "View"} {title} ↗&#xFE0E;
+              {logo ? "Visit" : "View"} {title} <ExternalArrow />
             </a>
           )}
         </div>

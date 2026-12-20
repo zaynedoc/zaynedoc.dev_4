@@ -42,6 +42,13 @@ body {
   overflow-x: clip;
 }
 
+/* The variable text font lacks the landing page's northeast arrow. */
+.external-arrow {
+  font-family: var(--font-archive-display);
+  font-style: normal;
+  font-weight: 400;
+}
+
 /* The library and archived sites keep their own type and color themes. */
 .portfolio {
   --ink: #190625;
@@ -101,7 +108,8 @@ body:has(.portfolio) {
   background: white;
 }
 
-.portfolio a {
+.portfolio a,
+.portfolio .email-link {
   color: inherit;
   text-decoration: underline dotted from-font;
   text-underline-position: from-font;
@@ -109,7 +117,8 @@ body:has(.portfolio) {
   text-decoration-skip-ink: none;
 }
 
-.portfolio a:hover {
+.portfolio a:hover,
+.portfolio .email-link:hover {
   color: var(--accent);
   text-decoration-style: solid;
 }

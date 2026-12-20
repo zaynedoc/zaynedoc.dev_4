@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EmailContact } from "./components/email-contact";
+import { ExternalArrow } from "./components/external-arrow";
+import { HomeLinkList } from "./components/home-link-list";
 import { projects } from "./data/work";
 import { createPageMetadata } from "./seo";
 import styles from "./page.module.css";
@@ -8,12 +11,14 @@ export const metadata: Metadata = createPageMetadata("home");
 
 type HomeGroup = {
   label: string;
-  links: { label: string; href: string; name?: string }[];
+  singleLine?: boolean;
+  links: ({ label: string; href: string; name?: string } | { email: true })[];
 };
 
 const groups: HomeGroup[] = [
   {
     label: "Here’s my journey, so far:",
+    singleLine: true,
     links: [
       { label: "BNY", href: "/roles#bny" },
       { label: "Figma", href: "/roles#figma" },
@@ -24,6 +29,7 @@ const groups: HomeGroup[] = [
   },
   {
     label: "Some cool stuff I’ve made recently:",
+    singleLine: true,
     links: [
       ...projects.slice(0, 4).map(({ id, title }) => ({
         label: title,
@@ -37,7 +43,7 @@ const groups: HomeGroup[] = [
     links: [
       { label: "linkedin.com/in/zaynedoc", href: "https://www.linkedin.com/in/zaynedoc/" },
       { label: "github.com/zaynedoc", href: "https://github.com/zaynedoc" },
-      { label: "zayne[at]zaynedoc.dev", href: "mailto:zayne@zaynedoc.dev" },
+      { email: true },
     ],
   },
 ];
@@ -54,36 +60,34 @@ export default function Home() {
             I focus on full-stack engineering and cloud infrastructure. I’m
             currently studying for my bachelor’s in information technology at{" "}
             <a href="https://www.ucf.edu/" rel="noreferrer" target="_blank">
-              UCF <span aria-hidden="true">↗&#xFE0E;</span>
+              UCF <ExternalArrow />
             </a>.
           </p>
         </header>
 
-        {groups.map(({ label, links }) => (
+        {groups.map(({ label, links, singleLine }) => (
           <nav key={label} aria-label={label} className={styles.group}>
             <p>{label}</p>
             <div className={styles.brackets}>
               <span aria-hidden="true">[</span>
-              <ul className={styles.links}>
+              <HomeLinkList singleLine={singleLine}>
                 {links.map((link, index) => (
-                  <li key={link.href}>
-                    {link.href.startsWith("/") ? (
+                  <li key={"email" in link ? "email" : link.href}>
+                    {"email" in link ? (
+                      <EmailContact />
+                    ) : link.href.startsWith("/") ? (
                       <Link href={link.href} aria-label={link.name}>
                         {link.label}
                       </Link>
                     ) : (
-                      <a
-                        href={link.href}
-                        rel="noreferrer"
-                        target={link.href.startsWith("https:") ? "_blank" : undefined}
-                      >
-                        {link.label} <span aria-hidden="true">↗&#xFE0E;</span>
+                      <a href={link.href} rel="noreferrer" target="_blank">
+                        {link.label} <ExternalArrow />
                       </a>
                     )}
                     {index === links.length - 1 && <span aria-hidden="true">]</span>}
                   </li>
                 ))}
-              </ul>
+              </HomeLinkList>
             </div>
           </nav>
         ))}

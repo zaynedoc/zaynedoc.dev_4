@@ -1,0 +1,29 @@
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+.email button {
+  cursor: pointer;
+}
+
+.copyEmail {
+  display: grid;
+  place-items: center;
+  /* Include the entire button in Firefox's intrinsic width calculation. */
+  flex: none;
+  width: 2rem;
+  min-height: 2rem;
+}
+
+.copyEmail:hover {
+  color: var(--accent);
+}
+
+@media (scripting: none) {
+  .copyEmail {
+    display: none;
+  }
+}

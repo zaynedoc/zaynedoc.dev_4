@@ -2,6 +2,13 @@
    1118 Map Editor — CSS Module
    ================================================================ */
 
+/* Native options are plain text. Use the landing page font for just the arrow. */
+@font-face {
+  font-family: "Editor Arrow";
+  src: url("/fonts/zalando-sans-semi-expanded-regular.ttf") format("truetype");
+  unicode-range: U+2197;
+}
+
 /* ── Editor wrapper (replaces game wrapper when active) ──────── */
 
 .editorWrapper {
@@ -11,7 +18,7 @@
   height: 100vh;
   background: #111;
   overflow: hidden;
-  font-family: "Consolas", "Monaco", monospace;
+  font-family: "Editor Arrow", "Consolas", "Monaco", monospace;
   color: #ccc;
   font-size: 11px;
   user-select: none;

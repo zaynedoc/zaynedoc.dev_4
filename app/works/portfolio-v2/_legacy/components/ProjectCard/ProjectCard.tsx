@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/app/components/external-arrow";
 import { DetailPanel } from "@/app/works/portfolio-v2/_legacy/components/DetailPanel/DetailPanel";
 import type { ProjectItem } from "@/app/works/portfolio-v2/_legacy/data/projects";
 import { formatTimeline } from "@/app/works/portfolio-v2/_legacy/data/portfolio-details";
@@ -22,7 +23,7 @@ export function ProjectCard({ expanded, item, onToggle, panelId }: ProjectCardPr
       <p className={styles.descriptor}>
         {timeline ? <span className={styles.descriptorTimeline}>{timeline} <span aria-hidden="true">•</span> </span> : null}
         <a className={styles.descriptorLink} href={item.href} rel="noreferrer" target="_blank">
-          {item.descriptor} <span aria-hidden="true">↗&#xFE0E;</span>
+          {item.descriptor} <ExternalArrow />
           <span className={styles.visuallyHidden}> (opens in a new tab)</span>
         </a>
       </p>

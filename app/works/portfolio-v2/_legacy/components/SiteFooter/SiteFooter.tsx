@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { EmailContact } from "@/app/components/email-contact";
+import { ExternalArrow } from "@/app/components/external-arrow";
 import figmaIcon from "@/app/works/portfolio-v2/_legacy/assets/hero/social-figma.svg";
 import githubIcon from "@/app/works/portfolio-v2/_legacy/assets/hero/social-github.svg";
 import linkedInIcon from "@/app/works/portfolio-v2/_legacy/assets/hero/social-linkedin.svg";
@@ -23,7 +25,7 @@ const socialLinks = [
 export function SiteFooter() {
   return (
     <footer className={styles.footer} data-theme-color="#ffffff">
-      <a className={styles.email} href="mailto:zayne@zaynedoc.dev">zayne@zaynedoc.dev</a>
+      <EmailContact className={styles.email} />
       <nav aria-label="Footer navigation">
         <ul className={styles.menu}>
           {navigationLinks.map((link) => (
@@ -43,7 +45,7 @@ export function SiteFooter() {
       <p className={styles.credit}>
         made with{" "}
         <a href="https://www.figma.com/community/file/1672098809246908592/zaynedoc-dev" rel="noreferrer" target="_blank">
-          Figma ↗&#xFE0E;
+          Figma <ExternalArrow />
         </a>
       </p>
     </footer>

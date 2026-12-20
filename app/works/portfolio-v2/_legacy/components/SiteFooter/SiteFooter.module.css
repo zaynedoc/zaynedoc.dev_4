@@ -18,11 +18,7 @@
   line-height: var(--line-height-display);
 }
 
-.email {
-  text-decoration: none;
-}
-
-.email:is(:hover, :focus-visible),
+.email button:is(:hover, :focus-visible),
 .menu a:is(:hover, :focus-visible) {
   color: var(--color-lavender-deep);
   filter: drop-shadow(0 0 0.34em rgb(148 112 217 / 58%));
