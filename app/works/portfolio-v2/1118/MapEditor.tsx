@@ -184,7 +184,7 @@ const BG_EXPORT_MAP: Record<string, { varName: string; path: string }> = {
 };
 
 const BG_SCROLL_LABELS: Record<string, string> = {
-  "diagonal-ne": "↗ Northeast",
+  "diagonal-ne": "↗\uFE0E Northeast",
   "diagonal-nw": "↖ Northwest",
   "diagonal-sw": "↙ Southwest",
   "diagonal-se": "↘ Southeast",

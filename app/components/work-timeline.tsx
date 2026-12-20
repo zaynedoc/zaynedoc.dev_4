@@ -97,7 +97,7 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
             <Link href={url} prefetch={false}>Open {title}</Link>
           ) : !linkedPhoto && (
             <a href={url} rel="noreferrer" target="_blank">
-              {logo ? "Visit" : "View"} {title} ↗
+              {logo ? "Visit" : "View"} {title} ↗&#xFE0E;
             </a>
           )}
         </div>

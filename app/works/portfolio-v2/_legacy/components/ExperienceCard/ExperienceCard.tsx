@@ -22,7 +22,7 @@ export function ExperienceCard({ expanded, item, onToggle, panelId }: Experience
       <p className={styles.organization}>
         {timeline ? <span className={styles.organizationTimeline}>{timeline} <span aria-hidden="true">•</span> </span> : null}
         <a className={styles.organizationLink} href={item.organizationUrl} rel="noreferrer" target="_blank">
-          {item.organization} <span aria-hidden="true">↗</span>
+          {item.organization} <span aria-hidden="true">↗&#xFE0E;</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </p>

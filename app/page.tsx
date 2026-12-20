@@ -54,7 +54,7 @@ export default function Home() {
             I focus on full-stack engineering and cloud infrastructure. I’m
             currently studying for my bachelor’s in information technology at{" "}
             <a href="https://www.ucf.edu/" rel="noreferrer" target="_blank">
-              UCF <span aria-hidden="true">↗</span>
+              UCF <span aria-hidden="true">↗&#xFE0E;</span>
             </a>.
           </p>
         </header>
@@ -77,7 +77,7 @@ export default function Home() {
                         rel="noreferrer"
                         target={link.href.startsWith("https:") ? "_blank" : undefined}
                       >
-                        {link.label} <span aria-hidden="true">↗</span>
+                        {link.label} <span aria-hidden="true">↗&#xFE0E;</span>
                       </a>
                     )}
                     {index === links.length - 1 && <span aria-hidden="true">]</span>}

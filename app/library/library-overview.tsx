@@ -107,7 +107,7 @@ export function LibraryOverview({
               My <strong>WMPL Wrap</strong> project compares read-only library snapshots to show the logistics of what CDs I listen to the most.
             </p>
             <a className={styles.landingLink} href="https://github.com/zaynedoc/WMPL-Wrap" rel="noopener noreferrer" target="_blank">
-              WMPL Wrap on GitHub <span aria-hidden="true">↗</span>
+              WMPL Wrap on GitHub <span aria-hidden="true">↗&#xFE0E;</span>
             </a>
           </div>
           <div className={styles.landingVisual}>

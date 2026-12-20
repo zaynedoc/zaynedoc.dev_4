@@ -22,7 +22,7 @@ export function ProjectCard({ expanded, item, onToggle, panelId }: ProjectCardPr
       <p className={styles.descriptor}>
         {timeline ? <span className={styles.descriptorTimeline}>{timeline} <span aria-hidden="true">•</span> </span> : null}
         <a className={styles.descriptorLink} href={item.href} rel="noreferrer" target="_blank">
-          {item.descriptor} <span aria-hidden="true">↗</span>
+          {item.descriptor} <span aria-hidden="true">↗&#xFE0E;</span>
           <span className={styles.visuallyHidden}> (opens in a new tab)</span>
         </a>
       </p>
