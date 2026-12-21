@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Album } from "../data/albums";
+import { ExternalArrow } from "./external-arrow";
 import { FadeImage } from "./fade-image";
 
 type AlbumCollectionProps = {
@@ -27,8 +28,8 @@ function AlbumCover({ album, slot }: { album: Album; slot: string }) {
       loading="lazy"
       sizes={
         isActive
-          ? "(max-width: 700px) calc(100vw - 136px), (max-width: 800px) 22vw, (max-width: 1100px) 25vw, 250px"
-          : "(max-width: 700px) 1px, (max-width: 800px) 18vw, (max-width: 1100px) 20vw, 200px"
+          ? "(max-width: 25rem) calc(89vw - 7rem), (max-width: 40rem) 250px, 180px"
+          : "(max-width: 40rem) 1px, 144px"
       }
       src={album.coverSrc}
       width={isActive ? 250 : 200}
@@ -105,7 +106,7 @@ export function AlbumCollection({ albums }: AlbumCollectionProps) {
             rel="noreferrer"
             target="_blank"
           >
-            “{activeAlbum.title}” by {activeAlbum.artist}
+            “{activeAlbum.title}” by {activeAlbum.artist}&nbsp;<ExternalArrow />
           </a>
           <p className="album-info__listen-count">
             {formatListens(activeAlbum.totalListens)} on this album
@@ -122,7 +123,7 @@ export function AlbumCollection({ albums }: AlbumCollectionProps) {
                 target="_blank"
               >
                 “{activeAlbum.favoriteTrack.title}” by{" "}
-                {activeAlbum.favoriteTrack.artist}
+                {activeAlbum.favoriteTrack.artist}&nbsp;<ExternalArrow />
               </a>
               <p className="album-info__listen-count">
                 {formatListens(activeAlbum.favoriteTrack.listens)}

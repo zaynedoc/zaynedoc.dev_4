@@ -20,7 +20,7 @@ const groups: HomeGroup[] = [
     label: "Here’s my journey, so far:",
     singleLine: true,
     links: [
-      { label: "BNY", href: "/roles#bny" },
+      { label: "BNY", href: "/roles#bny-2026" },
       { label: "Figma", href: "/roles#figma" },
       { label: "Knights Design Interactive", href: "/roles#kdi" },
       { label: "Knight Hacks", href: "/roles#knight-hacks" },

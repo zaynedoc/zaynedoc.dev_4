@@ -36,7 +36,7 @@ export default function MePage() {
             alt="Silver Genesis Coupe beneath storm clouds"
             height={1500}
             loading="lazy"
-            sizes="(max-width: 1024px) 90vw, 920px"
+            sizes="(max-width: 45rem) 90vw, 40rem"
             src="/images/car1.webp"
             width={2000}
           />
@@ -45,7 +45,7 @@ export default function MePage() {
               alt="Silver Genesis Coupe parked near UCF"
               height={2000}
               loading="lazy"
-              sizes="(max-width: 1024px) 44vw, 452px"
+              sizes="(max-width: 45rem) 44vw, 19.5rem"
               src="/images/car2.webp"
               width={1500}
             />
@@ -53,7 +53,7 @@ export default function MePage() {
               alt="Silver Genesis Coupe on a rooftop beneath blue skies"
               height={2000}
               loading="lazy"
-              sizes="(max-width: 1024px) 44vw, 452px"
+              sizes="(max-width: 45rem) 44vw, 19.5rem"
               src="/images/car3.webp"
               width={1500}
             />

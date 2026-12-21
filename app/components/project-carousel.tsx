@@ -13,19 +13,19 @@ export type ProjectCarouselSlide = {
 
 type ProjectCarouselProps = {
   aspectRatio?: string;
-  controls?: boolean;
   intervalMs?: number;
   keyboardNavigation?: boolean;
   label: string;
+  sizes?: string;
   slides: readonly ProjectCarouselSlide[];
 };
 
 export function ProjectCarousel({
   aspectRatio,
-  controls = false,
   intervalMs = 5000,
   keyboardNavigation = false,
   label,
+  sizes,
   slides,
 }: ProjectCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -74,7 +74,11 @@ export function ProjectCarousel({
       onKeyDown={navigateSlides}
       tabIndex={0}
     >
-      <div className={styles.viewport} style={aspectRatio ? { aspectRatio } : undefined}>
+      <div
+        aria-live={isPaused ? "polite" : "off"}
+        className={styles.viewport}
+        style={aspectRatio ? { aspectRatio } : undefined}
+      >
         {slides.map((slide, index) => (
           <figure
             aria-hidden={index !== activeIndex}
@@ -86,20 +90,13 @@ export function ProjectCarousel({
               className={styles.image}
               height={900}
               loading="lazy"
-              sizes={controls ? "(max-width: 1024px) 90vw, 920px" : undefined}
+              sizes={sizes}
               src={slide.src}
               width={1600}
             />
           </figure>
         ))}
       </div>
-      {controls && slides.length > 1 && (
-        <div className={styles.controls}>
-          <button type="button" aria-label="Previous slide" onClick={() => step(-1)}>&lt;</button>
-          <span aria-live={isPaused ? "polite" : "off"}>{activeIndex + 1} / {slides.length}</span>
-          <button type="button" aria-label="Next slide" onClick={() => step(1)}>&gt;</button>
-        </div>
-      )}
     </section>
   );
 }

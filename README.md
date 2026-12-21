@@ -33,9 +33,10 @@ preview the production build.
 
 ## Layout
 
-The landing page centers a 1020px text column and the interior pages use a
-920px column. Above 1920px only the surrounding space grows. The gradient uses
-a fixed layer to follow the viewport as entries expand. Shared styles live in
+The introduction and interior pages cap the content width at 40rem (640px).
+The landing page allows up to 44rem (704px) for links and the email copy button.
+On wider screens only the margins grow. The gradient uses a fixed layer to
+follow the viewport as entries expand. Shared styles live in
 [globals.css](app/globals.css), with separate modules for the
 [landing page](app/page.module.css) and [timeline](app/components/work-timeline.module.css).
 

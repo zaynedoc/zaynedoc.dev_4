@@ -55,8 +55,10 @@ body {
   --copy: #2e0b42;
   --accent: #6b318c;
   --line: #2e0b4240;
-  --rounding: 0.625rem;
-  --row-gap: clamp(2rem, 4.5vw, 3.125rem);
+  --content-width: 40rem;
+  --rounding: 0.5rem;
+  --rule-hairline: 1px;
+  --row-gap: clamp(2rem, min(5vw, 4.5svh), 3rem);
   --section-gap: calc(2 * var(--row-gap));
   --gradient-stop: 75%;
   --edge-fade: min(8svh, clamp(3rem, 7vw, 5.5rem));
@@ -66,8 +68,8 @@ body {
   min-height: 100dvh;
   color: var(--copy);
   font-family: "Zalando Sans Variable", Arial, sans-serif;
-  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
-  line-height: 1.20834; /* 29px at the 24px desktop size */
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 /* Use the same fixed gradient behind the page and over its edges. */
@@ -139,14 +141,14 @@ body:has(.portfolio) {
 .site-header {
   align-self: center;
   color: #000;
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-size: var(--text-md);
   font-stretch: expanded;
-  line-height: 1.21875;
+  line-height: 1.2;
 }
 
 .interior {
   gap: var(--section-gap);
-  width: min(90%, 57.5rem);
+  width: min(90%, var(--content-width));
   margin-inline: auto;
 }
 
@@ -166,18 +168,20 @@ body:has(.portfolio) {
 }
 
 .portfolio-section:has(details) {
-  gap: clamp(var(--space-lg), 3vw, 2rem);
+  gap: min(var(--row-gap), var(--space-xl));
 }
 
 .portfolio-section h2,
 .about-heading h1 {
   font-family: var(--font-archive-display);
+  font-size: 1.0625rem;
   font-weight: 500;
+  line-height: 1.4;
   color: var(--copy);
 }
 
 .portfolio-section header > p {
-  margin-top: 0.625rem;
+  margin-top: var(--space-xs);
 }
 
 .site-navigation {
@@ -185,7 +189,7 @@ body:has(.portfolio) {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 1rem clamp(1.25rem, 3vw, 2rem);
-  font-size: 0.875em;
+  font-size: 0.9375rem;
   color: var(--accent);
   padding-block: 1rem clamp(3rem, 9vw, 9.875rem);
 }
@@ -240,10 +244,13 @@ body:has(.portfolio) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.car-gallery img {
+.car-gallery img,
+.album-cover img {
   width: 100%;
   height: auto;
   border-radius: var(--rounding);
+  outline: var(--rule-hairline) solid var(--line);
+  outline-offset: calc(-1 * var(--rule-hairline));
 }
 
 .album-carousel {
@@ -278,11 +285,8 @@ body:has(.portfolio) {
 }
 
 .album-cover img {
-  width: 100%;
-  height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: var(--rounding);
 }
 
 .album-info {
@@ -314,7 +318,6 @@ body:has(.portfolio) {
   gap: 1rem;
   margin-top: var(--section-gap);
   padding: 0 4vw 1rem;
-  font-size: clamp(1rem, 2vw, 1.25rem);
 }
 
 .resume-document {
@@ -337,16 +340,12 @@ body:has(.portfolio) {
 }
 
 @media (max-width: 48rem) {
-  .portfolio {
-    line-height: 1.35;
-  }
-
   .interior {
-    width: min(calc(100% - 2.5rem), 89%);
+    width: min(calc(100% - 2.5rem), 89%, var(--content-width));
   }
 
   .site-navigation {
-    font-size: 1em;
+    gap: 0.75rem 1rem;
   }
 
   .site-navigation a:last-child {

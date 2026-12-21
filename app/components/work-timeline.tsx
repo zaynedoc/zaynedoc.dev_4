@@ -68,8 +68,8 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
             <Image
               alt=""
               data-logo={logo}
-              height={75}
-              width={75}
+              height={48}
+              width={48}
               src={`/images/roles/${logo}.png`}
               unoptimized
             />
@@ -78,7 +78,7 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
         <span className={styles.text}>
           <span className={styles.title}>
             <span className={item.compactTitle ? styles.compact : styles.name}>{title}</span>
-            <Image src="/images/roles/separate.svg" width={4} height={4} alt="" />
+            <Image src="/images/roles/separate.svg" width={3} height={3} alt="" />
             <span>{label}</span>
           </span>
           <span className={styles.detail}>{detail}</span>
@@ -109,8 +109,9 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
 
 function Media({ item }: { item: TimelineItem }) {
   const { carousel, videoSrc, thumbnail } = item.details;
+  const sizes = "(max-width: 45rem) 90vw, 40rem";
   if (carousel) {
-    return <ProjectCarousel {...carousel} controls keyboardNavigation />;
+    return <ProjectCarousel {...carousel} sizes={sizes} keyboardNavigation />;
   }
   if (videoSrc) {
     return (
@@ -135,7 +136,7 @@ function Media({ item }: { item: TimelineItem }) {
       alt={thumbnail.alt}
       src={thumbnail.src}
       {...previewSize}
-      sizes="(max-width: 1000px) 90vw, 920px"
+      sizes={sizes}
     />
   );
 
