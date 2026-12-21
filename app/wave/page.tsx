@@ -5,7 +5,7 @@ import { noIndexRobots, siteConfig } from "../seo";
 import styles from "./wave.module.css";
 
 const title = "Wave | Zayne Dockery";
-const description = "Ride the wave through an endless pixel canyon.";
+const description = "A darting arrow travels through a deadly corridor.";
 const image = {
   url: "/images/wave-og.png",
   width: 1200,
