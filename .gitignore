@@ -13,6 +13,12 @@
 # testing
 /coverage
 
+# Previous local leaderboard and Supabase CLI state
+/wave.db*
+/supabase/.temp/
+/supabase/.branches/
+/.wave-backups/
+
 # python
 __pycache__/
 *.py[cod]

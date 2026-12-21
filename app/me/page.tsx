@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AlbumCollection } from "../components/album-collection";
 import { FadeImage } from "../components/fade-image";
-import { SiteHeader, SiteNavigation } from "../components/site-navigation";
+import { SiteFooter, SiteHeader } from "../components/site-navigation";
 import { albums } from "../data/albums";
 
 export default function MePage() {
@@ -72,7 +72,7 @@ export default function MePage() {
         <AlbumCollection albums={albums} />
       </section>
 
-      <SiteNavigation />
+      <SiteFooter />
     </main>
   );
 }

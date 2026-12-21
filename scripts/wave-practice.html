@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wave practice · zaynedoc.dev</title>
+  <style>
+    @font-face { font-family: Zalando; src: url(data:font/woff2;base64,{{font}}); }
+    @font-face { font-family: "Wave Score"; src: url(data:font/ttf;base64,{{pixel}}); }
+    {{hud}}
+    * { box-sizing: border-box; }
+    :root {
+      --ink: #190625;
+      --accent: #6b318c;
+      color: #2e0b42;
+      font: 16px/1.5 Zalando, Arial, sans-serif;
+    }
+    body {
+      margin: auto;
+      background: linear-gradient(white, #f3eafa 75%, #f4e4ff) fixed;
+      padding: clamp(24px, 6vh, 60px) 0;
+      width: min(89%, 640px);
+      min-height: 100vh;
+    }
+    header, .table-heading, .summary {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    h1, h2 { font-size: 1.25rem; font-weight: 550; margin: 0; color: var(--ink); }
+    h2 { font-size: 1.05rem; }
+    p { margin: 12px 0 24px; text-wrap: pretty; }
+    button, a {
+      font: inherit;
+      background: none;
+      color: var(--accent);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+    }
+    button:hover, a:hover { text-decoration-style: solid; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    #stage {
+      display: block;
+      container-type: inline-size;
+      color: inherit;
+      text-decoration: none;
+      width: 100%;
+      padding: 8px 0;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
+      scroll-margin-block: 20px;
+    }
+    #stage:focus-visible { outline: none; }
+    #stage:focus-visible:is([data-phase=ready], [data-phase=paused], [data-phase=over]) #action {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    [data-protected] #action { color: var(--accent); }
+    canvas {
+      display: block;
+      width: 100%;
+      height: clamp(132px, 28vw, 176px);
+      image-rendering: pixelated;
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      margin-top: 12px;
+    }
+    .summary { color: var(--accent); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.94rem; }
+    th { font-weight: 500; color: var(--ink); }
+    td, th { padding: 7px 8px; border-bottom: 1px solid #2e0b421a; }
+    th:first-child, td:first-child { text-align: left; }
+    tr[aria-current=true] { background: #6b318c12; font-weight: 550; }
+    tr[aria-current=true] button { color: var(--ink); }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: #6b318c0d; }
+    .table-heading { margin: 32px 0 8px; }
+    small { font-size: 0.875rem; }
+    .notes { font-size: 0.92rem; }
+    summary { cursor: pointer; color: var(--accent); }
+    @media (max-width: 560px) {
+      td, th { padding: 8px 3px; font-size: 0.82rem; }
+      .summary { font-size: 0.83rem; }
+      body { width: 91%; }
+      header a { font-size: 0.875rem; }
+    }
+    @media (max-width: 400px) {
+      th:nth-child(3), td:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Wave practice</h1>
+  <a href="http://127.0.0.1:{{port}}/works#wave">Local portfolio ↗︎</a>
+</header>
+<p>Hold Space or press the course to rise. Release to dive. Escape pauses.
+Each new run starts with <span id="grace"></span> of protection.
+HI tracks your best for each practice start until you reload this page.</p>
+<button type="button" id="stage" aria-label="Play wave game">
+  <span id="hud" class="row">
+    <span id="points" class="score">07000</span>
+    <span>
+      <span id="action"></span>
+      <span id="hint" hidden>
+        <span class="longHint">Hold to rise · Release to dive</span>
+        <span class="shortHint"><span class="rise">Hold</span> · <span class="dive">Release</span></span>
+      </span>
+    </span>
+    <span class="best">HI <span id="best">00000</span></span>
+  </span>
+  <canvas height="88" aria-hidden="true"></canvas>
+</button>
+<div class="modes" role="group" aria-label="Game difficulty">
+  <button type="button" id="easy" aria-pressed="true">Easy</button>
+  <button type="button" id="hard" aria-pressed="false">Hard <span id="bonus"></span></button>
+</div>
+<div class="summary"><span id="mode"></span><span id="speed"></span></div>
+<section>
+  <div class="table-heading"><h2>Easy practice</h2><small>Choose a score to load a new course</small></div>
+  <table>
+    <thead><tr>
+      <th>Score</th><th>Speed</th><th>Gap<br>normal / mini</th>
+      <th>Normal<br>start</th><th>Normal<br>continue</th><th>Mini<br>reversal</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="notes">
+    <p>The two normal columns show the chances of starting a series of quick turns
+    and continuing it after each turn. After two to four quick turns, the path
+    makes a longer sweep as soon as there’s room.
+    The mini column gives the chance of a single reversal on an eligible slope.</p>
+    <details>
+      <summary>How speed, slopes and gaps scale</summary>
+      <p>In Easy, each point moves you one pixel horizontally. Speed increases linearly between
+      the listed scores up to 7,000. After that, let <i>d</i> be your score minus 7,000.
+      Speed follows 100 + 24 × <i>d</i> / (6,000 + <i>d</i>) and approaches 124 points per second.</p>
+      <p>Normal slopes rise one pixel per point (45°). Mini slopes rise two (63.435°).
+      The normal gap changes linearly between speed milestones, rounded up to an even
+      number of pixels at the start of each slope. Mini adds eight pixels.</p>
+      <p>At full difficulty, most short normal diagonals span 12–13 pixels.
+      Outer mini turns sit 4–10 pixels from the edge. The longest flat stretch at a turn is the normal
+      gap minus 26, divided by four and rounded down. Portals add a wider, level
+      stretch of 12 pixels to help you adjust to the new slope.</p>
+    </details>
+  </div>
+</section>
+<script type="module">
+  import { WaveRun, HEIGHT, LEAD_IN, stages, difficultyAt, hardMode, switchbackChance } from "{{course}}";
+  import { CRASH_MS, createPainter } from "{{draw}}";
+
+  const practiceGraceMs = 1000;
+  const stage = document.querySelector("#stage");
+  const canvas = document.querySelector("canvas");
+  const paint = createPainter(canvas.getContext("2d"));
+  const points = document.querySelector("#points");
+  const best = document.querySelector("#best");
+  const records = new Map();
+  const easy = document.querySelector("#easy");
+  const hard = document.querySelector("#hard");
+  document.querySelector("#bonus").textContent = hardMode.multiplier + "x";
+  const action = document.querySelector("#action");
+  const hint = document.querySelector("#hint");
+  const mode = document.querySelector("#mode");
+  const speed = document.querySelector("#speed");
+  const rows = document.querySelector("tbody");
+  const touch = matchMedia("(pointer: coarse)");
+  let run, preset, frame, last, remainingMs, crashProgress, pressed, state;
+
+  document.querySelector("#grace").textContent = practiceGraceMs === 1000
+    ? "one second" : (practiceGraceMs / 1000) + " seconds";
+
+  const scores = new Set([...stages.map(stage => stage.score), 5000, 8000, 9000, 10000, 13000, 25000]);
+  for (const value of [...scores].sort((a, b) => a - b)) {
+    const row = rows.insertRow();
+    row.dataset.score = value;
+    const choose = document.createElement("button");
+    choose.textContent = value.toLocaleString("en-US");
+    row.insertCell().append(choose);
+    const { speed, gap } = difficultyAt(value);
+    row.insertCell().textContent = Number(speed.toFixed(2));
+    row.insertCell().textContent = gap + " / " + (gap + 8);
+    for (const kind of ["normal", "followUp", "mini"]) {
+      row.insertCell().textContent = Math.round(switchbackChance(value, kind) * 100) + "%";
+    }
+    row.onclick = () => select(value);
+  }
+
+  // Numeric presets are checkpoints on Easy. Hard always launches from zero.
+  easy.onclick = () => run.mode === "easy" ? stage.focus() : select(0);
+  hard.onclick = () => run.mode === "hard" ? stage.focus() : select("hard");
+
+  function select(value) {
+    load(value);
+    stage.focus({ preventScroll: true });
+    stage.scrollIntoView({ block: "nearest" });
+  }
+
+  function load(value) {
+    cancelAnimationFrame(frame);
+    preset = value;
+    const isHard = preset === "hard";
+    easy.setAttribute("aria-pressed", String(!isHard));
+    hard.setAttribute("aria-pressed", String(isHard));
+    best.textContent = String(records.get(preset) ?? 0).padStart(5, "0");
+    remainingMs = practiceGraceMs;
+    crashProgress = 0;
+    pressed = false;
+    state = "ready";
+    run = new WaveRun(isHard ? "hard" : "easy");
+    // Fly to the chosen score before starting the clock, then clear the approach trail.
+    while (!isHard && run.x < preset) {
+      run.ensureAhead(run.x + 320);
+      const wall = run.at(run.x + 1);
+      const rise = run.y >= (wall.top + wall.bottom) / 2;
+      const step = 1 / run.speed;
+      if (!run.advance(step, rise)) throw Error("Course ended early");
+    }
+    for (let x = run.x - LEAD_IN; x < run.x; x++) run.at(x).trail = undefined;
+    for (const row of rows.rows) {
+      row.setAttribute("aria-current", String(Number(row.dataset.score) === preset));
+    }
+    render();
+  }
+
+  function render() {
+    paint(run, state !== "ready", crashProgress);
+    points.textContent = String(run.score).padStart(5, "0");
+    mode.textContent = run.mini ? "Mini · 2:1 · 63.435°" : "Normal · 1:1 · 45°";
+    const rate = run.mode === "hard" ? run.speed * hardMode.multiplier : run.speed;
+    speed.textContent = Number(rate.toFixed(2)) + " points/s";
+    if (stage.dataset.phase !== state) {
+      stage.dataset.phase = state;
+      easy.disabled = hard.disabled = state === "playing" || state === "crashing";
+    }
+    const protectedNow = state === "playing" && remainingMs > 0;
+    stage.toggleAttribute("data-protected", protectedNow);
+    hint.hidden = state !== "playing" || protectedNow;
+    action.hidden = !hint.hidden;
+    if (protectedNow) {
+      action.textContent = "Protected · " + (Math.ceil(remainingMs / 100) / 10).toFixed(1) + "s";
+    } else if (state === "crashing") {
+      action.textContent = "Game over";
+    } else if (state !== "playing") {
+      const command = { ready: "start", paused: "resume", over: "retry" }[state];
+      action.textContent = (touch.matches ? "[tap]" : "[click]") + " to " + command;
+    }
+    if ((state === "paused" || state === "crashing") && run.score > (records.get(preset) ?? 0)) {
+      records.set(preset, run.score);
+      best.textContent = points.textContent;
+    }
+  }
+
+  function tick(now) {
+    if (state === "crashing") {
+      crashProgress = Math.min(1, (now - last) / CRASH_MS);
+      if (crashProgress === 1) state = "over";
+    } else {
+      // Split the frame that straddles the end of protection at the exact deadline.
+      const elapsed = Math.min(80, Math.max(0, now - last));
+      last = now;
+      const safe = Math.min(remainingMs, elapsed);
+      if (safe > 0) run.advance(safe / 1000, pressed, true);
+      remainingMs -= safe;
+      if (elapsed > safe && !run.advance((elapsed - safe) / 1000, pressed)) {
+        state = "crashing";
+        pressed = false;
+      }
+    }
+    render();
+    if (state === "playing" || state === "crashing") frame = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    if (state !== "playing") return;
+    cancelAnimationFrame(frame);
+    state = "paused";
+    pressed = false;
+    render();
+  }
+
+  function start() {
+    if (state === "crashing") return;
+    if (state === "over") load(preset);
+    pressed = true;
+    if (state === "playing") return;
+    state = "playing";
+    stage.focus({ preventScroll: true });
+    last = performance.now();
+    render();
+    frame = requestAnimationFrame(tick);
+  }
+
+  stage.onpointerdown = event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    stage.setPointerCapture(event.pointerId);
+    start();
+  };
+  stage.onpointerup = () => { pressed = false; };
+  stage.onpointercancel = pause;
+  stage.onblur = window.onblur = pause;
+  document.onvisibilitychange = pause;
+  stage.onclick = event => {
+    if (!event.detail) {
+      start();
+      pressed = false;
+    }
+  };
+  window.onkeydown = event => {
+    if (event.key === "Escape") pause();
+    if (document.activeElement !== stage && document.activeElement !== document.body) return;
+    if (event.code === "Space" || (event.key === "Enter" && document.activeElement === stage)) {
+      event.preventDefault();
+      if (!event.repeat) start();
+    }
+  };
+  window.onkeyup = event => {
+    if (event.key === "Enter" || event.code === "Space") pressed = false;
+  };
+
+  function resize() {
+    canvas.width = Math.round(canvas.clientWidth * HEIGHT / canvas.clientHeight);
+    if (run) render();
+  }
+  resize();
+  load(7000);
+  new ResizeObserver(resize).observe(canvas);
+</script>
+</body>
+</html>

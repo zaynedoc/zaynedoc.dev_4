@@ -1,0 +1,158 @@
+.dialog {
+  --paper: #fcf9ff;
+  --row: clamp(0.875rem, 2.8vw, 1.1rem);
+  --heading: clamp(1.25rem, 3.8vw, 1.5rem);
+  --entry: 0px;
+  --action: 2rem;
+  --fixed: calc(8px + var(--heading) + var(--entry) + var(--action));
+  position: absolute;
+  inset: 0 6px 6px 0;
+  margin: auto;
+  width: min(22em, 100% - 1rem);
+  max-height: calc(100% - 6px);
+  /* Reserve the shadow and pinned controls, then fit whole scores. */
+  max-height: calc(var(--fixed) + round(down, 100% - 6px - var(--fixed), var(--row)));
+  display: flex;
+  padding: 0;
+  border: 4px solid var(--ink);
+  box-shadow: 3px 3px var(--ink), 6px 6px var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: var(--row);
+  text-align: center;
+}
+
+.dialog:has(tfoot) {
+  --entry: 2rem;
+}
+
+.dialog:focus-visible {
+  outline: none;
+}
+
+.dialog form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.scores {
+  position: relative;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  overscroll-behavior: contain;
+  scroll-padding-top: var(--heading);
+  scroll-snap-type: y mandatory;
+}
+
+.scores table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.scores thead,
+.scores tfoot {
+  position: sticky;
+  background: var(--paper);
+}
+
+.scores thead {
+  top: 0;
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--line);
+}
+
+.scores th {
+  height: var(--heading);
+  font-weight: normal;
+}
+
+.scores :is(th, td):first-child:not([colspan]) {
+  width: 30%;
+  padding-left: 0.75em;
+  text-align: left;
+}
+
+.scores :is(th, td):last-child:not([colspan]) {
+  width: 38%;
+  padding-right: 0.75em;
+  text-align: right;
+}
+
+.scores td {
+  height: var(--row);
+}
+
+.scores tbody tr {
+  scroll-snap-align: start;
+}
+
+.scores tr[aria-current] {
+  background: #eddbfa;
+}
+
+.scores .empty {
+  height: 3em;
+  color: var(--accent);
+}
+
+.scores tfoot {
+  bottom: 0;
+  box-shadow: inset 0 2px var(--line);
+}
+
+.scores tfoot td {
+  height: var(--entry);
+}
+
+.scores input {
+  width: 3.75em;
+  height: max(1.65em, 1.5rem);
+  border: 2px solid var(--accent);
+  background: white;
+  font: inherit;
+  color: var(--ink);
+  letter-spacing: 0.15em;
+  padding-left: 0.15em;
+  text-align: center;
+  border-radius: 0;
+}
+
+.dialog .scores:focus-visible,
+.dialog button:focus-visible {
+  outline-offset: -3px;
+}
+
+.dialog input:focus-visible {
+  outline-offset: 0;
+  scroll-margin: 0;
+}
+
+.submit {
+  flex: none;
+  width: 100%;
+  min-height: var(--action);
+  font: inherit;
+  color: white;
+  background: var(--accent);
+  border-top: 2px solid var(--ink);
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #502169;
+}
+
+.dialog .submit:focus-visible {
+  outline-color: white;
+}
+
+.submit:disabled {
+  color: var(--accent);
+  background: #eddbfa;
+  cursor: default;
+}

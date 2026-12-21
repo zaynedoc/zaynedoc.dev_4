@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SiteHeader, SiteNavigation } from "../components/site-navigation";
+import { SiteFooter, SiteHeader } from "../components/site-navigation";
 import { WorkTimeline } from "../components/work-timeline";
 import { experience, extracurricular } from "../data/roles";
 import { createPageMetadata } from "../seo";
@@ -19,7 +19,7 @@ export default function RolesPage() {
         <h2 id="extracurricular">Extracurricular ({extracurricular.length})</h2>
         <WorkTimeline items={extracurricular} />
       </section>
-      <SiteNavigation />
+      <SiteFooter />
     </main>
   );
 }

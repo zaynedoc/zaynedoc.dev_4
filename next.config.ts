@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
 
     return [
       {
+        source: "/wave",
+        headers: noIndexHeaders,
+      },
+      {
         source: "/resume",
         headers: noIndexHeaders,
       },

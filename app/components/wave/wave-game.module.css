@@ -1,0 +1,134 @@
+@font-face {
+  font-family: "Wave Score";
+  src: url("/fonts/game.ttf") format("truetype");
+  font-display: swap;
+}
+
+.game {
+  container-type: inline-size;
+  grid-column: 1 / -1;
+  margin-top: var(--row-gap);
+  min-width: 0;
+  scroll-margin-block: var(--edge-fade);
+}
+
+.playfield {
+  position: relative;
+}
+
+.surface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  scroll-margin-block: var(--edge-fade);
+  gap: var(--space-sm);
+  color: var(--copy);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.surface[data-phase="playing"] {
+  touch-action: none;
+}
+
+.surface[data-phase="crashing"] {
+  cursor: default;
+}
+
+/* Leave the course visible around the board, without a stray prompt or
+   partially covered score on narrow screens. */
+.surface[inert] > span > span:nth-child(2) {
+  visibility: hidden;
+}
+
+@container (width < 34rem) {
+  .surface[inert] > span {
+    visibility: hidden;
+  }
+}
+
+.game .surface:focus-visible {
+  outline: none;
+}
+
+.surface:focus-visible .prompt {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (hover: hover) {
+  .surface:hover .prompt {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.18em;
+  }
+}
+
+.surface canvas {
+  display: block;
+  width: 100%;
+  height: clamp(8.25rem, 28vw, 11rem);
+  image-rendering: pixelated;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0px, 2cqi - 6px, 0.5rem);
+  margin-top: 0.5rem;
+  color: var(--accent);
+  font: clamp(0.6875rem, 4.15cqi, 0.9375rem)/1.5rem "Wave Score", monospace;
+  white-space: nowrap;
+}
+
+.controls > div {
+  margin: 0;
+  gap: inherit;
+  font: inherit;
+}
+
+.game .controls button,
+.game .controls a {
+  padding-inline: clamp(2px, 2.5cqi - 4px, 0.5rem);
+}
+
+.controls > button,
+.game .controls a {
+  cursor: pointer;
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.divider {
+  flex: 0 0 2px;
+  height: 0.9em;
+  margin-inline: 0.35em;
+  background: var(--line);
+}
+
+.controls > button[aria-expanded="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) {
+  .controls > button:hover,
+  .game .controls a:hover {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
+  }
+}
+
+@media (scripting: none) {
+  .game {
+    display: none;
+  }
+}

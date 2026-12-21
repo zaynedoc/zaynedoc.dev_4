@@ -38,11 +38,11 @@ export const siteConfig = {
         "Learn more about Zayne Dockery, his interests, Genesis Coupe, and CD album collection.",
     },
   },
-  socialLinks: [
-    "https://github.com/zaynedoc",
-    "https://www.figma.com/@zaynedoc",
-    "https://www.linkedin.com/in/zaynedoc/",
-  ],
+  socialLinks: {
+    github: "https://github.com/zaynedoc",
+    figma: "https://www.figma.com/@zaynedoc",
+    linkedin: "https://www.linkedin.com/in/zaynedoc/",
+  },
 } as const;
 
 export type PageName = keyof typeof siteConfig.pages;
@@ -123,7 +123,7 @@ export const structuredData = [
     "@type": "Person",
     name: siteConfig.name,
     url: siteConfig.url,
-    sameAs: siteConfig.socialLinks,
+    sameAs: Object.values(siteConfig.socialLinks),
     knowsAbout: [
       "Software development",
       "Cloud infrastructure",

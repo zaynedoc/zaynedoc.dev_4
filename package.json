@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "practice": "node scripts/build-wave-practice.mjs",
+    "wave:backup": "node scripts/backup-wave.mjs",
     "lint": "eslint",
     "data:listening": "uv run --with mutagen==1.48.1 --with pillow==12.0.0 python scripts/import_listening_stats.py"
   },
@@ -29,6 +31,7 @@
     "@types/three": "^0.183.1",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.1",
+    "supabase": "^3.7.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

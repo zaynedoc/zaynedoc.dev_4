@@ -30,6 +30,104 @@ preview the production build.
   or `details.thumbnail`. Asset paths start at [public](public).
 - [About](app/me/page.tsx) keeps the car gallery and album collection. The
   library, PDF résumé and Portfolio v2 remain at their original URLs.
+- [SiteFooter](app/components/site-navigation.tsx) pairs navigation and contact
+  links with the [wave game](app/components/wave/wave-game.tsx). Open
+  [/works#wave](http://localhost:3000/works#wave) to play. Hold Space, the mouse,
+  or a finger to rise. Release to dive and press Escape to pause. The best score
+  stays in this browser and is shared across Easy and Hard. Pick a mode below
+  the course before playing or on retry. Switching while paused resets the run.
+  Focus opens [/wave](http://localhost:3000/wave) with the selected difficulty.
+  The page stays out of the sitemap and requests no indexing. Social preview
+  crawlers can fetch its Hard gameplay thumbnail.
+
+## Wave leaderboard
+
+Leaderboard shows the ten highest scores across both difficulties. Each set
+of three initials keeps its highest score. Initials are shared and have no account
+or password. Older local HI values still display. Only completed runs with a
+replay can be logged. Keep the blocked names in [scores.ts](app/components/wave/scores.ts)
+and the database constraint in sync through new migrations.
+
+With `npm run dev`, the [Wave API](app/api/wave/route.ts) fills empty leaderboard
+slots with sample scores. These never enter the database or appear in production.
+
+The browser keeps the best completed run and sends its course seed and inputs
+when the player clicks **Log high score**. The [server](app/api/wave/route.ts)
+replays up to 250,000 columns to verify the score. Only initials, score and
+difficulty are published. A private fingerprint on each saved score prevents
+the same replay from occupying multiple rows. The database never receives
+the original replay. Physics checks can still accept automated play.
+Practice stays offline and separate.
+
+The [Supabase migrations](supabase/migrations) put scores and request counters
+in the unexposed `wave_private` schema. Only the server can call the two
+public RPCs. Both tables have RLS and explicit browser denials. Future tables,
+sequences and functions created by the project owner need explicit API grants.
+Supabase Auth is unused. Sign-ups can stay disabled.
+
+Use `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the ignored `.env.local` file
+and Vercel's Production environment. Set the key's type to Secret and keep both
+out of client code and untrusted previews. Local and hosted servers using
+the same project share real submissions. Use a separate test project for
+development after launch. Keep Vercel system environment variables enabled.
+
+Each tab and server instance keeps the top ten for 15 seconds and shares
+in-flight reads. Opening the board again during that window reuses the result.
+Submitting a score refreshes both caches from the database response. Another
+player’s update can take up to about 30 seconds to appear on a later open.
+
+Vercel supplies the visitor address. The server derives a keyed identifier
+and sends only that identifier to Supabase. Off Vercel, requests share one
+local bucket. Each server instance allows 120 reads and 12 POST attempts per
+client per minute. Across instances the database allows five verified attempts
+per client and 120 total in a rolling minute. Expired counters are removed on
+the next submission. A 429 response includes `Retry-After`. The board also
+checks browser origins, JSON size and replay validity before calling Supabase.
+
+### Operations
+
+- Verify the linked project with `npx supabase migration list --remote`. Check
+  `npx supabase issues --remote` and `npx supabase db lint --remote --schema public,wave_private`
+  after migrations. Run `node --test tests/wave*.test.mjs` for application checks.
+  [Database tests](tests/wave-database.sql) exercise the RPCs in a rolled-back
+  block on a test database with the migrations applied.
+- Keep SSL enforcement on. If the admin network changes, update both exact
+  addresses in Supabase Network Restrictions before using direct Postgres
+  or the pooler. Vercel uses the HTTPS API and needs no database IP exception.
+- Run `npm run wave:backup` from the linked checkout with the CLI signed in.
+  It writes a timestamped SQL snapshot to the ignored `.wave-backups/` directory.
+  Keep backups in private storage outside the project and export regularly.
+  To recover, apply the migrations to an empty project, inspect the saved SQL,
+  then run it in that project's SQL editor. Existing initials and run IDs are
+  skipped. The export excludes request counters and credentials.
+
+## Tune the wave game
+
+Edit [course.ts](app/components/wave/course.ts) to change the game and its practice version.
+
+- In `stages`, `speed` is pixels per second at each Easy `score`. The game interpolates
+  between rows. To speed up the opening, raise the speeds at 60, 400 and 1,000.
+  Leave the row at 3,000 alone to keep later speeds the same. Easy scores one
+  point per horizontal pixel. The `gap` controls passage width.
+- In `hardMode`, `startAt` selects the difficulty for the course. At 25,000,
+  the initial target is 118 pixels per second with a 26-pixel normal gap and
+  a 34-pixel mini gap. `rampSeconds` sets the launch time from 24 to 118.
+  After launch, speed continues along the same curve. Hard starts at zero
+  and awards `multiplier` points per pixel. This bonus only affects scoring.
+- In `switchbacks`, `normal` sets the chance of starting a sequence of quick
+  turns and `followUp` sets the chance of continuing after each turn. Both
+  increase from 3,000 points. The sequence ends at each portal. At full
+  difficulty, `normalTarget` mixes 12–13 pixel diagonals with longer sweeps
+  after two to four quick turns, as soon as the course has room.
+  The `mini` setting controls a single reversal per eligible mini slope.
+- For practice, edit `practiceGraceMs` in [wave-practice.html](scripts/wave-practice.html).
+  A new run or retry gets 1,000 ms of protection. Pausing preserves the time left.
+
+Run `npm run practice` after editing to rebuild the standalone preview at
+`out/Wave-difficulty.html`. To point its portfolio link to a different local
+port, run `npm run practice -- 3404` with your port number. Practice runs leave
+the best score alone. Run `node --test tests/wave.test.mjs` with Node 24 to
+check the course generator, movement and collisions.
 
 ## Layout
 

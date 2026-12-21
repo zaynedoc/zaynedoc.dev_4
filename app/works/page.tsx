@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SiteHeader, SiteNavigation } from "../components/site-navigation";
+import { SiteFooter, SiteHeader } from "../components/site-navigation";
 import { WorkTimeline } from "../components/work-timeline";
 import { pages, projects } from "../data/work";
 import { createPageMetadata } from "../seo";
@@ -22,7 +22,7 @@ export default function WorksPage() {
         </header>
         <WorkTimeline items={pages} />
       </section>
-      <SiteNavigation />
+      <SiteFooter />
     </main>
   );
 }

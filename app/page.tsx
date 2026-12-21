@@ -4,7 +4,7 @@ import { EmailContact } from "./components/email-contact";
 import { ExternalArrow } from "./components/external-arrow";
 import { HomeLinkList } from "./components/home-link-list";
 import { projects } from "./data/work";
-import { createPageMetadata } from "./seo";
+import { createPageMetadata, siteConfig } from "./seo";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = createPageMetadata("home");
@@ -41,8 +41,8 @@ const groups: HomeGroup[] = [
   {
     label: "I prefer emails, but you can also find me at:",
     links: [
-      { label: "linkedin.com/in/zaynedoc", href: "https://www.linkedin.com/in/zaynedoc/" },
-      { label: "github.com/zaynedoc", href: "https://github.com/zaynedoc" },
+      { label: "linkedin.com/in/zaynedoc", href: siteConfig.socialLinks.linkedin },
+      { label: "github.com/zaynedoc", href: siteConfig.socialLinks.github },
       { email: true },
     ],
   },

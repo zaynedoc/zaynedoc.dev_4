@@ -1,0 +1,19 @@
+.focus {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  width: min(90%, var(--content-width));
+  margin-inline: auto;
+  --edge-fade: 0px;
+}
+
+/* Match the interior pages' top spacing when there's room above the game. */
+.focus > header {
+  place-self: stretch center;
+  display: grid;
+  align-items: center;
+  max-height: calc(2 * var(--section-gap) + 1lh);
+}
+
+.focus > :global(#wave) {
+  margin-top: 0;
+}

@@ -641,7 +641,7 @@
     width: 70vw;
   }
 
-  /* "Tap to Start" instead of "Press [space]" */
+  /* "Tap to Start" instead of "Press [click]" */
   .pressDesktop {
     display: none;
   }
