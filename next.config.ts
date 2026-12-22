@@ -39,11 +39,11 @@ const nextConfig: NextConfig = {
         destination: "/works",
         permanent: true,
       },
-      {
-        source: "/archive/portfolio-v2/:path*",
-        destination: "/works/portfolio-v2/:path*",
+      ...["archive", "works"].map((prefix) => ({
+        source: `/${prefix}/portfolio-v2/:page(1118|szg)`,
+        destination: "/works/:page",
         permanent: true,
-      },
+      })),
     ];
   },
 };

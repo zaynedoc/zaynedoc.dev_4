@@ -28,8 +28,9 @@ preview the production build.
   IDs unique within each route. A description can be plain text or a list of
   paragraphs or bullets. For media, set `details.carousel`, `details.videoSrc`
   or `details.thumbnail`. Asset paths start at [public](public).
-- [About](app/me/page.tsx) keeps the car gallery and album collection. The
-  library, PDF résumé and Portfolio v2 remain at their original URLs.
+- [About](app/me/page.tsx) includes the car gallery, CD collection and Geometry Dash clips.
+- [1118](app/works/1118) and [SZG](app/works/szg) live at `/works/1118` and
+  `/works/szg`. Their previous links redirect to these routes.
 - [SiteFooter](app/components/site-navigation.tsx) pairs navigation and contact
   links with the [wave game](app/components/wave/wave-game.tsx). Open
   [/works#wave](http://localhost:3000/works#wave) to play. Hold Space, the mouse,

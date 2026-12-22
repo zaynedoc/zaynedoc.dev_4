@@ -155,15 +155,15 @@ body:has(.portfolio) {
 .portfolio-section,
 .about-heading,
 .about-copy,
-.album-showcase,
-.album-info {
+.album-showcase {
   display: flex;
   flex-direction: column;
   gap: var(--row-gap);
 }
 
 .portfolio-section,
-.portfolio-section > h2[id] {
+.portfolio-section > h2[id],
+.portfolio-section .about-heading > h2[id] {
   scroll-margin-top: max(3rem, var(--edge-fade));
 }
 
@@ -243,77 +243,89 @@ body:has(.portfolio) {
   gap: 0.5em;
 }
 
-.car-gallery,
-.car-gallery__secondary {
-  display: grid;
-  gap: clamp(0.5rem, 1.5vw, 1rem);
-}
-
-.car-gallery__secondary {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.car-gallery img,
-.album-cover img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--rounding);
-  outline: var(--rule-hairline) solid var(--line);
-  outline-offset: calc(-1 * var(--rule-hairline));
-}
-
-.album-carousel {
-  display: grid;
-  align-items: center;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: clamp(0.75rem, 3vw, 2rem);
-}
-
-.album-carousel__control {
-  color: var(--accent);
-  font-size: 1.35em;
-  cursor: pointer;
-  min-width: 44px;
-  min-height: 44px;
-}
-
-.album-carousel__control:hover {
-  color: var(--ink);
-}
-
-.album-covers {
-  display: grid;
-  grid-template-columns: 4fr 5fr 4fr;
-  align-items: center;
-  gap: 5%;
-}
-
-.album-cover {
-  display: block;
-  min-width: 0;
-}
-
-.album-cover img {
-  aspect-ratio: 1;
-  object-fit: cover;
+.album-showcase {
+  gap: var(--space-lg);
+  margin-block-end: calc(var(--row-gap) / -2);
 }
 
 .album-info {
-  text-align: center;
-  gap: 1.25rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-sm) var(--space-lg);
 }
 
-.album-info__summary,
-.album-info__top-track {
+.album-info > div {
   display: grid;
-  gap: 0.5em;
-  justify-items: center;
-  overflow-wrap: anywhere;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.album-info dt {
+  font-family: var(--font-archive-display);
+  font-weight: 500;
+}
+
+.album-info__value {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.portfolio .album-info__link {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  gap: 0.25em;
+  align-items: baseline;
+  vertical-align: top;
+  white-space: nowrap;
+  text-decoration-line: none;
+}
+
+/* One underline spans the clipped title, the gaps, and the external arrow. */
+.album-info__link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.0625em;
+  border-bottom: var(--rule-hairline) dotted currentColor;
+}
+
+.album-info__link:hover::after {
+  border-bottom-style: solid;
+}
+
+.album-info__link > span:not(.external-arrow) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-info__artist {
+  /* Leave room for the title and arrow even on long artist credits. */
+  flex: none;
+  max-width: calc(100cqi - 5em);
 }
 
 .album-info__listen-count {
   color: var(--accent);
-  font-size: 0.875em;
+  text-align: end;
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .album-info {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--space-md);
+  }
+
+  .album-info > div {
+    row-gap: var(--space-2xs);
+  }
+
+  .album-info__value {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 
 .not-found h1 {
@@ -376,16 +388,5 @@ body:has(.portfolio) {
 
   .back-to-top {
     grid-area: 2 / 2;
-  }
-}
-
-@media (max-width: 40rem) {
-  .album-cover:not(.album-cover--active) {
-    display: none;
-  }
-
-  .album-covers {
-    grid-template-columns: minmax(0, 250px);
-    justify-content: center;
   }
 }

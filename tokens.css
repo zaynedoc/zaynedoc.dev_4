@@ -8,15 +8,6 @@
   --color-rule: var(--decoration-muted);
   --color-focus: var(--text-secondary);
 
-  --color-legacy-theme: oklch(77.783% 0.0979 311.148);
-  --color-legacy-page: oklch(90.207% 0.05577 300.119);
-  --color-legacy-surface: oklch(96.875% 0.01799 303.42);
-  --color-legacy-lavender-strong: oklch(80.326% 0.11555 299.102);
-  --color-legacy-lavender-deep: oklch(62.67% 0.15557 297.553);
-  --color-legacy-ink: oklch(23.906% 0.06076 300.646);
-  --color-legacy-ink-muted: oklch(46.291% 0.04355 304.023);
-  --color-legacy-focus: oklch(37.514% 0.15939 295.321);
-
   --font-archive-display: "Zalando Sans SemiExpanded", sans-serif;
   --font-archive-body: "Zalando Sans SemiExpanded", sans-serif;
 

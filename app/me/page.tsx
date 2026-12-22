@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { AlbumCollection } from "../components/album-collection";
-import { FadeImage } from "../components/fade-image";
 import { SiteFooter, SiteHeader } from "../components/site-navigation";
 import { albums } from "../data/albums";
+import { carPhotos, geometryDashClips } from "./media";
+import { MediaGallery } from "./media-gallery";
 
 export default function MePage() {
   return (
@@ -14,62 +15,49 @@ export default function MePage() {
           <p>Self-proclaimed “buff wasian dev.”</p>
           <p>You’ll find me around the UCF area.</p>
           <p>I’m known to hang out at <Link href="/roles#knight-hacks">Knight Hacks</Link> often.</p>
-          
         </div>
       </section>
 
       <section className="portfolio-section" aria-labelledby="genesis-heading">
-        <header className="about-heading">
-          <h2 id="genesis-heading">My Genesis Coupe</h2>
-          <div className="about-copy">
-            <p>
-              Here’s some cool photos of my car,
-              <br className="responsive-copy-break" />{" "}
-              2014 Hyundai Genesis Coupe 2.0T Premium,
-              <br className="responsive-copy-break" />{" "}
-              or “Genny” for short lol.
-            </p>
-          </div>
-        </header>
-        <div className="car-gallery" aria-label="Photos of Zayne's Genesis Coupe">
-          <FadeImage
-            alt="Silver Genesis Coupe beneath storm clouds"
-            height={1500}
-            loading="lazy"
-            sizes="(max-width: 45rem) 90vw, 40rem"
-            src="/images/car1.webp"
-            width={2000}
-          />
-          <div className="car-gallery__secondary">
-            <FadeImage
-              alt="Silver Genesis Coupe parked near UCF"
-              height={2000}
-              loading="lazy"
-              sizes="(max-width: 45rem) 44vw, 19.5rem"
-              src="/images/car2.webp"
-              width={1500}
-            />
-            <FadeImage
-              alt="Silver Genesis Coupe on a rooftop beneath blue skies"
-              height={2000}
-              loading="lazy"
-              sizes="(max-width: 45rem) 44vw, 19.5rem"
-              src="/images/car3.webp"
-              width={1500}
-            />
-          </div>
-        </div>
+        <MediaGallery label="Photos of Zayne’s Genesis Coupe" items={carPhotos}>
+          <header className="about-heading">
+            <h2 id="genesis-heading">My Genesis Coupe</h2>
+            <div className="about-copy">
+              <p>
+                Here’s some cool photos of my car,
+                2014 Hyundai Genesis Coupe 2.0T Premium,
+                or “Genny” for short lol.
+              </p>
+            </div>
+          </header>
+        </MediaGallery>
       </section>
 
       <section className="portfolio-section" aria-labelledby="albums-heading">
-        <header className="about-heading">
-          <h2 id="albums-heading">Collecting CD Albums</h2>
-          <div className="about-copy">
-            <p>Here’s a snippet of my <Link href="/library" prefetch={false}>CD album collection</Link>.</p>
-          </div>
-        </header>
+        <AlbumCollection albums={albums}>
+          <header className="about-heading">
+            <h2 id="albums-heading">Collecting CD Albums</h2>
+            <div className="about-copy">
+              <p>Here’s a snippet of my <Link href="/library" prefetch={false}>CD album collection</Link>.
+              I&apos;ve been collecting since 2022, and buy most of my albums second-hand.
+              </p>
+            </div>
+          </header>
+        </AlbumCollection>
+      </section>
 
-        <AlbumCollection albums={albums} />
+      <section className="portfolio-section" id="geometry-dash" aria-labelledby="geometry-dash-heading">
+        <MediaGallery label="Geometry Dash clips" items={geometryDashClips}>
+          <header className="about-heading">
+            <h2 id="geometry-dash-heading">Geometry Dash</h2>
+            <div className="about-copy">
+              <p>
+                I&apos;ve been playing since around 2015. I owe my passion for design to this game.
+                Here&apos;s a few maps that I&apos;ve made throughout the years!
+              </p>
+            </div>
+          </header>
+        </MediaGallery>
       </section>
 
       <SiteFooter />

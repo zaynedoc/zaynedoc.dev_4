@@ -33,6 +33,11 @@ const moonstone = {
   url: "https://www.linkedin.com/company/moonstonegames/",
   compactTitle: true,
 };
+const hypercomplex = {
+  title: "hypercomplex",
+  logo: "hypercomplex",
+  url: "https://www.linkedin.com/company/hypercomplex/",
+};
 
 export const experience: TimelineItem[] = [
   {
@@ -95,7 +100,7 @@ export const extracurricular: TimelineItem[] = [
     title: "Knights Design Interactive",
     logo: "kdi",
     url: "https://www.instagram.com/kdi.club/",
-    label: "Developer",
+    label: "Web Team",
     detail: "Aug. 2026 – Present",
     details: {
       thumbnail: { src: "/images/roles/kdi1.webp", alt: "Knights Design Interactive" },
@@ -144,14 +149,13 @@ export const extracurricular: TimelineItem[] = [
     },
   },
   {
-    ...moonstone,
-    id: "qa-tester",
+    ...hypercomplex,
+    id: "h-qa-tester",
     label: "QA Tester",
-    detail: "Oct. 2022 – Nov. 2024",
+    detail: "May 2025 - Present",
     details: {
       description: bullets(
-        "Conducted bug testing during testing sessions; led to multiple positive improvements in gameplay experience",
-        "Coordinated with other QA testers to improve the usability and overall experience, and quality of products",
+        "Conducting early testing for future gaming experience",
       ),
     },
   },
@@ -163,6 +167,18 @@ export const extracurricular: TimelineItem[] = [
     details: {
       carousel: gallery("Moonstone Games", "moonstone", 4),
       description: bullets("Developed numerous assets for Moonstone Games products"),
+    },
+  },
+  {
+    ...moonstone,
+    id: "m-qa-tester",
+    label: "QA Tester",
+    detail: "Oct. 2022 – Nov. 2024",
+    details: {
+      description: bullets(
+        "Conducted bug testing during testing sessions; led to multiple positive improvements in gameplay experience",
+        "Coordinated with other QA testers to improve the usability and overall experience, and quality of products",
+      ),
     },
   },
 ];

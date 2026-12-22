@@ -42,7 +42,7 @@ export const projects: TimelineItem[] = [
     title: "Fleurish",
     details: {
       description:
-        "A team-built mobile experience created for Bloom Knights 2026. I collaborated through Agile Scrum and implemented donation flows using secure Venmo and Cash App payment links.",
+        "A team-built mobile experience created for Bloom Knights 2026. After the hackathon, we maintained the project and collaborated on implementing a donation system via Venmo.",
       videoSrc: "/videos/projects/fleurish.mp4",
     },
     label: "Knight Hacks' Bloom Knights 2026",
@@ -119,36 +119,6 @@ export const projects: TimelineItem[] = [
 // slideshows, or videoSrc for demos. Display priority: carousel, video, thumbnail.
 export const pages: TimelineItem[] = [
   {
-    id: "portfolio-v2",
-    title: "Portfolio v2",
-    details: {
-      carousel: {
-        intervalMs: 4000,
-        label: "Portfolio v2 screenshots",
-        slides: [
-          {
-            alt: "Portfolio v2 landing page with lavender artwork and oversized name lettering",
-            src: "/images/projects/portfolio-v2/landing.png",
-          },
-          {
-            alt: "Portfolio v2 work page with experience and project sections",
-            src: "/images/projects/portfolio-v2/work.png",
-          },
-          {
-            alt: "Portfolio v2 about page with personal interests and music sections",
-            src: "/images/projects/portfolio-v2/about.png",
-          },
-        ],
-      },
-      description:
-        "The first iteration of my portfolio to be designed with Figma. Although it was my favorite design of all iterations, the Next.js implementation was poorly executed and very unoptimized.",
-    },
-    label: "August 2026",
-    detail: "Next.js, React, TypeScript, CSS Modules, Three.js",
-    url: "/works/portfolio-v2",
-    urlExternal: false,
-  },
-  {
     id: "library",
     title: "WMPL Library",
     details: {
@@ -174,7 +144,7 @@ export const pages: TimelineItem[] = [
     },
     label: "Yume Nikki-inspired web game",
     detail: "Next.js, TypeScript, Tailwind CSS",
-    url: "/works/portfolio-v2/1118",
+    url: "/works/1118",
     urlExternal: false,
   },
   {
@@ -191,7 +161,7 @@ export const pages: TimelineItem[] = [
     },
     label: "Super Zayne Galaxy",
     detail: "Next.js, React Three Fiber, Three.js",
-    url: "/works/portfolio-v2/szg",
+    url: "/works/szg",
     urlExternal: false,
   },
 ];

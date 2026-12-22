@@ -1,0 +1,151 @@
+.carousel {
+  --size: clamp(11.5rem, min(54vw, 29svh), 15rem);
+  --gap: clamp(var(--space-sm), 2.25vw, var(--space-lg));
+  --motion: var(--dur-long) cubic-bezier(0.28, 0.6, 0.24, 1);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--row-gap) var(--space-lg);
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: var(--rule-hairline) solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+@media (any-pointer: coarse) {
+  .controls button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.controls button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.controls button:enabled:active {
+  background: var(--copy);
+  color: white;
+}
+
+@media (hover: hover) {
+  .controls button:enabled:hover {
+    background: var(--copy);
+    color: white;
+    border-color: var(--copy);
+  }
+}
+
+.viewport {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: visible;
+}
+
+.track {
+  /* Share the remaining column width among three previews. On phones,
+     show fewer previews so that each is still easy to recognize and tap. */
+  --preview: clamp(var(--size) * 0.45, (100cqi - var(--size)) / 3 - var(--gap), var(--size) * 0.56);
+  display: flex;
+  gap: var(--gap);
+  height: var(--size);
+  /* The cards before the selected one are always compressed. Move their
+     combined width past the text margin, leaving them visible to the left. */
+  transform: translateX(calc(-1 * var(--index) * (var(--preview) + var(--gap))));
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.card {
+  position: relative;
+  flex: none;
+  width: var(--preview);
+  overflow: hidden;
+  border-radius: var(--rounding);
+  background: var(--line);
+  cursor: pointer;
+}
+
+.card[aria-current="true"] {
+  width: var(--size);
+}
+
+.card[aria-current="true"][aria-haspopup="dialog"]:not(:has(.play)) {
+  cursor: zoom-in;
+}
+
+.card img {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.play {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: white;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 2em 0.85em 0.75em;
+  background: linear-gradient(transparent, #0a0014a6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.play svg {
+  flex-shrink: 0;
+  width: 0.8em;
+}
+
+.card[aria-current="true"] .play {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    transition: transform var(--motion);
+  }
+
+  .card {
+    transition: width var(--motion);
+  }
+
+  .play {
+    transition: opacity var(--dur-micro) ease-out;
+  }
+
+  .card[aria-current="true"] .play {
+    transition-delay: 80ms;
+  }
+
+  .controls button {
+    transition: color var(--dur-micro), background-color var(--dur-micro), opacity var(--dur-micro);
+  }
+}
+
+@media (max-width: 40rem) {
+  .carousel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls {
+    grid-row: 3;
+    justify-self: start;
+  }
+}
