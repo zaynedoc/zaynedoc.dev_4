@@ -9,7 +9,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity var(--dur-short) ease-out;
+  transition: opacity var(--dur-long) var(--ease-out);
 }
 
 .preview .playing {
@@ -29,6 +29,33 @@
 .viewer::backdrop {
   background: rgb(249 244 253 / 65%);
   backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer,
+  .viewer::backdrop {
+    transition: opacity var(--dur-micro) var(--ease-out);
+  }
+
+  /* Start every open at zero, even when the browser already has the media. */
+  @starting-style {
+    .viewer[open],
+    .viewer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* The dialog owns the fade. Loading the image or video must not restart it. */
+  .viewer img,
+  .viewer video {
+    animation: none;
+  }
+
+  .viewer[data-closing],
+  .viewer[data-closing]::backdrop {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
