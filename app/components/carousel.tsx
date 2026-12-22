@@ -23,7 +23,7 @@ type CarouselProps = {
 export function Carousel({
   children, label, itemName, slides, activeIndex, activePreview, onChange, onOpen,
 }: CarouselProps) {
-  const track = useRef<HTMLDivElement>(null);
+  const pressedArrow = useRef<HTMLButtonElement | null>(null);
   const start = useRef<{ id: number; x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const last = slides.length - 1;
@@ -60,9 +60,14 @@ export function Carousel({
             type="button"
             aria-label={`Show ${step < 0 ? "previous" : "next"} ${itemName}`}
             disabled={step < 0 ? activeIndex === 0 : activeIndex === last}
-            onClick={() => {
-              // Let the current slide settle. Reduced motion has no transition to wait for.
-              if (track.current?.getAnimations().length) return;
+            onPointerDown={(event) => {
+              if (event.isPrimary && event.button === 0) pressedArrow.current = event.currentTarget;
+            }}
+            onPointerCancel={() => { pressedArrow.current = null; }}
+            onClick={(event) => {
+              // Consume each pointer press once. Keyboard and assistive clicks have zero detail.
+              if (event.detail !== 0 && pressedArrow.current !== event.currentTarget) return;
+              pressedArrow.current = null;
               select(activeIndex + step);
             }}
           >
@@ -80,7 +85,6 @@ export function Carousel({
       </div>
       <div className={styles.viewport}>
         <div
-          ref={track}
           className={styles.track}
           style={{ "--index": activeIndex } as CSSProperties}
           onKeyDown={navigate}
@@ -114,7 +118,7 @@ export function Carousel({
           {slides.map((slide, index) => {
             const active = index === activeIndex;
             const props = {
-              className: styles.card,
+              className: `${styles.card} media-frame`,
               "aria-current": active,
               tabIndex: active ? 0 : -1,
               draggable: false,

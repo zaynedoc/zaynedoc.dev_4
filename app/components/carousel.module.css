@@ -15,6 +15,7 @@
 }
 
 .controls button {
+  touch-action: manipulation;
   display: grid;
   place-items: center;
   width: 2.25rem;
@@ -136,6 +137,30 @@
 
   .controls button {
     transition: color var(--dur-micro), background-color var(--dur-micro), opacity var(--dur-micro);
+  }
+}
+
+@keyframes settle {
+  from { scale: 1.035; }
+  to { scale: 1; }
+}
+
+@media (max-width: 40rem), (any-pointer: coarse) {
+  /* Place the selected card immediately. Only its contents ease into place. */
+  .track,
+  .card,
+  .play {
+    transition: none;
+  }
+
+  .card img {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card[aria-current="true"] img {
+      animation: settle 140ms var(--ease-out);
+    }
   }
 }
 

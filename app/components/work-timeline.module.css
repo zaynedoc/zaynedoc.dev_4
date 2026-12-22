@@ -103,14 +103,6 @@
   background: white;
 }
 
-.logo::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  border: var(--rule-hairline) solid var(--line);
-  border-radius: inherit;
-}
-
 .logo img {
   position: absolute;
   width: 100%;
@@ -212,14 +204,12 @@
   width: fit-content;
 }
 
-.video,
+.video video,
 .thumbnail {
   display: block;
   width: 100%;
   height: auto;
   border-radius: var(--rounding);
-  outline: var(--rule-hairline) solid var(--line);
-  outline-offset: calc(-1 * var(--rule-hairline));
 }
 
 .video,
@@ -228,11 +218,18 @@
 }
 
 .video {
+  position: relative;
+}
+
+.video video {
+  height: 100%;
   background: var(--ink);
   object-fit: contain;
 }
 
 .thumbnail {
+  outline: var(--rule-hairline) solid var(--line);
+  outline-offset: calc(-1 * var(--rule-hairline));
   object-fit: cover;
 }
 

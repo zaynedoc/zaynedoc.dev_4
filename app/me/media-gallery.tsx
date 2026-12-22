@@ -72,7 +72,7 @@ export function MediaGallery({ children, label, items }: GalleryProps) {
       </Carousel>
       <dialog
         ref={viewer}
-        className={styles.viewer}
+        className={`${styles.viewer} media-frame`}
         aria-label={selected?.label ?? items[active].label}
         onClose={(event) => {
           // Stop buffering immediately, even when the clip hasn't started yet.

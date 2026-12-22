@@ -64,7 +64,7 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
     >
       <summary className={styles.summary} ref={summary}>
         {logo && (
-          <span className={styles.logo}>
+          <span className={`${styles.logo} media-frame`}>
             <Image
               alt=""
               data-logo={logo}
@@ -115,15 +115,16 @@ function Media({ item }: { item: TimelineItem }) {
   }
   if (videoSrc) {
     return (
-      <FadeVideo
-        aria-label={`${item.title} project demonstration`}
-        autoPlay
-        className={styles.video}
-        controls
-        loop
-        playsInline
-        src={videoSrc}
-      />
+      <div className={`${styles.video} media-frame`}>
+        <FadeVideo
+          aria-label={`${item.title} project demonstration`}
+          autoPlay
+          controls
+          loop
+          playsInline
+          src={videoSrc}
+        />
+      </div>
     );
   }
   if (!thumbnail) return null;

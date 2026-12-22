@@ -131,6 +131,17 @@ body:has(.portfolio) {
   scroll-margin-block: var(--edge-fade);
 }
 
+/* Draw the hairline above the media without changing its dimensions or hit area. */
+.media-frame::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  border: var(--rule-hairline) solid var(--line);
+  border-radius: var(--rounding);
+  pointer-events: none;
+}
+
 .interior,
 .resume-page {
   display: flex;
