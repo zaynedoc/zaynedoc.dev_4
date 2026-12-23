@@ -5,11 +5,36 @@
 }
 
 .game {
+  display: grid;
+  grid-template-rows: 1fr;
   container-type: inline-size;
   grid-column: 1 / -1;
   margin-top: var(--row-gap);
   min-width: 0;
   scroll-margin-block: var(--edge-fade);
+}
+
+.content {
+  min-width: 0;
+  min-height: 1.5rem;
+}
+
+.game[data-collapsed] {
+  grid-template-rows: 0fr;
+}
+
+.game:is([data-collapsed], [data-revealing]) .content {
+  overflow: clip;
+}
+
+.game[data-collapsed] .surface > span > :is(:first-child, :last-child) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .game[data-revealing] {
+    transition: grid-template-rows var(--dur-long) var(--ease-out);
+  }
 }
 
 .playfield {

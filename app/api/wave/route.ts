@@ -4,7 +4,7 @@ import { type Entry, isResult, maxColumns, validInitials } from "../../component
 import { clientId, createRequestLimit, readSubmission, runId, sameOrigin } from "./protection";
 
 const board = createScoreCache();
-const limit = 10;
+const limit = 20;
 const limitReads = createRequestLimit(120);
 const limitPosts = createRequestLimit(12);
 type Submission = { accepted: boolean; entries: Entry[] } | { retryAfter: number } | { duplicate: true };
@@ -58,6 +58,16 @@ function displayRows(rows: Entry[]) {
     { initials: "SOL", score: 426, mode: "easy" },
     { initials: "ION", score: hardScore(74), mode: "hard" },
     { initials: "DOT", score: 78, mode: "easy" },
+    { initials: "RIO", score: hardScore(860), mode: "hard" },
+    { initials: "SUN", score: 1780, mode: "easy" },
+    { initials: "EVE", score: 1130, mode: "easy" },
+    { initials: "ASH", score: hardScore(204), mode: "hard" },
+    { initials: "ROX", score: 642, mode: "easy" },
+    { initials: "ZEN", score: 510, mode: "easy" },
+    { initials: "NIA", score: hardScore(93), mode: "hard" },
+    { initials: "FIN", score: 238, mode: "easy" },
+    { initials: "JET", score: hardScore(34), mode: "hard" },
+    { initials: "KIT", score: 59, mode: "easy" },
   ];
   const available = samples.filter(({ initials }) => !rows.some((row) => row.initials === initials));
   return [...rows, ...available.slice(0, limit - rows.length)].sort(

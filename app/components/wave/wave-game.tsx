@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type GameMode, hardMode, HEIGHT, WaveRun } from "./course";
 import { CRASH_MS, createPainter } from "./draw";
 import { Leaderboard } from "./leaderboard";
@@ -13,6 +13,8 @@ type Phase = "ready" | "playing" | "paused" | "crashing" | "over";
 const actions = { ready: "start", paused: "resume", over: "retry" };
 const bestKey = "zaynedoc.wave.best";
 const resultKey = "zaynedoc.wave.result";
+const expandedKey = "zaynedoc.wave.expanded";
+let openedThisVisit = false;
 
 // Carry the selected difficulty through a client-side Focus click. A direct
 // visit to /wave still starts on Easy, with no query string or preference.
@@ -29,6 +31,8 @@ function loadResult(fallback: Result | null) {
 }
 
 export function WaveGame({ focused = false }: { focused?: boolean }) {
+  const game = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(focused);
   const surface = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLCanvasElement>(null);
   const score = useRef<HTMLSpanElement>(null);
@@ -40,6 +44,16 @@ export function WaveGame({ focused = false }: { focused?: boolean }) {
   const [mode, setMode] = useState<GameMode>(() => focused ? focusMode : "easy");
   const [phase, setPhase] = useState<Phase>("ready");
   const [message, setMessage] = useState("");
+
+  useLayoutEffect(() => {
+    if (focused) return;
+    try {
+      openedThisVisit ||= sessionStorage.getItem(expandedKey) === "1";
+    } catch {
+      // Keep the in-memory preference when storage is unavailable.
+    }
+    if (openedThisVisit) setExpanded(true);
+  }, [focused]);
 
   function remember(result: Result) {
     const previous = loadResult(completed.current);
@@ -53,6 +67,7 @@ export function WaveGame({ focused = false }: { focused?: boolean }) {
   }
 
   useEffect(() => {
+    const container = game.current!;
     const button = surface.current!;
     const canvas = field.current!;
     const ctx = canvas.getContext("2d");
@@ -67,6 +82,7 @@ export function WaveGame({ focused = false }: { focused?: boolean }) {
     let crashProgress = 0;
     let keyHeld = false;
     let pointer: number | null = null;
+    let revealing = false;
     const paint = createPainter(ctx);
 
     try {
@@ -140,8 +156,38 @@ export function WaveGame({ focused = false }: { focused?: boolean }) {
       frame = requestAnimationFrame(tick);
     }
 
+    function reveal() {
+      openedThisVisit = true;
+      try {
+        sessionStorage.setItem(expandedKey, "1");
+      } catch {
+        // Client-side navigation still remembers the open footer.
+      }
+      revealing = true;
+      container.setAttribute("data-revealing", "");
+      setExpanded(true);
+      button.focus({ preventScroll: true });
+
+      // Follow the growing footer without starting the simulation offscreen.
+      function follow() {
+        container.scrollIntoView({ block: "nearest", behavior: "instant" });
+        if (container.hasAttribute("data-collapsed") || container.getAnimations().length) {
+          frame = requestAnimationFrame(follow);
+          return;
+        }
+        container.removeAttribute("data-revealing");
+        revealing = false;
+        if (document.activeElement === button && !document.hidden) play();
+      }
+      frame = requestAnimationFrame(follow);
+    }
+
     function play() {
-      if (state === "playing" || state === "crashing") return;
+      if (revealing || state === "playing" || state === "crashing") return;
+      if (container.hasAttribute("data-collapsed")) {
+        reveal();
+        return;
+      }
       if (state === "over") {
         seed = Math.floor(Math.random() * 2 ** 32);
         run = new WaveRun(mode, seed);
@@ -167,7 +213,9 @@ export function WaveGame({ focused = false }: { focused?: boolean }) {
       const focused = document.activeElement === button;
       if (event.code !== "Space" && !(focused && event.key === "Enter")) return;
       if (!focused && (document.activeElement !== document.body || document.querySelector("dialog[open]"))) return;
-      const rect = button.getBoundingClientRect();
+      const rect = container.hasAttribute("data-collapsed")
+        ? container.getBoundingClientRect()
+        : button.getBoundingClientRect();
       if (rect.top < 0 || rect.bottom > window.innerHeight) return;
       if (event.repeat && !focused) return;
       event.preventDefault();
@@ -184,7 +232,9 @@ export function WaveGame({ focused = false }: { focused?: boolean }) {
       if (!event.isPrimary || event.button !== 0 || state === "crashing") return;
       pointer = event.pointerId;
       button.setPointerCapture(pointer);
-      if (state !== "playing") button.scrollIntoView({ block: "nearest" });
+      if (state !== "playing" && !container.hasAttribute("data-collapsed")) {
+        button.scrollIntoView({ block: "nearest" });
+      }
       play();
     }
 
@@ -228,6 +278,7 @@ export function WaveGame({ focused = false }: { focused?: boolean }) {
       resizeObserver.disconnect();
       visibility.disconnect();
       cancelAnimationFrame(frame);
+      container.removeAttribute("data-revealing");
     };
   }, [mode]);
 
@@ -244,79 +295,82 @@ export function WaveGame({ focused = false }: { focused?: boolean }) {
   }
 
   return (
-    <div id="wave" className={styles.game}>
-      <div className={styles.playfield}>
-        <button
-          type="button"
-          ref={surface}
-          inert={!!board}
-          className={styles.surface}
-          data-phase={phase}
-          aria-disabled={crashing}
-          aria-label={playing ? "Fly the wave" : crashing ? "Game over" : `${actions[phase]} wave game`}
-          aria-describedby="wave-instructions"
-          aria-keyshortcuts="Space Escape"
-        >
-          <span className={hud.row} aria-hidden="true">
-            <span className={hud.score} ref={score}>00000</span>
-            {playing ? (
-              <span>
-                <span className={hud.longHint}>Hold to rise · Release to dive</span>
-                <span className={hud.shortHint}>
-                  <span className={hud.rise}>Hold</span> · <span className={hud.dive}>Release</span>
+    <div id="wave" ref={game} className={styles.game} data-collapsed={!expanded || undefined}>
+      <div className={styles.content}>
+        <div className={styles.playfield}>
+          <button
+            type="button"
+            ref={surface}
+            inert={!!board}
+            className={styles.surface}
+            data-phase={phase}
+            aria-expanded={focused ? undefined : expanded}
+            aria-disabled={crashing}
+            aria-label={playing ? "Fly the wave" : crashing ? "Game over" : `${actions[phase]} wave game`}
+            aria-describedby="wave-instructions"
+            aria-keyshortcuts="Space Escape"
+          >
+            <span className={hud.row} aria-hidden="true">
+              <span className={hud.score} ref={score}>00000</span>
+              {playing ? (
+                <span>
+                  <span className={hud.longHint}>Hold to rise · Release to dive</span>
+                  <span className={hud.shortHint}>
+                    <span className={hud.rise}>Hold</span> · <span className={hud.dive}>Release</span>
+                  </span>
                 </span>
-              </span>
-            ) : crashing ? (
-              <span>Game over</span>
-            ) : (
-              <span className={styles.prompt}>
-                <span className={hud.key}>[click]</span>
-                <span className={hud.tap}>[tap]</span> to {actions[phase]}
-              </span>
-            )}
-            <span className={hud.best}>HI <span ref={best}>00000</span></span>
-          </span>
-          <canvas ref={field} height={HEIGHT} aria-hidden="true" />
-        </button>
-        {board && <Leaderboard {...board} onLogged={remember} onDismiss={closeBoard} />}
-      </div>
-      <div className={styles.controls}>
-        <div className={hud.modes} role="group" aria-label="Game difficulty">
-          <button
-            type="button"
-            aria-pressed={mode === "easy"}
-            disabled={playing || crashing}
-            onClick={() => chooseMode("easy")}
-          >
-            Easy
+              ) : crashing ? (
+                <span>Game over</span>
+              ) : (
+                <span className={styles.prompt}>
+                  <span className={hud.key}>[click]</span>
+                  <span className={hud.tap}>[tap]</span> to {actions[phase]}
+                </span>
+              )}
+              <span className={hud.best}>HI <span ref={best}>00000</span></span>
+            </span>
+            <canvas ref={field} height={HEIGHT} aria-hidden="true" />
           </button>
-          <button
-            type="button"
-            aria-pressed={mode === "hard"}
-            disabled={playing || crashing}
-            onClick={() => chooseMode("hard")}
-          >
-            Hard {hardMode.multiplier}x
-          </button>
+          {board && <Leaderboard {...board} onLogged={remember} onDismiss={closeBoard} />}
         </div>
-        <span className={styles.divider} aria-hidden="true" />
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          aria-expanded={!!board}
-          aria-controls={board ? "wave-leaderboard" : undefined}
-          onClick={(event) => {
-            surface.current?.blur();
-            setBoard(board ? null : { best: loadResult(completed.current), trigger: event.currentTarget });
-          }}
-        >
-          Leaderboard
-        </button>
-        {!focused && (
-          <Link href="/wave" rel="nofollow" onNavigate={() => { focusMode = mode; }}>
-            Focus
-          </Link>
-        )}
+        <div className={styles.controls} inert={!expanded}>
+          <div className={hud.modes} role="group" aria-label="Game difficulty">
+            <button
+              type="button"
+              aria-pressed={mode === "easy"}
+              disabled={playing || crashing}
+              onClick={() => chooseMode("easy")}
+            >
+              Easy
+            </button>
+            <button
+              type="button"
+              aria-pressed={mode === "hard"}
+              disabled={playing || crashing}
+              onClick={() => chooseMode("hard")}
+            >
+              Hard {hardMode.multiplier}x
+            </button>
+          </div>
+          <span className={styles.divider} aria-hidden="true" />
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={!!board}
+            aria-controls={board ? "wave-leaderboard" : undefined}
+            onClick={(event) => {
+              surface.current?.blur();
+              setBoard(board ? null : { best: loadResult(completed.current), trigger: event.currentTarget });
+            }}
+          >
+            Leaderboard
+          </button>
+          {!focused && (
+            <Link href="/wave" rel="nofollow" onNavigate={() => { focusMode = mode; }}>
+              Focus
+            </Link>
+          )}
+        </div>
       </div>
       <span className="sr-only" id="wave-instructions">
         Hold Space or press and hold to rise. Release to dive. Avoid the walls.

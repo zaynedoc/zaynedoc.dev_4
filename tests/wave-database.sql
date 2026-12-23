@@ -58,10 +58,10 @@ begin
     end;
     if (select count(*) from wave_private.wave_scores) = 2 then
       insert into wave_private.wave_scores (initials,score,mode,run_id)
-        select 'ZZ'||chr(65+i), i+100, 'easy', lpad(i::text,64,'0') from generate_series(1,11) i;
+        select 'ZZ'||chr(65+i), i+100, 'easy', lpad(i::text,64,'0') from generate_series(1,21) i;
       result := public.wave_top_scores();
-      if json_array_length(result) <> 10 or result->0->>'initials' <> 'QXZ' or result->9->>'score' <> '103' then
-        raise exception 'Top ten out of order';
+      if json_array_length(result) <> 20 or result->0->>'initials' <> 'QXZ' or result->19->>'score' <> '103' then
+        raise exception 'Top 20 out of order';
       end if;
     end if;
     insert into wave_private.wave_attempts(client_id,attempted_at)

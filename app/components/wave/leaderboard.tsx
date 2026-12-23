@@ -139,7 +139,7 @@ export function Leaderboard({ best, trigger, onLogged, onDismiss }: Props) {
   return (
     <dialog open ref={dialog} id="wave-leaderboard" aria-label="Leaderboard" className={`${styles.dialog} ${hud.type}`}>
       <form onSubmit={submit}>
-        <div className={styles.scores} ref={scores} tabIndex={0} role="region" aria-label="Top ten scores">
+        <div className={styles.scores} ref={scores} tabIndex={0} role="region" aria-label="Top 20 scores">
           <table>
             <thead>
               <tr><th>Name</th><th>Score</th><th>Difficulty</th></tr>

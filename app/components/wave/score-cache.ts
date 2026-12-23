@@ -2,7 +2,7 @@ import type { Entry } from "./scores";
 
 const lifetimeMs = 15_000;
 
-// One copy per browser tab and one per server instance. Only the public top ten
+// One copy per browser tab and one per server instance. Only the public top 20
 // are shared. A player's run, initials in progress and replay stay separate.
 export function createScoreCache() {
   let entries: Entry[] | null = null;

@@ -72,7 +72,7 @@ out of client code and untrusted previews. Local and hosted servers using
 the same project share real submissions. Use a separate test project for
 development after launch. Keep Vercel system environment variables enabled.
 
-Each tab and server instance keeps the top ten for 15 seconds and shares
+Each tab and server instance keeps the top 20 for 15 seconds and shares
 in-flight reads. Opening the board again during that window reuses the result.
 Submitting a score refreshes both caches from the database response. Another
 player’s update can take up to about 30 seconds to appear on a later open.
