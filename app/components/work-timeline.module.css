@@ -186,6 +186,13 @@
   align-self: flex-start;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
 .panel > a:has(img) {
   width: 100%;
 }
@@ -195,6 +202,7 @@
 }
 
 .description + a,
+.description + .actions,
 .description > a {
   margin-block-start: var(--space-sm);
 }

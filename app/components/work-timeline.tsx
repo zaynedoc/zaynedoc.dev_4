@@ -41,7 +41,7 @@ export function WorkTimeline({ items, initiallyOpen }: WorkTimelineProps) {
 }
 
 function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boolean }) {
-  const { id, title, logo, detail, label, url, details } = item;
+  const { id, title, logo, detail, label, url, caseStudyHref, details } = item;
   const linkedPhoto = logo && details.thumbnail && !details.carousel && !details.videoSrc;
   const summary = useRef<HTMLElement>(null);
   const [mediaMounted, setMediaMounted] = useState(initiallyOpen);
@@ -94,7 +94,14 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
               <p>{details.description}</p>
             ) : details.description}
           </div>
-          {item.urlExternal === false ? (
+          {caseStudyHref ? (
+            <div className={styles.actions}>
+              <Link href={caseStudyHref} prefetch={false}>View case study</Link>
+              <a href={url} rel="noreferrer" target="_blank">
+                View {title} <ExternalArrow />
+              </a>
+            </div>
+          ) : item.urlExternal === false ? (
             <Link href={url} prefetch={false}>Open {title}</Link>
           ) : !linkedPhoto && (
             <a href={url} rel="noreferrer" target="_blank">
