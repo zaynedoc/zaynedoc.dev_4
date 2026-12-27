@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
 
+export const caseStudySize = { width: 1200, height: 630 };
+
+function caseStudy(slug: string, name: string, description: string, cover: {
+  tagline: string;
+  screenshot: string;
+  alt: string;
+}) {
+  return {
+    path: `/works/${slug}`,
+    title: `${name} — Case Study by Zayne Dockery`,
+    description,
+    cover: { ...cover, name, file: `${slug}.png` },
+  };
+}
+
 export const siteConfig = {
   name: "Zayne Dockery",
   siteName: "zaynedoc.dev",
@@ -37,12 +52,16 @@ export const siteConfig = {
       description:
         "Learn more about Zayne Dockery, his interests, Genesis Coupe, and CD album collection.",
     },
-    opacity: {
-      path: "/works/opacity",
-      title: "Opacity by Zayne Dockery",
-      description:
-        "Review the full-stack engineering case study of Opacity, a replacement to legacy Microsoft software.",
-    },
+    opacity: caseStudy(
+      "opacity",
+      "Opacity",
+      "How I replaced Windows Media Player Legacy and WMPL Wrap with Opacity, a Windows app for ripping CDs, tagging music, and tracking every listen.",
+      {
+        tagline: "A local music player for CD collectors.",
+        screenshot: "opacity/study_queue.png",
+        alt: "Opacity case study by Zayne Dockery. The desktop player shows album artwork, playback controls, and the queue.",
+      },
+    ),
   },
   socialLinks: {
     github: "https://github.com/zaynedoc",
@@ -52,6 +71,10 @@ export const siteConfig = {
 } as const;
 
 export type PageName = keyof typeof siteConfig.pages;
+
+export const caseStudyCovers = Object.values(siteConfig.pages).flatMap(
+  (page) => "cover" in page ? [page.cover] : [],
+);
 
 export function pageTitle(page: PageName) {
   return siteConfig.pages[page].title;
@@ -81,6 +104,15 @@ export const noIndexRobots = {
 export function createPageMetadata(page: PageName): Metadata {
   const pageConfig = siteConfig.pages[page];
   const title = pageTitle(page);
+  const isStudy = "cover" in pageConfig;
+  const image = isStudy
+    ? { url: `/og/case-studies/${pageConfig.cover.file}`, ...caseStudySize, alt: pageConfig.cover.alt }
+    : {
+        url: siteConfig.socialImage.path,
+        width: siteConfig.socialImage.width,
+        height: siteConfig.socialImage.height,
+        alt: siteConfig.socialImage.alt,
+      };
 
   return {
     title: {
@@ -92,33 +124,19 @@ export function createPageMetadata(page: PageName): Metadata {
     },
     robots: indexableRobots,
     openGraph: {
-      type: "website",
+      type: isStudy ? "article" : "website",
       locale: "en_US",
       url: pageConfig.path,
       siteName: siteConfig.siteName,
       title,
       description: pageConfig.description,
-      images: [
-        {
-          url: siteConfig.socialImage.path,
-          width: siteConfig.socialImage.width,
-          height: siteConfig.socialImage.height,
-          alt: siteConfig.socialImage.alt,
-        },
-      ],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: pageConfig.description,
-      images: [
-        {
-          url: siteConfig.socialImage.path,
-          width: siteConfig.socialImage.width,
-          height: siteConfig.socialImage.height,
-          alt: siteConfig.socialImage.alt,
-        },
-      ],
+      images: [image],
     },
   };
 }

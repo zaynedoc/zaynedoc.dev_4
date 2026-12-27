@@ -3,6 +3,16 @@
 Fourth iteration of my portfolio, built with Next.js, React and TypeScript. This
 repository continues the Git history of [v3](https://github.com/zaynedoc/zaynedoc.dev_3).
 
+## Case study previews
+
+Add a `caseStudy(...)` entry to `siteConfig.pages` in `app/seo.ts`, using the
+route slug, project name, share description, short tagline, PNG path relative
+to `public/images`, and alt text. Choose a landscape screenshot with the
+subject toward the left. The thumbnail crops the right edge.
+Export `const metadata = createPageMetadata("your-slug")` in the study page,
+using the entry's key. The build generates the sitemap entry and a 1200 × 630
+PNG at `/og/case-studies/your-slug.png` for Open Graph and Twitter.
+
 ## Run locally
 
 ```sh
