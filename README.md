@@ -12,6 +12,10 @@ subject toward the left. The thumbnail crops the right edge.
 Export `const metadata = createPageMetadata("your-slug")` in the study page,
 using the entry's key. The build generates the sitemap entry and a 1200 × 630
 PNG at `/og/case-studies/your-slug.png` for Open Graph and Twitter.
+Both `npm run dev` and `npm run build` generate these static files before
+Next.js starts. Run `npm run covers` to refresh them during development.
+Keep the template in `scripts/generate-case-study-covers.tsx` so the server
+doesn't need to package the portfolio's media to render share cards.
 
 ## Run locally
 

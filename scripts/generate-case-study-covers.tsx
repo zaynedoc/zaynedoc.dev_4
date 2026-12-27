@@ -1,28 +1,19 @@
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { caseStudyCovers, caseStudySize, siteConfig } from "../../../seo";
+import { caseStudyCovers, caseStudySize, siteConfig } from "../app/seo";
 
-export const dynamic = "force-static";
-export const dynamicParams = false;
+const root = join(process.cwd(), "public");
+const output = join(root, "og", "case-studies");
 
-export function generateStaticParams() {
-  return caseStudyCovers.map(({ file }) => ({ image: file }));
-}
-
-export async function GET(_: Request, { params }: { params: Promise<{ image: string }> }) {
-  const { image } = await params;
-  const cover = caseStudyCovers.find(({ file }) => file === image);
-  if (!cover) return new Response(null, { status: 404 });
-
-  const root = join(process.cwd(), "public");
+async function renderCover(cover: (typeof caseStudyCovers)[number]) {
   const [regular, medium, shot] = await Promise.all([
     readFile(join(root, "fonts/zalando-sans-semi-expanded-regular.ttf")),
     readFile(join(root, "fonts/zalando-sans-semi-expanded-medium.ttf")),
     readFile(join(root, "images", cover.screenshot)),
   ]);
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     <div style={{
       ...caseStudySize, display: "flex", flexDirection: "column", overflow: "hidden",
       backgroundImage: "linear-gradient(180deg, #fff, #f2eaf7 75%, #f4e4ff)",
@@ -57,4 +48,15 @@ export async function GET(_: Request, { params }: { params: Promise<{ image: str
       ],
     },
   );
+  await writeFile(join(output, cover.file), new Uint8Array(await image.arrayBuffer()));
 }
+
+async function generateCovers() {
+  await mkdir(output, { recursive: true });
+  for (const cover of caseStudyCovers) await renderCover(cover);
+}
+
+generateCovers().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
