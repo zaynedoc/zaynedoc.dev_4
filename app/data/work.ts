@@ -26,18 +26,19 @@ export type TimelineItem = {
 
 // /works renders projects in array order. The first four also appear on the homepage.
 export const projects: TimelineItem[] = [
-  /*{
+  {
     id: "opacity",
     title: "Opacity",
     details: {
       description:
         "An open-source Windows music app for CD collectors, bringing local playback, CD ripping, metadata lookup, listening history, and WMPL migration into one place.",
+      videoSrc: "/videos/projects/opacity.mp4",
     },
     label: "Listening and logistics software for CD collectors",
-    detail: ".NET 10, WPF, SQLite, MusicBrainz",
+    detail: "Figma, .NET 10, WPF, SQLite, MusicBrainz API",
     url: "https://github.com/zaynedoc/opacity",
     caseStudyHref: "/works/opacity",
-  },*/
+  },
   {
     id: "wmpl-wrap",
     title: "WMPL Wrap",

@@ -1,0 +1,25 @@
+{
+  "name": "opacity-collector-film",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "project-demo": "remotion render src/index.jsx ProjectDemo out/opacity.mp4 --codec=h264 --crf=15 --muted --concurrency=5",
+    "before-wrap": "remotion render src/index.jsx BeforeWrap out/before-wrap.mp4 --codec=h264 --crf=15 --muted --concurrency=4",
+    "before-wrap-poster": "remotion still src/index.jsx BeforeWrap out/before-wrap.png --frame=240",
+    "with-wrap": "remotion render src/index.jsx WithWrap out/with-wrap.mp4 --codec=h264 --crf=15 --muted --concurrency=4",
+    "with-wrap-poster": "remotion still src/index.jsx WithWrap out/with-wrap.png --frame=318",
+    "with-opacity": "remotion render src/index.jsx WithOpacity out/with-opacity.mp4 --codec=h264 --crf=15 --muted --concurrency=4",
+    "with-opacity-poster": "remotion still src/index.jsx WithOpacity out/with-opacity.png --frame=240",
+    "render": "remotion render src/index.jsx Collector out/Opacity-Collector.mp4 --codec=h264 --crf=16 --muted --concurrency=4",
+    "poster": "remotion still src/index.jsx Collector out/Opacity-Poster.png --frame=180",
+    "overview": "remotion render src/index.jsx Opacity out/Opacity-Overview.mp4 --codec=h264 --crf=16 --muted --concurrency=5",
+    "overview-poster": "remotion still src/index.jsx Opacity out/Opacity-Overview.png --frame=692"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remotion": "4.0.551"
+  }
+}

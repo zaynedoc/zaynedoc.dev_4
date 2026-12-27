@@ -96,7 +96,7 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
           </div>
           {caseStudyHref ? (
             <div className={styles.actions}>
-              <Link href={caseStudyHref} prefetch={false}>View case study</Link>
+              <Link href={caseStudyHref} prefetch={false}>Read case study</Link>
               <a href={url} rel="noreferrer" target="_blank">
                 View {title} <ExternalArrow />
               </a>
@@ -123,10 +123,12 @@ function Media({ item }: { item: TimelineItem }) {
   if (videoSrc) {
     return (
       <div className={`${styles.video} media-frame`}>
+        {/* The disclosure already delays mounting until the project is opened. */}
         <FadeVideo
           aria-label={`${item.title} project demonstration`}
           autoPlay
           controls
+          eager
           loop
           playsInline
           src={videoSrc}

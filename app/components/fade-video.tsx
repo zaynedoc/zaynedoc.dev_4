@@ -11,29 +11,32 @@ import { useReducedMotion } from "./use-reduced-motion";
 export function FadeVideo({
   autoPlay,
   className,
+  eager = false,
   muted = true,
   onLoadedData,
   preload = "metadata",
   src,
   ...props
-}: VideoHTMLAttributes<HTMLVideoElement>) {
+}: VideoHTMLAttributes<HTMLVideoElement> & { eager?: boolean }) {
   const [isLoaded, setIsLoaded] = useState(false);
   const reducedMotion = useReducedMotion();
-  const [shouldLoad, setShouldLoad] = useState(false);
+  const [wasVisible, setWasVisible] = useState(false);
+  const shouldLoad = eager || wasVisible;
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    if (eager) return;
     const video = videoRef.current;
 
     if (!video || typeof IntersectionObserver === "undefined") {
-      setShouldLoad(true);
+      setWasVisible(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setShouldLoad(true);
+          setWasVisible(true);
           observer.disconnect();
         }
       },
@@ -43,7 +46,7 @@ export function FadeVideo({
     observer.observe(video);
 
     return () => observer.disconnect();
-  }, []);
+  }, [eager]);
 
   return (
     <video

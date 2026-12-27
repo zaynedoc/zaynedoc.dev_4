@@ -338,3 +338,195 @@
     translate: 50% 0;
   }
 }
+
+/* Images retain the source composition and transparent margins from FigJam. */
+.screenshot {
+  margin: var(--space-sm) calc(-1 * var(--space-sm));
+}
+
+.screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.decision {
+  display: grid;
+  gap: var(--space-md);
+  margin-block-start: var(--space-lg);
+}
+
+.decision h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.findings,
+.capabilities {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-inline-start: 1.15em;
+  list-style-type: disc;
+}
+
+.findings li,
+.capabilities li {
+  padding-inline-start: 0.3em;
+  text-wrap: pretty;
+}
+
+.findings li::marker,
+.capabilities li::marker {
+  color: var(--accent);
+  font-size: 0.75em;
+}
+
+.workflow {
+  position: relative;
+  margin: var(--space-sm) 0;
+  /* Let the portfolio gradient show through the white diagram canvas. */
+  mix-blend-mode: multiply;
+}
+
+.workflow video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.workflow button {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .workflow:not(:hover, :focus-within) button {
+    opacity: 0;
+  }
+}
+
+@media (width < 32rem) {
+  .workflow {
+    margin-inline: -4vw;
+  }
+}
+
+
+.readingLayout {
+  position: relative;
+  width: 100%;
+}
+
+/* Release the fade-in stacking context so the diagram blends with the page. */
+:global(.portfolio.interior) > .readingLayout {
+  animation-fill-mode: backwards;
+}
+
+.overviewVideo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-block-start: var(--space-md);
+  border-radius: var(--rounding);
+  background: #111215;
+}
+
+.legend {
+  margin-block-end: var(--row-gap);
+}
+
+.legend nav {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend a {
+  display: block;
+  padding: 0.35em 0.8em;
+  border-inline-start: 1px solid transparent;
+  color: var(--copy);
+  opacity: 0.6;
+  text-decoration: none;
+  transition: color 150ms ease, opacity 150ms ease;
+}
+
+.legend a[data-visible="true"] {
+  border-inline-start-color: var(--accent);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.legend a:hover,
+.legend a:focus-visible {
+  color: var(--accent);
+  opacity: 1;
+  text-decoration: none;
+}
+
+@media (width < 76rem) {
+  .legend li:has(> ul) {
+    flex-basis: 100%;
+  }
+
+  .legend ul ul {
+    padding-inline-start: var(--space-md);
+  }
+
+  .legend ul ul a {
+    padding-inline-end: 0.4em;
+  }
+}
+
+@media (width >= 76rem) {
+  .legend {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(100% + clamp(2rem, 4vw, 5rem));
+    width: 10rem;
+    margin: 0;
+  }
+
+  .legend nav {
+    position: sticky;
+    top: max(var(--edge-fade), calc(50svh - 11rem));
+  }
+
+  .legend ul {
+    display: block;
+  }
+
+  .legend a {
+    padding: 0.4em 0 0.4em 0.8em;
+  }
+
+  /* Indent the text only so adjacent active borders form a single line. */
+  .legend ul ul a {
+    padding-inline-start: calc(0.8em + var(--space-md));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legend a {
+    transition: none;
+  }
+}

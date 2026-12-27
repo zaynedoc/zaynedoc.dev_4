@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/resume", "/library", "/wave", "/Zayne_Dockery_Resume.pdf"],
+        disallow: ["/resume", "/library", "/wave", "/Zayne_Dockery_Resume.pdf", "/works/opacity"],
       },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,

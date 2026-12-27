@@ -37,6 +37,12 @@ export const siteConfig = {
       description:
         "Learn more about Zayne Dockery, his interests, Genesis Coupe, and CD album collection.",
     },
+    opacity: {
+      path: "/works/opacity",
+      title: "Opacity by Zayne Dockery",
+      description:
+        "Review the full-stack engineering case study of Opacity, a replacement to legacy Microsoft software.",
+    },
   },
   socialLinks: {
     github: "https://github.com/zaynedoc",
