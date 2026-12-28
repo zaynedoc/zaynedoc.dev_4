@@ -224,51 +224,36 @@ body:has(.portfolio) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Stagger the visible groups only, keeping the viewport gradient stationary. */
-  :is(.home-content, .interior:not(.fade-page), .resume-page) > :not(.sr-only) {
-    animation: fade-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
-
-    &:nth-child(2 of :not(.sr-only)) {
-      animation-delay: 120ms;
-    }
-
-    &:nth-child(3 of :not(.sr-only)) {
-      animation-delay: 240ms;
-    }
-
-    &:nth-child(n + 4 of :not(.sr-only)) {
-      animation-delay: 360ms;
-    }
-  }
-
   .reveal-media--loaded {
     animation: fade-in var(--dur-long) var(--ease-out);
   }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* A nested group passes the fade down to its own children. */
-  .fade-page :is(.site-header, .site-footer, .fade-group > :not(.fade-group)) {
-    animation: fade-in 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  /* Share the landing page timing. Scroll batches start their own sequence. */
+  :is(.home-content, .interior:not(.fade-page), .resume-page) > :not(.sr-only),
+  .fade-page :is(.site-header, .site-footer),
+  .fade-page .fade-group > :not(.fade-group) {
+    --fade-order: var(--batch-order, calc(var(--group-start, 0) + var(--step, 0)));
+    animation: fade-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(min(3, var(--fade-order)) * var(--dur-micro));
+
+    &:nth-child(2 of :not(.sr-only)) { --step: 1; }
+    &:nth-child(3 of :not(.sr-only)) { --step: 2; }
+    &:nth-child(n + 4 of :not(.sr-only)) { --step: 3; }
   }
 
   .fade-page .portfolio-section + .portfolio-section {
-    --group-delay: 120ms;
+    --group-start: 3;
   }
 
   .fade-page article > header {
-    --group-delay: 40ms;
+    --group-start: 1;
   }
 
   .fade-page .fade-group > :not(.fade-group) {
-    animation-delay: min(240ms, var(--group-delay, 0ms) + var(--step, 0) * 40ms);
-
-    &:nth-child(2) { --step: 1; }
-    &:nth-child(3) { --step: 2; }
-    &:nth-child(4) { --step: 3; }
-    &:nth-child(5) { --step: 4; }
-    &:nth-child(6) { --step: 5; }
-    &:nth-child(n + 7) { --step: 6; }
+    /* Release the stacking context so workflow graphics blend into the page. */
+    animation-fill-mode: backwards;
 
     &[data-fade="waiting"] {
       animation: none;

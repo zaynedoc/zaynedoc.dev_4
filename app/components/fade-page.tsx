@@ -22,7 +22,7 @@ export function FadePage({ children }: { children: ReactNode }) {
         }
         observer.unobserve(target);
         if (target.dataset.fade === "waiting") {
-          target.style.animationDelay = `${Math.min(order++, 4) * 40}ms`;
+          target.style.setProperty("--batch-order", String(order++));
           delete target.dataset.fade;
         }
       }
@@ -33,7 +33,7 @@ export function FadePage({ children }: { children: ReactNode }) {
       observer.disconnect();
       items.forEach((item) => {
         delete item.dataset.fade;
-        item.style.removeProperty("animation-delay");
+        item.style.removeProperty("--batch-order");
       });
     }
     motion.addEventListener("change", stop, { once: true });
