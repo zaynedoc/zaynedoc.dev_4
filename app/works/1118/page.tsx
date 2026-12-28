@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
+import { FadePage } from "../../components/fade-page";
 import s from "./game.module.css";
 import { VIEW_W, VIEW_H } from "./engine/constants";
 import { useGameLoop } from "./engine/useGameLoop";
@@ -143,14 +144,14 @@ export default function Game1118() {
 
   /* ── Game view ─────────────────────────────────────────────── */
   return (
-    <main className={s.wrapper}>
+    <FadePage className={s.wrapper}>
       {/* ASCII back label above the screen */}
-      <Link className={s.backLabel} href="/works#1118" prefetch={false}>
+      <Link className={`${s.backLabel} fade-item`} href="/works#1118" prefetch={false}>
         &lt;-- Back to /works
       </Link>
 
       {/* Master volume slider */}
-      <div className={s.volumeControl}>
+      <div className={`${s.volumeControl} fade-item`}>
         <span className={s.volumeIcon}>{volume === 0 ? "♭" : "♫"}</span>
         <input
           type="range"
@@ -165,7 +166,7 @@ export default function Game1118() {
         <span className={s.volumeValue}>{Math.round(volume * 100)}%</span>
       </div>
 
-      <div className={s.canvasContainer}>
+      <div className={`${s.canvasContainer} fade-item`}>
         <canvas
           ref={canvasRef}
           className={s.canvas}
@@ -187,6 +188,6 @@ export default function Game1118() {
       </div>
 
       {loading && <div className={s.loading}>Loading 1118...</div>}
-    </main>
+    </FadePage>
   );
 }

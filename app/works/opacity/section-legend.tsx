@@ -80,7 +80,7 @@ export function SectionLegend() {
   }
 
   return (
-    <aside className={styles.legend}>
+    <aside className={`${styles.legend} fade-item`}>
       <nav aria-label="Case study sections">
         <ul>
           {sections.map((section) => (

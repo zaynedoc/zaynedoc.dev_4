@@ -5,6 +5,7 @@ import { Suspense, useState, useCallback, useEffect, useMemo } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Canvas } from "@react-three/fiber";
+import { FadePage } from "../../components/fade-page";
 import s from "./szg.module.css";
 import useSzgAudio from "./useSzgAudio";
 
@@ -244,14 +245,16 @@ export default function SZGPage() {
 
       {/* Interaction gate (required by browser autoplay policy) */}
       {gateState === 'gate' && (
-        <div className={s.gatePrompt} onClick={handleGateInteraction}>
-          <span className={`${s.gateLine} ${s.gateLine1}`}>{gateLine1}</span>
-          <span className={`${s.gateLine} ${s.gateLine2}`}>{gateLine2}</span>
-          <span className={`${s.gateLine} ${s.gateLine3}`}>
-            <span className={s.pressDesktop}>Click or press space to initialize</span>
-            <span className={s.pressMobile}>Tap to initialize</span>
+        <FadePage className={`${s.gatePrompt} fade-group`} onClick={handleGateInteraction}>
+          <span><span className={s.gateLine}>{gateLine1}</span></span>
+          <span><span className={s.gateLine}>{gateLine2}</span></span>
+          <span>
+            <span className={s.gateLine}>
+              <span className={s.pressDesktop}>Click or press space to initialize</span>
+              <span className={s.pressMobile}>Tap to initialize</span>
+            </span>
           </span>
-        </div>
+        </FadePage>
       )}
 
       {/* Settings gear + panel */}

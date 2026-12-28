@@ -19,8 +19,10 @@ doesn't need to package the portfolio's media to render share cards.
 
 ## Reading motion
 
-Use `<FadePage>` in place of the interior `<main>` for new studies. Add
-`fade-group` to the article, its header, and each section or subsection.
+Use `<FadePage>` in place of `<main>` for all portfolio pages. Its default
+layout is `portfolio interior`. For a different layout, pass `className`.
+Add `fade-item` to a standalone block or use `fade-group` on the article,
+its header, and each section or subsection.
 Nested groups pass the fade to their children. `WorkTimeline` already groups
 its entries. All blocks visible on load share one sequence in reading order,
 including partially visible rows and headings across section boundaries.

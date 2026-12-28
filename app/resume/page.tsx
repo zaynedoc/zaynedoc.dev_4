@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FadePage } from "../components/fade-page";
 import { SiteHeader } from "../components/site-navigation";
 import { noIndexRobots } from "../seo";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <main className="portfolio resume-page">
+    <FadePage className="portfolio resume-page fade-group">
       <SiteHeader />
       <div className="resume-toolbar">
         <a href={resumePath} target="_blank" rel="noopener noreferrer">
@@ -38,6 +39,6 @@ export default function ResumePage() {
           </p>
         </section>
       </object>
-    </main>
+    </FadePage>
   );
 }

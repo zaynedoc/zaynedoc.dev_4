@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EmailContact } from "./components/email-contact";
 import { ExternalArrow } from "./components/external-arrow";
+import { FadePage } from "./components/fade-page";
 import { HomeLinkList } from "./components/home-link-list";
 import { projects } from "./data/work";
 import { createPageMetadata, siteConfig } from "./seo";
@@ -50,8 +51,8 @@ const groups: HomeGroup[] = [
 
 export default function Home() {
   return (
-    <main className={`portfolio ${styles.landing}`}>
-      <div className={`home-content ${styles.outline}`}>
+    <FadePage className={`portfolio ${styles.landing}`}>
+      <div className={`home-content fade-group ${styles.outline}`}>
         <header className={styles.intro}>
           <h1>
             Hey all, I’m <Link href="/me" aria-label="Zayne Dockery, about me">Zayne Dockery</Link>!
@@ -92,6 +93,6 @@ export default function Home() {
           </nav>
         ))}
       </div>
-    </main>
+    </FadePage>
   );
 }

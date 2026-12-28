@@ -759,24 +759,11 @@
   text-align: center;
 }
 
-.gateLine {
-  opacity: 0;
-  animation: gateFadeIn 0.6s ease-out forwards, gateFloat 2s ease-in-out infinite;
-}
-
-.gateLine1 {
-  animation-delay: 0s, 0.6s;
-}
-.gateLine2 {
-  animation-delay: 1.4s, 2s;
-}
-.gateLine3 {
-  animation-delay: 2.8s, 3.4s;
-}
-
-@keyframes gateFadeIn {
-  0%   { opacity: 0; transform: translateY(6px); }
-  100% { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .gateLine {
+    display: block;
+    animation: gateFloat 2s ease-in-out calc(600ms + var(--fade-order, 0) * var(--dur-micro)) infinite;
+  }
 }
 
 @keyframes gateFloat {

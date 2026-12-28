@@ -51,7 +51,7 @@ export function Carousel({
   }
 
   return (
-    <div className={styles.carousel} role="group" aria-roledescription="carousel" aria-label={label}>
+    <div className={`${styles.carousel} fade-group`} role="group" aria-roledescription="carousel" aria-label={label}>
       {children}
       <div className={styles.controls}>
         {[-1, 1].map((step) => (

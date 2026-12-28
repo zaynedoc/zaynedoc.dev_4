@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AlbumCollection } from "../components/album-collection";
+import { FadePage } from "../components/fade-page";
 import { SiteFooter, SiteHeader } from "../components/site-navigation";
 import { albums } from "../data/albums";
 import { carPhotos, geometryDashClips } from "./media";
@@ -7,11 +8,11 @@ import { MediaGallery } from "./media-gallery";
 
 export default function MePage() {
   return (
-    <main className="portfolio interior" id="top">
+    <FadePage>
       <SiteHeader />
-      <section className="about-heading" aria-labelledby="who-heading">
+      <section className="about-heading fade-group" aria-labelledby="who-heading">
         <h1 id="who-heading">About Zayne Dockery</h1>
-        <div className="about-copy">
+        <div className="about-copy fade-group">
           <p>Self-proclaimed “buff wasian dev.”</p>
           <p>You’ll find me around the UCF area.</p>
           <p>I’m known to hang out at <Link href="/roles#knight-hacks">Knight Hacks</Link> often.</p>
@@ -20,7 +21,7 @@ export default function MePage() {
 
       <section className="portfolio-section" aria-labelledby="genesis-heading">
         <MediaGallery label="Photos of Zayne’s Genesis Coupe" items={carPhotos}>
-          <header className="about-heading">
+          <header className="about-heading fade-group">
             <h2 id="genesis-heading">My Genesis Coupe</h2>
             <div className="about-copy">
               <p>
@@ -35,7 +36,7 @@ export default function MePage() {
 
       <section className="portfolio-section" aria-labelledby="albums-heading">
         <AlbumCollection albums={albums}>
-          <header className="about-heading">
+          <header className="about-heading fade-group">
             <h2 id="albums-heading">Collecting CD Albums</h2>
             <div className="about-copy">
               <p>Here’s a snippet of my <Link href="/library" prefetch={false}>CD album collection</Link>.
@@ -48,7 +49,7 @@ export default function MePage() {
 
       <section className="portfolio-section" id="geometry-dash" aria-labelledby="geometry-dash-heading">
         <MediaGallery label="Geometry Dash clips" items={geometryDashClips}>
-          <header className="about-heading">
+          <header className="about-heading fade-group">
             <h2 id="geometry-dash-heading">Geometry Dash</h2>
             <div className="about-copy">
               <p>
@@ -61,6 +62,6 @@ export default function MePage() {
       </section>
 
       <SiteFooter />
-    </main>
+    </FadePage>
   );
 }

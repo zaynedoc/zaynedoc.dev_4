@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FadePage } from "../components/fade-page";
 import { SiteHeader } from "../components/site-navigation";
 import { WaveGame } from "../components/wave/wave-game";
 import { noIndexRobots, siteConfig } from "../seo";
@@ -30,10 +31,10 @@ export const metadata: Metadata = {
 
 export default function WavePage() {
   return (
-    <main className={`portfolio ${styles.focus}`}>
+    <FadePage className={`portfolio fade-group ${styles.focus}`}>
       <SiteHeader />
       <h1 className="sr-only">Wave</h1>
       <WaveGame focused />
-    </main>
+    </FadePage>
   );
 }

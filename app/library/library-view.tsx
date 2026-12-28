@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent as ReactDragEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { focusGridButton } from "./keyboard-navigation";
+import { FadePage } from "../components/fade-page";
 import { LibraryOverview, type LibraryOverviewData } from "./library-overview";
 import { ArtistView } from "./artist-view";
 import { FavoriteMark } from "./favorite-mark";
@@ -734,8 +735,8 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
   );
 
   return (
-    <main className={styles.window}>
-      <div className={styles.toolbar}>
+    <FadePage className={styles.window}>
+      <div className={`${styles.toolbar} fade-item`}>
         <div className={styles.menus}>
           <div className={styles.desktopToolbarMenus} ref={toolbarMenusRef}>
             {(["browse", "sort", "share"] as const).map((menu) => (
@@ -843,7 +844,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
           />
         )}
         <aside
-          className={`${styles.sidebar} ${mobileNavigationOpen ? styles.sidebarOpen : ""}`}
+          className={`${styles.sidebar} fade-item ${mobileNavigationOpen ? styles.sidebarOpen : ""}`}
           id="library-sidebar"
           aria-label="Library navigation"
         >
@@ -925,7 +926,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
           </div>}
         </aside>
 
-        <section className={styles.content} aria-label={selected ? selected.album : selectedArtist ?? (libraryPage === "overview" ? "Library overview" : libraryPage === "artists" ? "Artists" : "Albums")}>
+        <section className={`${styles.content} fade-item`} aria-label={selected ? selected.album : selectedArtist ?? (libraryPage === "overview" ? "Library overview" : libraryPage === "artists" ? "Artists" : "Albums")}>
           {detailAlbums.length > 0 ? (
             <>
               <div className={styles.detailScroll} ref={detailScrollRef} tabIndex={-1}>
@@ -1204,6 +1205,6 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
           )}
         </section>
       </div>
-    </main>
+    </FadePage>
   );
 }

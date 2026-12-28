@@ -52,7 +52,7 @@ export function AlbumCollection({ albums, children }: AlbumCollectionProps) {
         {children}
       </Carousel>
 
-      <dl className="album-info" aria-live="polite" aria-atomic="true">
+      <dl className="album-info fade-group" aria-live="polite" aria-atomic="true">
         <div>
           <dt>Album</dt>
           <dd className="album-info__value">

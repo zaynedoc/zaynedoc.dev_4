@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ComponentPropsWithoutRef } from "react";
 
-export function FadePage({ children }: { children: ReactNode }) {
+export function FadePage({ children, className = "portfolio interior", ...props }: ComponentPropsWithoutRef<"main">) {
   const page = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     if (!page.current) return;
 
-    // Observe in reading order across all groups, including partially visible rows.
-    const items = page.current.querySelectorAll<HTMLElement>(".fade-group > :not(.fade-group), .site-footer");
+    const items = page.current.querySelectorAll<HTMLElement>(
+      ".fade-group > :not(.fade-group, .sr-only), .fade-item, .site-header, .site-footer",
+    );
     function showAll() {
       items.forEach((item) => {
         item.dataset.fade = "done";
@@ -22,16 +23,27 @@ export function FadePage({ children }: { children: ReactNode }) {
       return;
     }
 
+    function enter(item: HTMLElement, index: number) {
+      item.style.setProperty("--fade-order", String(index));
+      item.dataset.fade = "enter";
+    }
+
+    // Start the whole visible sequence together, before the first observer callback.
+    const visible: HTMLElement[] = [];
     const observer = new IntersectionObserver((entries) => {
       let order = 0;
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting || !(target instanceof HTMLElement)) continue;
         observer.unobserve(target);
-        target.style.setProperty("--fade-order", String(order++));
-        target.dataset.fade = "enter";
+        enter(target, order++);
       }
     });
-    items.forEach((item) => observer.observe(item));
+    for (const item of items) {
+      const rect = item.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight && rect.height > 0) visible.push(item);
+      else observer.observe(item);
+    }
+    visible.forEach(enter);
 
     function stop() {
       observer.disconnect();
@@ -45,7 +57,7 @@ export function FadePage({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <main className="portfolio interior fade-page" id="top" ref={page}>
+    <main id="top" {...props} className={`${className} fade-page`} ref={page}>
       {children}
     </main>
   );
