@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { CaseStudyImage, CaseStudyVideo } from "../../components/case-study-media";
 import Link from "next/link";
 import { FadePage } from "../../components/fade-page";
 import { SiteFooter, SiteHeader } from "../../components/site-navigation";
@@ -28,15 +28,7 @@ function StudyImage({ file, alt, width = 1984, height = 1144 }: {
   height?: number;
 }) {
   return (
-    <figure className={styles.screenshot}>
-      <Image
-        src={`/images/opacity/${file}`}
-        alt={alt}
-        width={width}
-        height={height}
-        sizes="(max-width: 710px) 90vw, 640px"
-      />
-    </figure>
+    <CaseStudyImage src={`/images/opacity/${file}`} alt={alt} width={width} height={height} />
   );
 }
 
@@ -54,19 +46,12 @@ export default function OpacityCaseStudyPage() {
           <p className={styles.lede}>
             Replacing Microsoft’s legacy media player with proper logistics overview in listening data
           </p>
-          <video
-            className={styles.overviewVideo}
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls
-            preload="metadata"
-            aria-label="Opacity overview showing the evolution of the collector workflow"
-          >
-            <source src="/videos/opacity/overview-loop.mp4" type="video/mp4" />
-            <p><a href="/videos/opacity/overview-loop.mp4">Watch the Opacity overview</a></p>
-          </video>
+          <CaseStudyVideo
+            src="/videos/opacity/overview-loop.mp4"
+            width={1920}
+            height={1080}
+            label="Opacity overview showing the evolution of the collector workflow"
+          />
         </header>
 
         <section className={`${styles.section} fade-group`} id="context" aria-labelledby="context-title">

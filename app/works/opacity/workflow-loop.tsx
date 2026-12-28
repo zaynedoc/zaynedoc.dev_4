@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { VideoExpand } from "../../components/case-study-media";
 import styles from "./opacity.module.css";
 
 export function WorkflowLoop({ name, description }: { name: string; description: string }) {
@@ -50,7 +51,9 @@ export function WorkflowLoop({ name, description }: { name: string; description:
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
+      <VideoExpand video={ref} label={description} />
       <button
+        className={styles.playback}
         type="button"
         aria-label={`${playing ? "Pause" : "Play"} workflow animation`}
         onClick={() => setManual(!playing)}

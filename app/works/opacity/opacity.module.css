@@ -339,17 +339,6 @@
   }
 }
 
-/* Images retain the source composition and transparent margins from FigJam. */
-.screenshot {
-  margin: var(--space-sm) calc(-1 * var(--space-sm));
-}
-
-.screenshot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .decision {
   display: grid;
   gap: var(--space-md);
@@ -392,13 +381,13 @@
   mix-blend-mode: multiply;
 }
 
-.workflow video {
+.workflow > video {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.workflow button {
+.workflow .playback {
   position: absolute;
   inset-inline-start: 0;
   inset-block-end: 0;
@@ -411,7 +400,7 @@
 }
 
 @media (hover: hover) {
-  .workflow:not(:hover, :focus-within) button {
+  .workflow:not(:hover, :focus-within) .playback {
     opacity: 0;
   }
 }
@@ -426,15 +415,6 @@
 .readingLayout {
   position: relative;
   width: 100%;
-}
-
-.overviewVideo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin-block-start: var(--space-md);
-  border-radius: var(--rounding);
-  background: #111215;
 }
 
 .legend {

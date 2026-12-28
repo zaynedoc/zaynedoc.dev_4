@@ -31,6 +31,14 @@ above and below fade together, moving outward one step every 120 ms. Each
 fade lasts 600 ms. Newly visible blocks start a fresh sequence, and scrolling
 back does not replay it.
 
+## Case study media
+
+Import `CaseStudyImage` and `CaseStudyVideo` from `app/components/case-study-media.tsx`.
+Pass the original `src`, `width`, and `height`, plus `alt` for images or `label`
+for videos. Image previews resize automatically. The viewer loads the original
+file on demand. For a separate high-resolution export, set `fullSrc` on the
+image. Keep both versions at the same aspect ratio.
+
 ## Run locally
 
 ```sh
