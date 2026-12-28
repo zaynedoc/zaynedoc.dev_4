@@ -13,9 +13,7 @@ export default function MePage() {
       <section className="about-heading fade-group" aria-labelledby="who-heading">
         <h1 id="who-heading">About Zayne Dockery</h1>
         <div className="about-copy fade-group">
-          <p>Self-proclaimed “buff wasian dev.”</p>
-          <p>You’ll find me around the UCF area.</p>
-          <p>I’m known to hang out at <Link href="/roles#knight-hacks">Knight Hacks</Link> often.</p>
+          <p>Self-proclaimed “buff wasian dev.” You’ll find me around the UCF area. I’m known to hang out at <Link href="/roles#knight-hacks">Knight Hacks</Link> often.</p>
         </div>
       </section>
 
