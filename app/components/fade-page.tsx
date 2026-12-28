@@ -7,39 +7,40 @@ export function FadePage({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    if (!page.current || !motion.matches || !window.IntersectionObserver) return;
+    if (!page.current) return;
 
-    // CSS handles the first paint, including visits without JavaScript.
-    // Only defer elements that started outside the viewport.
-    const items = page.current.querySelectorAll<HTMLElement>(".fade-group > :not(.fade-group)");
+    // Observe in reading order across all groups, including partially visible rows.
+    const items = page.current.querySelectorAll<HTMLElement>(".fade-group > :not(.fade-group), .site-footer");
+    function showAll() {
+      items.forEach((item) => {
+        item.dataset.fade = "done";
+        item.style.removeProperty("--fade-order");
+      });
+    }
+    if (!motion.matches || !window.IntersectionObserver) {
+      showAll();
+      return;
+    }
+
     const observer = new IntersectionObserver((entries) => {
       let order = 0;
       for (const { target, isIntersecting } of entries) {
-        if (!(target instanceof HTMLElement)) continue;
-        if (!isIntersecting) {
-          target.dataset.fade = "waiting";
-          continue;
-        }
+        if (!isIntersecting || !(target instanceof HTMLElement)) continue;
         observer.unobserve(target);
-        if (target.dataset.fade === "waiting") {
-          target.style.setProperty("--batch-order", String(order++));
-          delete target.dataset.fade;
-        }
+        target.style.setProperty("--fade-order", String(order++));
+        target.dataset.fade = "enter";
       }
-    }, { rootMargin: "-32px 0px" }); // Start just inside the fixed edge gradients.
+    });
     items.forEach((item) => observer.observe(item));
 
     function stop() {
       observer.disconnect();
-      items.forEach((item) => {
-        delete item.dataset.fade;
-        item.style.removeProperty("--batch-order");
-      });
+      showAll();
     }
     motion.addEventListener("change", stop, { once: true });
     return () => {
       motion.removeEventListener("change", stop);
-      stop();
+      observer.disconnect();
     };
   }, []);
 

@@ -21,9 +21,11 @@ doesn't need to package the portfolio's media to render share cards.
 
 Use `<FadePage>` in place of the interior `<main>` for new studies. Add
 `fade-group` to the article, its header, and each section or subsection.
-Each direct child fades in once as it enters the viewport. Nested groups
-pass the effect to their children, so a paragraph and the figure below it
-can appear independently. `WorkTimeline` already groups its entries.
+Nested groups pass the fade to their children. `WorkTimeline` already groups
+its entries. All blocks visible on load share one sequence in reading order,
+including partially visible rows and headings across section boundaries.
+Each starts 120 ms after the previous block and fades for 600 ms. Newly
+visible blocks start a fresh sequence, and scrolling back does not replay it.
 
 ## Run locally
 
