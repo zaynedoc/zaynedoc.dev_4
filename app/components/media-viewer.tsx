@@ -40,7 +40,7 @@ export function MediaViewer({ label, open, onClose, children }: MediaViewerProps
   return (
     <dialog
       ref={viewer}
-      className={`${styles.viewer} media-frame`}
+      className={styles.viewer}
       aria-label={label}
       onCancel={(event) => {
         event.preventDefault();
