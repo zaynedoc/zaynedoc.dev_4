@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import type { TimelineItem } from "../data/work";
 import { ExternalArrow } from "./external-arrow";
 import { FadeVideo } from "./fade-video";
@@ -17,18 +17,41 @@ type WorkTimelineProps = {
 export function WorkTimeline({ items, initiallyOpen }: WorkTimelineProps) {
   const list = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  // Position the linked entry before FadePage measures the visible rows.
+  useLayoutEffect(() => {
+    let expansion: ResizeObserver | undefined;
+
     function revealEntry() {
+      expansion?.disconnect();
       const entry = document.getElementById(window.location.hash.slice(1));
       if (!(entry instanceof HTMLDetailsElement) || !list.current?.contains(entry)) return;
 
       entry.open = true;
       entry.scrollIntoView({ block: "start" });
+
+      // Near the page bottom, scrolling is limited until the panel and its media expand.
+      const margin = parseFloat(getComputedStyle(entry).scrollMarginTop);
+      if (entry.getBoundingClientRect().top <= margin + 1) return;
+
+      let lastScroll = window.scrollY;
+      expansion = new ResizeObserver((_, observer) => {
+        if (!entry.open || window.scrollY !== lastScroll) {
+          observer.disconnect();
+          return;
+        }
+        entry.scrollIntoView({ block: "start" });
+        lastScroll = window.scrollY;
+        if (entry.getBoundingClientRect().top <= margin + 1) observer.disconnect();
+      });
+      expansion.observe(entry);
     }
 
     revealEntry();
     window.addEventListener("hashchange", revealEntry);
-    return () => window.removeEventListener("hashchange", revealEntry);
+    return () => {
+      expansion?.disconnect();
+      window.removeEventListener("hashchange", revealEntry);
+    };
   }, []);
 
   return (
@@ -38,6 +61,16 @@ export function WorkTimeline({ items, initiallyOpen }: WorkTimelineProps) {
       ))}
     </div>
   );
+}
+
+function rememberEntry(event: MouseEvent<HTMLDetailsElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+  if (!(link instanceof HTMLAnchorElement) || link.target === "_blank" || link.origin !== window.location.origin) return;
+
+  // Save the return anchor before Next pushes the destination, without adding a Back step.
+  const hash = `#${event.currentTarget.id}`;
+  if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
 }
 
 function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boolean }) {
@@ -60,6 +93,7 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
       id={id}
       className={styles.entry}
       open={initiallyOpen}
+      onClickCapture={rememberEntry}
       onToggle={(event) => syncMedia(event.currentTarget)}
     >
       <summary className={styles.summary} ref={summary}>

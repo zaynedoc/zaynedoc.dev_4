@@ -23,27 +23,34 @@ export function FadePage({ children, className = "portfolio interior", ...props 
       return;
     }
 
-    function enter(item: HTMLElement, index: number) {
-      item.style.setProperty("--fade-order", String(index));
-      item.dataset.fade = "enter";
+    function enter(batch: HTMLElement[]) {
+      const hash = window.location.hash.slice(1);
+      const origin = batch.findIndex((item) => item instanceof HTMLDetailsElement && item.id === hash);
+      batch.forEach((item, index) => {
+        // Timeline links reveal both neighbors together, even across section headings.
+        const order = origin < 0 ? index : Math.abs(index - origin);
+        item.style.setProperty("--fade-order", String(order));
+        item.dataset.fade = "enter";
+      });
     }
 
     // Start the whole visible sequence together, before the first observer callback.
     const visible: HTMLElement[] = [];
     const observer = new IntersectionObserver((entries) => {
-      let order = 0;
+      const entering: HTMLElement[] = [];
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting || !(target instanceof HTMLElement)) continue;
         observer.unobserve(target);
-        enter(target, order++);
+        entering.push(target);
       }
+      enter(entering);
     });
     for (const item of items) {
       const rect = item.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight && rect.height > 0) visible.push(item);
       else observer.observe(item);
     }
-    visible.forEach(enter);
+    enter(visible);
 
     function stop() {
       observer.disconnect();

@@ -241,8 +241,8 @@ body:has(.portfolio) {
       &:not([data-fade]) { opacity: 0; }
     }
 
-    &:is(:focus-within, :target) {
-      /* Keep keyboard and anchor targets visible without restarting on blur. */
+    &:is(:focus-within, :target:not(details)) {
+      /* Linked timeline entries lead the fade. Other anchors and keyboard focus stay visible. */
       opacity: 1 !important;
     }
   }

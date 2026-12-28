@@ -24,10 +24,12 @@ layout is `portfolio interior`. For a different layout, pass `className`.
 Add `fade-item` to a standalone block or use `fade-group` on the article,
 its header, and each section or subsection.
 Nested groups pass the fade to their children. `WorkTimeline` already groups
-its entries. All blocks visible on load share one sequence in reading order,
-including partially visible rows and headings across section boundaries.
-Each starts 120 ms after the previous block and fades for 600 ms. Newly
-visible blocks start a fresh sequence, and scrolling back does not replay it.
+its entries. Visible blocks fade in reading order, including partially visible
+rows and headings across section boundaries. A link to a timeline entry such
+as `/works#1118` or `/roles#kdi` starts the fade there instead. The next blocks
+above and below fade together, moving outward one step every 120 ms. Each
+fade lasts 600 ms. Newly visible blocks start a fresh sequence, and scrolling
+back does not replay it.
 
 ## Run locally
 
@@ -50,9 +52,10 @@ preview the production build.
   start closed unless a link targets a specific role, such as `/roles#project-lead`.
 - [Projects and pages](app/data/work.ts) provides the two ordered lists on
   `/works` and `/works#pages`. Use `urlExternal: false` for local destinations.
-- [WorkTimeline](app/components/work-timeline.tsx) renders both routes. Keep
-  IDs unique within each route. A description can be plain text or a list of
-  paragraphs or bullets. For media, set `details.carousel`, `details.videoSrc`
+- [WorkTimeline](app/components/work-timeline.tsx) renders both routes. Following
+  an internal link saves the entry's ID in the current URL so browser Back
+  reopens it. Keep IDs unique within each route. A description can be plain
+  text or a list of paragraphs or bullets. For media, set `details.carousel`, `details.videoSrc`
   or `details.thumbnail`. Asset paths start at [public](public).
 - [About](app/me/page.tsx) includes the car gallery, CD collection and Geometry Dash clips.
 - [1118](app/works/1118) and [SZG](app/works/szg) live at `/works/1118` and
