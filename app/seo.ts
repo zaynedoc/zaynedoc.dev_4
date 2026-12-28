@@ -9,7 +9,7 @@ function caseStudy(slug: string, name: string, description: string, cover: {
 }) {
   return {
     path: `/works/${slug}`,
-    title: `${name} — Case Study by Zayne Dockery`,
+    title: `${name} (case study) by Zayne Dockery`,
     description,
     cover: { ...cover, name, file: `${slug}.png` },
   };
