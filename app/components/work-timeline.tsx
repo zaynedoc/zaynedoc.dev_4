@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FadeImage } from "./fade-image";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import type { TimelineItem } from "../data/work";
@@ -99,7 +99,7 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
       <summary className={styles.summary} ref={summary}>
         {logo && (
           <span className={`${styles.logo} media-frame`}>
-            <Image
+            <FadeImage
               alt=""
               data-logo={logo}
               height={48}
@@ -112,7 +112,7 @@ function Entry({ item, initiallyOpen }: { item: TimelineItem; initiallyOpen: boo
         <span className={styles.text}>
           <span className={styles.title}>
             <span className={item.compactTitle ? styles.compact : styles.name}>{title}</span>
-            <Image src="/images/roles/separate.svg" width={3} height={3} alt="" />
+            <FadeImage src="/images/roles/separate.svg" width={3} height={3} alt="" />
             <span>{label}</span>
           </span>
           <span className={styles.detail}>{detail}</span>
@@ -175,7 +175,7 @@ function Media({ item }: { item: TimelineItem }) {
   // Static imports carry their own dimensions. Public URL previews use the 16:9 frame.
   const previewSize = typeof thumbnail.src === "string" ? { width: 1920, height: 1080 } : {};
   const image = (
-    <Image
+    <FadeImage
       className={styles.thumbnail}
       alt={thumbnail.alt}
       src={thumbnail.src}

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FadeImage } from "../components/fade-image";
 import { useState } from "react";
 import { ExternalArrow } from "../components/external-arrow";
 import { ProjectCarousel } from "../components/project-carousel";
@@ -117,7 +117,7 @@ export function LibraryOverview({
             ) : (
               <div className={styles.coverMosaic} aria-label="Album artwork from the collection">
                 {albums.slice(0, 4).map((album) => (
-                  <Image
+                  <FadeImage
                     alt={`${album.album} cover`}
                     height={180}
                     key={album.album}
@@ -144,7 +144,7 @@ export function LibraryOverview({
           <div className={styles.collectionPreview}>
             {firstAlbums.map((album) => (
               <button className={styles.previewAlbum} key={album.album} onClick={() => onOpenAlbum(album.album)} onKeyDown={focusGridButton} type="button">
-                <Image alt="" height={110} src={album.coverSrc ?? "/images/albums/wmp_empty.png"} unoptimized width={110} />
+                <FadeImage alt="" height={110} src={album.coverSrc ?? "/images/albums/wmp_empty.png"} unoptimized width={110} />
                 <span className={styles.favoriteTitle}><span className={styles.previewTitle}>{album.album}</span>{album.favorite && <FavoriteMark />}</span>
                 <span className={styles.previewArtist}>{album.artist}</span>
               </button>
@@ -201,7 +201,7 @@ export function LibraryOverview({
                   {selected.rankings[metric][subject.key].length > 0 ? selected.rankings[metric][subject.key].map((row, index) => (
                     <li key={`${subject.key}-${row.name}-${index}`}>
                       <span className={styles.rankingPosition}>{index + 1}</span>
-                      <Image alt="" height={40} src={row.coverSrc || "/images/albums/wmp_empty.png"} unoptimized width={40} />
+                      <FadeImage alt="" height={40} src={row.coverSrc || "/images/albums/wmp_empty.png"} unoptimized width={40} />
                       <span className={styles.rankingIdentity}>
                         <strong title={row.name}>{row.name}</strong>
                         {row.detail && <small title={row.detail}>{row.detail}</small>}

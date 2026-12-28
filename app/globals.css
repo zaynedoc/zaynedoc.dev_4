@@ -223,16 +223,26 @@ body:has(.portfolio) {
   to { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-media--loaded {
-    animation: fade-in var(--dur-long) var(--ease-out);
-  }
-}
-
 @media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --portfolio-fade: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Keep the intrinsic layout while the browser prepares each media source. */
+  @media (scripting: enabled) {
+    .reveal-media:not([data-ready]) {
+      opacity: 0;
+    }
+
+    .reveal-media[data-ready="true"] {
+      transition: opacity var(--portfolio-fade);
+      @starting-style { opacity: 0; }
+    }
+  }
+
   /* One landing-page cadence, with no cap on the number of visible items. */
   [data-fade="enter"] {
-    animation: fade-in 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: fade-in var(--portfolio-fade) backwards;
     animation-delay: calc(var(--fade-order, 0) * var(--dur-micro));
   }
 

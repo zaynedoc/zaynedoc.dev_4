@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Carousel } from "../components/carousel";
 import { FadeImage } from "../components/fade-image";
 import { FadeVideo } from "../components/fade-video";
-import { MediaViewer } from "../components/media-viewer";
+import { MediaViewer, viewerSize } from "../components/media-viewer";
 import { useReducedMotion } from "../components/use-reduced-motion";
 import type { GalleryItem } from "./media";
 import styles from "./media-gallery.module.css";
@@ -34,13 +34,13 @@ function ClipPreview({ src }: { src: string }) {
   return (
     <span ref={frame} className={styles.preview} aria-hidden="true">
       {visible && !reducedMotion && (
-        <video
+        <FadeVideo
+          eager
           autoPlay
           muted
           playsInline
           loop
           src={src}
-          onPlaying={(event) => { event.currentTarget.classList.add(styles.playing); }}
         />
       )}
     </span>
@@ -88,6 +88,7 @@ export function MediaGallery({ children, label, items }: GalleryProps) {
             src={selected.src}
             width={selected.portrait ? 1200 : 1600}
             height={selected.portrait ? 1600 : 1200}
+            style={selected.portrait ? viewerSize(1200, 1600) : viewerSize(1600, 1200)}
             sizes="92vw"
             loading="eager"
           />

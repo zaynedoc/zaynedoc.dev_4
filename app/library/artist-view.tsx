@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FadeImage } from "../components/fade-image";
 import { useState, type KeyboardEvent } from "react";
 import { focusGridButton } from "./keyboard-navigation";
 import { FavoriteMark } from "./favorite-mark";
@@ -51,7 +51,7 @@ export function ArtistView({ artists, selectedArtist, onSelectArtist, onShowArti
       <div className={styles.artistGallery}>
         {artists.map((artist) => <button className={styles.artistCard} key={artist.name} onClick={() => onSelectArtist(artist.name)} onKeyDown={focusGridButton} type="button" aria-label={`${artist.name}, ${artist.albums.length} ${artist.albums.length === 1 ? "album" : "albums"}`}>
           <span className={styles.artistCoverStack}>
-            {artist.albums.slice(0, 4).reverse().map((album, index, covers) => <Image
+            {artist.albums.slice(0, 4).reverse().map((album, index, covers) => <FadeImage
               alt=""
               className={`${styles.artistStackCover} ${styles[`artistStackCover${covers.length - index - 1}`]}`}
               key={album.album}
@@ -75,7 +75,7 @@ export function ArtistView({ artists, selectedArtist, onSelectArtist, onShowArti
       return <section className={styles.artistMobileAlbum} key={album.album} aria-label={album.album}>
         <div className={styles.groupTitle}><span>{album.album}</span>{album.favorite && <FavoriteMark />}</div>
         <div className={styles.mobileAlbumSummary}>
-          <Image alt={album.coverAlt ?? `${album.album} album cover`} src={album.coverSrc ?? "/images/albums/wmp_empty.png"} width={96} height={96} unoptimized />
+          <FadeImage alt={album.coverAlt ?? `${album.album} album cover`} src={album.coverSrc ?? "/images/albums/wmp_empty.png"} width={96} height={96} unoptimized />
           <div className={styles.mobileAlbumText}>
             <span className={styles.mobileFavoriteTitle}><strong>{album.album}</strong>{album.favorite && <FavoriteMark />}</span><span>{album.artist}</span>
             <span>Catalog {album.catalogNumbers && album.catalogNumbers.length > 1 ? "Nos." : "No."}:</span>

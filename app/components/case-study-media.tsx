@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { FadeImage } from "./fade-image";
+import { FadeVideo } from "./fade-video";
 import { useRef, useState, type RefObject } from "react";
-import { MediaViewer } from "./media-viewer";
+import { MediaViewer, viewerSize } from "./media-viewer";
 import styles from "./case-study-media.module.css";
 
 type StudyImageProps = {
@@ -25,10 +26,25 @@ export function CaseStudyImage({ src, alt, width, height, fullSrc = src }: Study
         aria-label={`View full-size image: ${alt}`}
         onClick={() => setOpen(true)}
       >
-        <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 710px) 90vw, 656px" />
+        <FadeImage
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          style={{ aspectRatio: `${width} / ${height}` }}
+          sizes="(max-width: 710px) 90vw, 664px"
+        />
       </button>
       <MediaViewer label={alt} open={open} onClose={() => setOpen(false)}>
-        <Image src={fullSrc} alt={alt} width={width} height={height} unoptimized loading="eager" />
+        <FadeImage
+          src={fullSrc}
+          alt={alt}
+          width={width}
+          height={height}
+          style={viewerSize(width, height)}
+          unoptimized
+          loading="eager"
+        />
       </MediaViewer>
     </figure>
   );
@@ -93,12 +109,14 @@ export function VideoExpand({ video, label, hasControls }: VideoExpandProps) {
       </button>
       <MediaViewer label={label} open={expanded !== null} onClose={close}>
         {expanded && (
-          <video
+          <FadeVideo
+            eager
             aria-label={label}
             src={expanded.src}
             poster={expanded.poster || undefined}
             width={expanded.width}
             height={expanded.height}
+            style={viewerSize(expanded.width, expanded.height)}
             controls
             loop
             muted
@@ -121,7 +139,8 @@ export function CaseStudyVideo({ src, label, width, height }: {
   const video = useRef<HTMLVideoElement>(null);
   return (
     <figure className={styles.overview}>
-      <video
+      <FadeVideo
+        eager
         ref={video}
         width={width}
         height={height}
@@ -131,11 +150,10 @@ export function CaseStudyVideo({ src, label, width, height }: {
         muted
         playsInline
         controls
-        preload="metadata"
         src={src}
       >
         <a href={src}>Watch {label}</a>
-      </video>
+      </FadeVideo>
       <VideoExpand video={video} label={label} hasControls />
     </figure>
   );

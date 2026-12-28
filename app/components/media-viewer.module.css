@@ -27,12 +27,6 @@
     }
   }
 
-  /* The dialog owns the fade. Loading the image or video must not restart it. */
-  .viewer img,
-  .viewer video {
-    animation: none;
-  }
-
   .viewer[data-closing],
   .viewer[data-closing]::backdrop {
     opacity: 0;
@@ -62,11 +56,6 @@
   background: #000;
   aspect-ratio: 16 / 9;
   width: min(92vw, 80rem, (100dvh - 7rem) * 16 / 9);
-}
-
-.viewer video[width] {
-  aspect-ratio: auto;
-  width: auto;
 }
 
 .close {

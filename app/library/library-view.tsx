@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FadeImage } from "../components/fade-image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent as ReactDragEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { focusGridButton } from "./keyboard-navigation";
@@ -1015,7 +1015,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
                       <div className={styles.trackGrid} style={!selected ? { minHeight: 140 } : undefined}>
                         <div className={styles.albumCell}>
                           <div className={styles.albumIdentity}>
-                            <Image alt={album.coverAlt ?? `${album.album} album cover`} src={album.coverSrc ?? "/images/albums/wmp_empty.png"} width={110} height={110} unoptimized />
+                            <FadeImage alt={album.coverAlt ?? `${album.album} album cover`} src={album.coverSrc ?? "/images/albums/wmp_empty.png"} width={110} height={110} unoptimized />
                             <div className={styles.albumIdentityText}><strong>{album.album}</strong><br /><strong>{album.artist}</strong><CatalogNumbers numbers={album.catalogNumbers} /></div>
                           </div>
                           {album.notes?.trim() && <AlbumNotes notes={album.notes} />}
@@ -1059,7 +1059,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
                   <span aria-hidden="true">‹</span> Albums
                 </button>
                 <div className={styles.mobileAlbumSummary}>
-                  <Image
+                  <FadeImage
                     alt={selected.coverAlt ?? `${selected.album} album cover`}
                     src={selected.coverSrc ?? "/images/albums/wmp_empty.png"}
                     width={96}
@@ -1168,7 +1168,7 @@ export default function LibraryView({ albums, overview }: { albums: Album[]; ove
                       }}
                       type="button"
                     >
-                      <Image alt="" className={styles.gridCover} draggable={false} src={album.coverSrc ?? "/images/albums/wmp_empty.png"} width={86} height={86} unoptimized />
+                      <FadeImage alt="" className={styles.gridCover} draggable={false} src={album.coverSrc ?? "/images/albums/wmp_empty.png"} width={86} height={86} unoptimized />
                       <span className={styles.albumInfo}>
                         {listColumnOrder.map((id) => {
                           const value = id === "album" ? album.album : id === "artist" ? album.artist : id === "count" ? `${album.trackCount} songs` : `${album.totalListens} listens`;

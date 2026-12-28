@@ -3,6 +3,14 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./media-viewer.module.css";
 
+// Keep the frame at its final size even before the browser knows the source dimensions.
+export function viewerSize(width: number, height: number) {
+  return {
+    width: `min(${width}px, 92vw, (100dvh - 7rem) * ${width} / ${height})`,
+    aspectRatio: `${width} / ${height}`,
+  };
+}
+
 type MediaViewerProps = {
   label: string;
   open: boolean;

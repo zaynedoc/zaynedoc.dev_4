@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FadeImage } from "./fade-image";
 import { useEffect, useState, type KeyboardEvent } from "react";
 
 import { useReducedMotion } from "./use-reduced-motion";
@@ -85,7 +85,7 @@ export function ProjectCarousel({
             className={`${styles.slide}${index === activeIndex ? ` ${styles.slideActive}` : ""}`}
             key={slide.src}
           >
-            <Image
+            <FadeImage
               alt={index === activeIndex ? slide.alt : ""}
               className={styles.image}
               height={900}

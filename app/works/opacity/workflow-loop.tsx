@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { VideoExpand } from "../../components/case-study-media";
+import { FadeVideo } from "../../components/fade-video";
 import styles from "./opacity.module.css";
 
 export function WorkflowLoop({ name, description }: { name: string; description: string }) {
@@ -37,7 +38,7 @@ export function WorkflowLoop({ name, description }: { name: string; description:
 
   return (
     <figure className={styles.workflow}>
-      <video
+      <FadeVideo
         ref={ref}
         width={1600}
         height={520}
@@ -46,7 +47,6 @@ export function WorkflowLoop({ name, description }: { name: string; description:
         muted
         loop
         playsInline
-        preload="none"
         aria-label={description}
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}

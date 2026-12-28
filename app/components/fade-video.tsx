@@ -4,6 +4,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type RefObject,
   type VideoHTMLAttributes,
 } from "react";
 import { useReducedMotion } from "./use-reduced-motion";
@@ -14,15 +15,30 @@ export function FadeVideo({
   eager = false,
   muted = true,
   onLoadedData,
-  preload = "metadata",
+  onCanPlay,
+  onError,
+  preload = "auto",
+  ref,
   src,
   ...props
-}: VideoHTMLAttributes<HTMLVideoElement> & { eager?: boolean }) {
-  const [isLoaded, setIsLoaded] = useState(false);
+}: VideoHTMLAttributes<HTMLVideoElement> & {
+  src: string;
+  eager?: boolean;
+  ref?: RefObject<HTMLVideoElement | null>;
+}) {
   const reducedMotion = useReducedMotion();
   const [wasVisible, setWasVisible] = useState(false);
   const shouldLoad = eager || wasVisible;
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const localRef = useRef<HTMLVideoElement>(null);
+  const videoRef = ref ?? localRef;
+
+  useEffect(() => {
+    // A cached first frame can arrive before React attaches the event handlers.
+    const video = videoRef.current;
+    if (video && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      video.dataset.ready = "true";
+    }
+  }, [videoRef, src, shouldLoad]);
 
   useEffect(() => {
     if (eager) return;
@@ -46,23 +62,26 @@ export function FadeVideo({
     observer.observe(video);
 
     return () => observer.disconnect();
-  }, [eager]);
+  }, [eager, videoRef]);
 
   return (
     <video
+      key={src}
       {...props}
       autoPlay={autoPlay && !reducedMotion}
-      className={[
-        className,
-        "reveal-media",
-        isLoaded ? "reveal-media--loaded" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`reveal-media ${className ?? ""}`}
       muted={muted}
       onLoadedData={(event) => {
-        setIsLoaded(true);
+        event.currentTarget.dataset.ready = "true";
         onLoadedData?.(event);
+      }}
+      onCanPlay={(event) => {
+        event.currentTarget.dataset.ready = "true";
+        onCanPlay?.(event);
+      }}
+      onError={(event) => {
+        event.currentTarget.dataset.ready = "error";
+        onError?.(event);
       }}
       preload={shouldLoad ? preload : "none"}
       ref={videoRef}

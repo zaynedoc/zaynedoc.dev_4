@@ -2,7 +2,8 @@
 /* eslint-disable react-hooks/set-state-in-effect, react-hooks/refs, react-hooks/immutability -- preserved carousel interaction model */
 
 import React, { useRef, useEffect, useCallback, useState } from "react";
-import Image from "next/image";
+import { FadeImage } from "../../components/fade-image";
+import { FadeVideo } from "../../components/fade-video";
 import { useRouter } from "next/navigation";
 import { CardContainer, CardBody, CardItem } from "./ui/Card3D";
 import AnimatedGenerateButton from "./ui/animated-generate-button";
@@ -141,7 +142,7 @@ export default function SaveFileSelect({
               style={{ animationDelay: `${0.15 + i * 0.08}s` }}
               onClick={() => router.push(page.href)}
             >
-              <Image
+              <FadeImage
                 src={page.image}
                 alt={page.label}
                 width={480}
@@ -673,7 +674,7 @@ function DesktopCarousel({
                   {page.type === "folder" || page.type === "back" ? (
                     <CardItem translateZ={30} className={s.cardImageWrap}>
                       <div className={s.cardFolderWrap}>
-                        <Image
+                        <FadeImage
                           src="/smg-assets/orbit-sky/folder.png"
                           alt={page.label}
                           width={256}
@@ -686,7 +687,7 @@ function DesktopCarousel({
                   ) : (
                     <CardItem translateZ={30} className={s.cardImageWrap}>
                       {page.video && videoThumbnails ? (
-                        <video
+                        <FadeVideo
                           src={page.video}
                           autoPlay
                           muted
@@ -697,7 +698,7 @@ function DesktopCarousel({
                           draggable={false}
                         />
                       ) : (
-                        <Image
+                        <FadeImage
                           src={page.image}
                           alt={page.label}
                           width={480}

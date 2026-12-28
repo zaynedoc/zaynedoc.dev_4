@@ -1,25 +1,24 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useState } from "react";
 
-export function FadeImage({ alt, className, onLoad, ...props }: ImageProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
-
+export function FadeImage({ alt, className, src, onLoad, onError, ...props }: ImageProps) {
+  const url = typeof src === "string" ? src : "default" in src ? src.default.src : src.src;
   return (
     <Image
+      key={url}
       {...props}
+      src={src}
       alt={alt}
-      className={[
-        className,
-        "reveal-media",
-        isLoaded ? "reveal-media--loaded" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`reveal-media ${className ?? ""}`}
       onLoad={(event) => {
-        setIsLoaded(true);
+        // Next calls onLoad after decoding, including for cached images.
+        event.currentTarget.dataset.ready = "true";
         onLoad?.(event);
+      }}
+      onError={(event) => {
+        event.currentTarget.dataset.ready = "error";
+        onError?.(event);
       }}
     />
   );
