@@ -32,7 +32,7 @@ export function WorkTimeline({ items, initiallyOpen }: WorkTimelineProps) {
   }, []);
 
   return (
-    <div className={styles.list} ref={list}>
+    <div className={`${styles.list} fade-group`} ref={list}>
       {items.map((item) => (
         <Entry key={item.id} item={item} initiallyOpen={item.id === initiallyOpen} />
       ))}

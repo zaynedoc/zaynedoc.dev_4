@@ -17,6 +17,14 @@ Next.js starts. Run `npm run covers` to refresh them during development.
 Keep the template in `scripts/generate-case-study-covers.tsx` so the server
 doesn't need to package the portfolio's media to render share cards.
 
+## Reading motion
+
+Use `<FadePage>` in place of the interior `<main>` for new studies. Add
+`fade-group` to the article, its header, and each section or subsection.
+Each direct child fades in once as it enters the viewport. Nested groups
+pass the effect to their children, so a paragraph and the figure below it
+can appear independently. `WorkTimeline` already groups its entries.
+
 ## Run locally
 
 ```sh

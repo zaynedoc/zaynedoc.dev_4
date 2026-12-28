@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FadePage } from "../components/fade-page";
 import { SiteFooter, SiteHeader } from "../components/site-navigation";
 import { WorkTimeline } from "../components/work-timeline";
 import { pages, projects } from "../data/work";
@@ -8,14 +9,14 @@ export const metadata: Metadata = createPageMetadata("works");
 
 export default function WorksPage() {
   return (
-    <main className="portfolio interior" id="top">
+    <FadePage>
       <SiteHeader />
       <h1 className="sr-only">Selected work and projects</h1>
-      <section className="portfolio-section" aria-labelledby="projects">
+      <section className="portfolio-section fade-group" aria-labelledby="projects">
         <h2 id="projects">Projects ({projects.length})</h2>
         <WorkTimeline items={projects} />
       </section>
-      <section className="portfolio-section" id="pages" aria-labelledby="pages-heading">
+      <section className="portfolio-section fade-group" id="pages" aria-labelledby="pages-heading">
         <header>
           <h2 id="pages-heading">Pages ({pages.length})</h2>
           <p>Some of these older pages work best on desktop.</p>
@@ -23,6 +24,6 @@ export default function WorksPage() {
         <WorkTimeline items={pages} />
       </section>
       <SiteFooter />
-    </main>
+    </FadePage>
   );
 }

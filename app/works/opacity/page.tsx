@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FadePage } from "../../components/fade-page";
 import { SiteFooter, SiteHeader } from "../../components/site-navigation";
 import { createPageMetadata } from "../../seo";
 import { SectionLegend } from "./section-legend";
@@ -41,14 +42,14 @@ function StudyImage({ file, alt, width = 1984, height = 1144 }: {
 
 export default function OpacityCaseStudyPage() {
   return (
-    <main className="portfolio interior" id="top">
+    <FadePage>
       <SiteHeader />
       <div className={styles.readingLayout}>
         <SectionLegend />
-        <article className={styles.article} id="case-study-content">
+        <article className={`${styles.article} fade-group`} id="case-study-content">
         <Link className={styles.backLink} href="/works#opacity">← Back to projects</Link>
 
-        <header className={styles.hero} id="overview">
+        <header className={`${styles.hero} fade-group`} id="overview">
           <h1>Opacity</h1>
           <p className={styles.lede}>
             Replacing Microsoft’s legacy media player with proper logistics overview in listening data
@@ -68,7 +69,7 @@ export default function OpacityCaseStudyPage() {
           </video>
         </header>
 
-        <section className={styles.section} id="context" aria-labelledby="context-title">
+        <section className={`${styles.section} fade-group`} id="context" aria-labelledby="context-title">
           <h2 id="context-title">Initial Context</h2>
           <p>
             Windows Media Player Legacy (WMPL) let me rip CDs and play local tracks, but it didn’t give me a holistic, timestamped listening history. MusicBrainz’s Picard handled loading track metadata separately, and my Discord profile status integration-handler lived in an online developer portal. Since WMPL was closed source, I couldn’t reshape its behavior around the way I wanted to collect and display listening data.
@@ -82,7 +83,7 @@ export default function OpacityCaseStudyPage() {
           </p>
         </section>
 
-        <section className={styles.section} id="wrap" aria-labelledby="wrap-title">
+        <section className={`${styles.section} fade-group`} id="wrap" aria-labelledby="wrap-title">
           <h2 id="wrap-title">Initial Solution — WMPL Wrap</h2>
           <p>
             WMPL Wrap was a lightweight companion that read WMPL data and saved periodic listening snapshots. It made changes in cumulative play counts visible over time and connected the current track to Discord Rich Presence. This let me test the listening-history idea without replacing the player first.
@@ -104,7 +105,7 @@ export default function OpacityCaseStudyPage() {
           <p>It was just simply way too many apps for listening to CDs.</p>
         </section>
 
-        <section className={styles.section} id="pivot" aria-labelledby="pivot-title">
+        <section className={`${styles.section} fade-group`} id="pivot" aria-labelledby="pivot-title">
           <h2 id="pivot-title">Reducing the Workflow — Opacity</h2>
           <p>
             The problem became bigger than displaying listening history with Wrap. So, I began planning on developing Opacity, an open-source Windows app to bring most of the core functionalities into one place.
@@ -119,7 +120,7 @@ export default function OpacityCaseStudyPage() {
           />
         </section>
 
-        <section className={styles.section} id="interface" aria-labelledby="interface-title">
+        <section className={`${styles.section} fade-group`} id="interface" aria-labelledby="interface-title">
           <h2 id="interface-title">Prioritizing User Experience</h2>
           <p>
             Using my past experiences with streaming platforms and recently WMPL, I understood much of the necessary user workflow in required functionalities and necessities in a music-listening application.
@@ -138,13 +139,13 @@ export default function OpacityCaseStudyPage() {
           <StudyImage file="study_popups.png" width={1920} height={760} alt="Two Opacity dialogs show MusicBrainz release identifiers and release selection in the same visual style." />
         </section>
 
-        <section className={styles.section} id="engineering" aria-labelledby="engineering-title">
+        <section className={`${styles.section} fade-group`} id="engineering" aria-labelledby="engineering-title">
           <h2 id="engineering-title">Open-Source Solutions</h2>
           <p>
             Aside from the core implementation of WMPL and Wrap’s main features into Opacity, I wanted to improve from past findings in prior use-cases to further improve user experience.
           </p>
 
-          <section className={styles.decision} id="display-titles" aria-labelledby="display-titles-title">
+          <section className={`${styles.decision} fade-group`} id="display-titles" aria-labelledby="display-titles-title">
             <h3 id="display-titles-title">Display titles were distant in user workflows</h3>
             <p>
               Editing the display titles of tracks was disconnected from the process of loading metadata from MusicBrainz’s Picard, as users would have to click on the title in WMPL long after importing the album’s information. This became tedious for albums in different native languages, since I frequently updated the display title with English translations.
@@ -155,7 +156,7 @@ export default function OpacityCaseStudyPage() {
             <StudyImage file="study_edit-metadata.png" alt="The metadata editor keeps original track titles alongside local display titles, including English translations of Japanese titles." />
           </section>
 
-          <section className={styles.decision} id="missing-files" aria-labelledby="missing-files-title">
+          <section className={`${styles.decision} fade-group`} id="missing-files" aria-labelledby="missing-files-title">
             <h3 id="missing-files-title">File paths lagged WMPL’s internal logic</h3>
             <p>
               Moved song files resulted in unresolved file paths in WMPL, causing major lag in the interface due to lack of fault tolerance. Additionally, WMPL lacked any signifier regarding tracks with missing song files until the user clicked on the given track.
@@ -166,7 +167,7 @@ export default function OpacityCaseStudyPage() {
             <StudyImage file="study_missing-track.png" alt="An Opacity playlist displays a themed unavailable-track notification with Dismiss, Check again, and Locate tracks actions." />
           </section>
 
-          <section className={styles.decision} id="playlist-additions" aria-labelledby="playlists-title">
+          <section className={`${styles.decision} fade-group`} id="playlist-additions" aria-labelledby="playlists-title">
             <h3 id="playlists-title">Improved logic on playlist additions</h3>
             <p>
               From my past experience, WMPL perfected the drag-and-drop feature of adding entire albums or specific songs to playlists practically immediately. I wanted to carry that ease of use into Opacity.
@@ -178,7 +179,7 @@ export default function OpacityCaseStudyPage() {
           </section>
         </section>
 
-        <section className={styles.section} id="reflection" aria-labelledby="reflection-title">
+        <section className={`${styles.section} fade-group`} id="reflection" aria-labelledby="reflection-title">
           <h2 id="reflection-title">Outcome and Reflections</h2>
           <p>
             Opacity now combines local playback, CD ripping, metadata editing, playlist support, WMPL migration, and listening statistics in one Windows application. It also keeps newly recorded listens distinct from legacy history. Opacity can timestamp a completed listen, while WMPL snapshots only show when a cumulative count was observed.
@@ -196,6 +197,6 @@ export default function OpacityCaseStudyPage() {
         </article>
       </div>
       <SiteFooter />
-    </main>
+    </FadePage>
   );
 }
