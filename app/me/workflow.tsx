@@ -2,12 +2,11 @@ import { ExternalArrow } from "../components/external-arrow";
 import styles from "../page.module.css";
 
 const tools = [
-  ["Next.js", "https://nextjs.org/"],
-  ["Astro", "https://astro.build/"],
   ["Zed", "https://zed.dev/"],
   ["Delta", "https://delta.dev/"],
   ["Figma", "https://www.figma.com/"],
-  ["Notion", "https://www.notion.com/"],
+  ["Next.js", "https://nextjs.org/"],
+  ["Astro", "https://astro.build/"],
   ["Vercel", "https://vercel.com/"],
   ["Cloudflare", "https://www.cloudflare.com/"],
   ["Supabase", "https://supabase.com/"],
