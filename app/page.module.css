@@ -1,7 +1,6 @@
 .landing {
   --gradient-stop: 95%;
   --inset: clamp(1.5rem, 5.25vw, 4rem);
-  --link-gap: clamp(0.875rem, 2.5vw, 1.5rem);
   display: flex;
   justify-content: center;
   line-height: 1.375;
@@ -58,6 +57,10 @@
 
 .intro p a {
   white-space: nowrap;
+}
+
+.brackets {
+  --link-gap: clamp(0.875rem, 2.5vw, 1.5rem);
 }
 
 .brackets,

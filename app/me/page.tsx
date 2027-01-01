@@ -5,6 +5,7 @@ import { SiteFooter, SiteHeader } from "../components/site-navigation";
 import { albums } from "../data/albums";
 import { carPhotos, geometryDashClips } from "./media";
 import { MediaGallery } from "./media-gallery";
+import { Workflow } from "./workflow";
 
 export default function MePage() {
   return (
@@ -15,6 +16,7 @@ export default function MePage() {
         <div className="about-copy fade-group">
           <p>Self-proclaimed “buff wasian dev.” You’ll find me around the UCF area. I’m known to hang out at <Link href="/roles#knight-hacks">Knight Hacks</Link> often.</p>
         </div>
+        <Workflow />
       </section>
 
       <section className="portfolio-section" aria-labelledby="genesis-heading">
