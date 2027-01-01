@@ -153,7 +153,7 @@ export const pages: TimelineItem[] = [
     title: "1118",
     details: {
       description:
-        "I got bored one day and made a Yume Nikki-inspired walking simulator game, just to try out web-game dev. No mobile support yet. Warning: insufficient mobile compatibility.",
+        "I got bored one day and made a Yume Nikki-inspired walking simulator game, just to try out web-game dev. Warning: insufficient mobile compatibility.",
       videoSrc: "/videos/projects/1118.mp4",
     },
     label: "Yume Nikki-inspired web game",
